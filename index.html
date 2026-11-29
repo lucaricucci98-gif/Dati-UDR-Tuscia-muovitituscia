@@ -1,0 +1,2899 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#183A28" />
+  <title>Muoviti Tuscia — UDR 6 · Astral S.p.A. &amp; T Mobility srl</title>
+  <meta name="description" content="Webapp per la mobilità della UDR 6 Tuscia (Astral S.p.A. / T Mobility srl): percorsi, comuni e linee, biglietti e abbonamenti Metrebus Plus." />
+  <meta property="og:title" content="Muoviti Tuscia — UDR 6 Tuscia" />
+  <meta property="og:description" content="Percorsi, 54 comuni e linee ufficiali, biglietti e abbonamenti Metrebus Plus per la rete UDR 6 Tuscia." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E85D1A'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23FFFFFF' font-family='system-ui,sans-serif' font-size='26' font-weight='800'%3EMT%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23183A28'/%3E%3Crect x='24' y='24' width='132' height='132' rx='28' fill='%23E85D1A'/%3E%3Ctext x='90' y='112' text-anchor='middle' fill='%23FFFFFF' font-family='system-ui,sans-serif' font-size='64' font-weight='800'%3EMT%3C/text%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg: #F5F3EE;
+      --surface: #FFFFFF;
+      --surface-soft: #EFECE5;
+      --surface-warm: #FFF8EA;
+      --forest: #183A28;
+      --forest-2: #234E37;
+      --accent: #E85D1A;
+      --accent-dark: #C2470D;
+      --accent-soft: #FFF0E8;
+      --text: #16211B;
+      --muted: #4E5E55;
+      --border: #DDD8CE;
+      --ok: #1A7F4B;
+      --ok-bg: #E7F6EE;
+      --warn: #8A5300;
+      --warn-bg: #FFF4DC;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-scale: 1;
+      --shadow: 0 2px 10px rgba(24, 58, 40, 0.06);
+    }
+
+    body.high-contrast {
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-soft: #F0F2F0;
+      --surface-warm: #FFFDE7;
+      --forest: #0B1F14;
+      --forest-2: #123322;
+      --accent: #B83800;
+      --accent-dark: #8F2A00;
+      --text: #000000;
+      --muted: #222B26;
+      --border: #1A241E;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 96px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      font-weight: 700;
+      z-index: 200;
+    }
+    .skip-link:focus { left: 8px; top: 8px; border-radius: 8px; }
+
+    .topbar {
+      background: var(--forest);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      margin: 1px 0 0;
+      font-size: 0.76rem;
+      color: #CFE0D6;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .aa-btn {
+      background: var(--forest-2);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 11px;
+      padding: 8px 11px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .aa-panel {
+      max-width: 820px;
+      margin: 10px auto 0;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .aa-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .aa-row:last-child { margin-bottom: 0; }
+    .aa-label { font-weight: 700; font-size: 0.88rem; }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 3px;
+      border-radius: 11px;
+      gap: 3px;
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 14px 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 4px;
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--forest);
+      letter-spacing: -0.015em;
+    }
+
+    .card-sub {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: 0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .btn-ghost-clear {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .btn-ghost-clear:hover {
+      color: var(--text);
+      background: var(--surface-soft);
+    }
+
+    .selector-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      margin-top: 12px;
+    }
+
+    .clear-stop-btn {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 0 13px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .clear-stop-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .notice-box {
+      margin-top: 12px;
+      background: var(--surface-warm);
+      border: 1px solid #E8C77B;
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-btn:hover, .pill-btn.active {
+      background: var(--forest);
+      color: #FFFFFF;
+      border-color: var(--forest);
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .field-label-row .field-label {
+      margin-bottom: 0;
+    }
+
+    .input-box, .select-trigger {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+    .input-box:focus, .select-trigger:focus {
+      outline: none;
+      border-color: var(--forest);
+    }
+
+    .select-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      font-weight: 600;
+      min-width: 0;
+    }
+
+    .dropdown-list {
+      margin-top: 6px;
+      background: var(--surface);
+      border: 1.5px solid var(--forest);
+      border-radius: 14px;
+      max-height: 260px;
+      overflow-y: auto;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .dropdown-item {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--surface-soft);
+      background: transparent;
+      color: var(--text);
+      padding: 11px 13px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.9rem;
+    }
+    .dropdown-item:last-child { border-bottom: 0; }
+    .dropdown-item:hover, .dropdown-item:focus { background: var(--accent-soft); outline: none; }
+    .dropdown-sub { font-size: 0.78rem; color: var(--muted); }
+
+    .swap-row {
+      display: flex;
+      justify-content: center;
+      margin: 8px 0;
+    }
+
+    .arrivals-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .arrival-item {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: var(--surface);
+      color: var(--text);
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .arrival-item:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .route-card {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: var(--surface);
+    }
+
+    .route-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .route-steps {
+      border-left: 3px solid var(--forest);
+      margin-left: 8px;
+      padding-left: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .route-step {
+      position: relative;
+      font-size: 0.88rem;
+    }
+
+    .route-step::before {
+      content: "";
+      position: absolute;
+      left: -20px;
+      top: 5px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .route-step.transfer::before {
+      background: var(--forest);
+    }
+
+    .line-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 34px;
+      padding: 0 9px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .variant-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .eta-pill {
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .transfer-pill {
+      background: var(--warn-bg);
+      color: var(--warn);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .udr-meta-chip {
+      display: inline-block;
+      background: var(--forest);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .comune-group {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .comune-header {
+      background: var(--surface-soft);
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--forest);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .linea-row {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--surface-soft);
+      background: var(--surface);
+      color: var(--text);
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .linea-row:last-child { border-bottom: 0; }
+    .linea-row:hover { background: var(--accent-soft); }
+
+    .linea-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .linea-title { font-weight: 700; font-size: 0.95rem; }
+    .linea-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    .info-bullets {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .info-bullets li {
+      margin-bottom: 5px;
+    }
+    .info-bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .map-box {
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #1C2420;
+    }
+
+    .map-box-header {
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .map-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .map-status-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .leaflet-map-canvas {
+      width: 100%;
+      height: 250px;
+      background: #1C2420;
+      z-index: 1;
+    }
+
+    .variants-section {
+      margin: 14px 0;
+    }
+
+    .variants-section-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--forest);
+      margin: 14px 0 8px;
+    }
+
+    .variant-card {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 12px;
+      background: var(--surface-soft);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .variant-card.main-variant {
+      background: #F4F9F6;
+      border-color: #B6D3C2;
+    }
+
+    .timetable-wrap {
+      margin: 10px 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+      background: var(--surface);
+    }
+
+    .timetable-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .timetable-table th {
+      background: var(--forest);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 9px 12px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .timetable-table th.time-col,
+    .timetable-table td.time-col {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    .timetable-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--surface-soft);
+      vertical-align: middle;
+    }
+
+    .timetable-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .timetable-table tr:nth-child(even) td {
+      background: #FAF9F6;
+    }
+
+    .stop-main-name {
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+    }
+
+    .stop-comune-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .tariff-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 620px) {
+      .tariff-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .tariff-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      background: var(--surface);
+    }
+
+    .price-tag {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    .legal-footer {
+      max-width: 820px;
+      margin: 18px auto 6px;
+      padding: 14px 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .legal-footer strong {
+      color: var(--forest);
+    }
+
+    .legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .legal-links a {
+      color: var(--forest);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .toast-banner {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      background: var(--forest);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      z-index: 120;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
+      z-index: 80;
+    }
+
+    .bottom-nav-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 14px;
+      padding: 8px 6px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-btn[aria-selected="true"] {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .svg-ico {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Salta al contenuto principale</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">MT</div>
+        <div style="min-width:0">
+          <h1 class="brand-title">Muoviti Tuscia</h1>
+          <p class="brand-sub">UDR 6 Tuscia · Astral S.p.A. · T Mobility srl</p>
+        </div>
+      </div>
+
+      <button type="button" id="aaToggle" class="aa-btn" aria-expanded="false" aria-controls="aaPanel">
+        <span>Aa</span>
+        <svg class="svg-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <div id="aaPanel" class="aa-panel hidden" role="region" aria-label="Impostazioni di accessibilità">
+      <div class="aa-row">
+        <span class="aa-label">Dimensione testo</span>
+        <div class="seg-group" role="group" aria-label="Dimensione testo">
+          <button type="button" class="seg-btn" data-scale="1" aria-pressed="true">100%</button>
+          <button type="button" class="seg-btn" data-scale="1.12" aria-pressed="false">112%</button>
+          <button type="button" class="seg-btn" data-scale="1.25" aria-pressed="false">125%</button>
+        </div>
+      </div>
+      <div class="aa-row">
+        <span class="aa-label">Alto contrasto</span>
+        <div class="seg-group" role="group" aria-label="Alto contrasto">
+          <button type="button" class="seg-btn" data-contrast="off" aria-pressed="true">Off</button>
+          <button type="button" class="seg-btn" data-contrast="on" aria-pressed="false">On</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div id="remoteNoticeBox" class="notice-box hidden" style="margin-top:0;margin-bottom:14px" role="status"></div>
+
+    <!-- TAB 1: PERCORSI -->
+    <section id="view-percorsi" role="tabpanel" aria-labelledby="tab-percorsi">
+      <div class="card">
+        <h2 class="card-title">Dove sei? Muoviti nella Tuscia!</h2>
+        <p class="card-sub">Attiva il GPS oppure scegli un comune/fermata della rete UDR 6. Tocca una linea per vederne percorsi interni, fermate e mappa.</p>
+
+        <button type="button" id="gpsBtn" class="btn-primary">
+          <svg class="svg-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="6"></line>
+            <line x1="12" y1="18" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="6" y2="12"></line>
+            <line x1="18" y1="12" x2="22" y2="12"></line>
+          </svg>
+          <span id="gpsBtnText">Usa la mia posizione (GPS)</span>
+        </button>
+
+        <div id="gpsNotice" class="notice-box hidden"></div>
+
+        <div class="selector-row">
+          <button type="button" id="stopSelectorTrigger" class="select-trigger" aria-expanded="false" aria-controls="stopDropdown">
+            <span id="stopSelectorLabel">Seleziona un comune o fermata…</span>
+            <svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <button type="button" id="clearSelectedStopBtn" class="clear-stop-btn hidden" title="Cancella comune selezionato" aria-label="Cancella comune selezionato">
+            <span>✕ Cancella</span>
+          </button>
+        </div>
+
+        <div id="stopDropdown" class="dropdown-list hidden">
+          <div style="padding:8px;position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--border);display:flex;gap:6px;align-items:center">
+            <input type="search" id="stopFilterInput" class="input-box" placeholder="Filtra per comune o fermata…" aria-label="Filtra per comune o fermata" />
+            <button type="button" id="clearStopFilterBtn" class="btn-ghost-clear" title="Cancella filtro">Cancella</button>
+          </div>
+          <div id="stopOptionsContainer"></div>
+        </div>
+
+        <div id="arrivalsContainer" class="arrivals-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="field-label-row">
+          <h2 class="card-title" style="margin:0">Cerca percorso (Da → A)</h2>
+          <button type="button" id="clearRouteBtn" class="btn-ghost-clear">Cancella ricerca</button>
+        </div>
+        <p class="card-sub">Cerca per Via + Paese (es. Via Roma Nepi), Comune, Stazione o Fermata: individua la linea e il punto di riferimento più vicino.</p>
+
+        <div style="margin-bottom:10px">
+          <label for="fromInput" class="field-label">Partenza (Da)</label>
+          <input type="text" id="fromInput" class="input-box" placeholder="Es. Via Roma Nepi, Civita Castellana, Sutri…" autocomplete="off" />
+          <div id="fromSuggest" class="dropdown-list hidden"></div>
+        </div>
+
+        <div class="swap-row">
+          <button type="button" id="swapBtn" class="btn-secondary" title="Inverti partenza e arrivo">
+            <svg class="svg-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <polyline points="7 16 12 21 17 16"></polyline>
+              <line x1="12" y1="3" x2="12" y2="21"></line>
+            </svg>
+            <span>Inverti</span>
+          </button>
+        </div>
+
+        <div style="margin-bottom:12px">
+          <label for="toInput" class="field-label">Arrivo (A)</label>
+          <input type="text" id="toInput" class="input-box" placeholder="Es. Borghetto Stazione, Stazione di Cesano, Ronciglione…" autocomplete="off" />
+          <div id="toSuggest" class="dropdown-list hidden"></div>
+        </div>
+
+        <button type="button" id="searchRouteBtn" class="btn-primary">Calcola percorso</button>
+        <div id="routeResults" class="arrivals-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PERCORSI E LINEE -->
+    <section id="view-linee" class="hidden" role="tabpanel" aria-labelledby="tab-linee">
+      <div class="card">
+        <span class="udr-meta-chip">RETE BUS UDR 6</span>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+          <div>
+            <h2 class="card-title">Percorsi e Linee</h2>
+            <p id="schedulePeriodText" class="card-sub" style="margin-bottom:0">T Mobility srl · Astral S.p.A. · Orario dal 30 nov 2026 al 8 giu 2027</p>
+          </div>
+          <a href="https://udr6.astralspa.it/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <span>udr6.astralspa.it ↗</span>
+          </a>
+        </div>
+
+        <div style="margin-top:14px">
+          <div class="seg-group" role="group" aria-label="Tipo di giornata" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr)">
+            <button type="button" class="seg-btn day-mode-btn" data-day="scolastico" aria-pressed="true">Feriale Scolastico</button>
+            <button type="button" class="seg-btn day-mode-btn" data-day="non-scolastico" aria-pressed="false">Non Scolastico</button>
+            <button type="button" class="seg-btn day-mode-btn" data-day="festivo" aria-pressed="false">Festivo</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="field-label-row">
+            <label for="lineSearchInput" class="field-label">Cerca paese, linea o fermata</label>
+            <button type="button" id="clearLineSearchBtn" class="btn-ghost-clear">Cancella</button>
+          </div>
+          <input type="search" id="lineSearchInput" class="input-box" placeholder="Es. Capranica, Nepi, 30, 41, 108, Vignanello…" />
+        </div>
+      </div>
+
+      <div id="lineDetailBox" class="card hidden"></div>
+      <div id="comuniLinesContainer"></div>
+    </section>
+
+    <!-- TAB 3: BIGLIETTI -->
+    <section id="view-biglietti" class="hidden" role="tabpanel" aria-labelledby="tab-biglietti">
+      <div class="card">
+        <span class="udr-meta-chip">METREBUS · UDR 6 TUSCIA</span>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+          <div>
+            <h2 class="card-title">Biglietti e Abbonamenti UDR</h2>
+            <p class="card-sub" style="margin-bottom:0">Tutte le informazioni su tariffe, validità e acquisto titoli della rete UDR 6.</p>
+          </div>
+          <a href="https://udr.astralspa.it/abbonamenti/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <span>udr.astralspa.it/abbonamenti ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title" style="font-size:1.05rem">Biglietti Semplici</h3>
+        <p class="card-sub">Per viaggi singoli o di breve durata su un operatore UDR o in combinazione con Cotral.</p>
+        <div class="tariff-grid">
+          <div class="tariff-card">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+              <strong>Biglietto semplice 100</strong>
+              <span class="price-tag">€ 1,10</span>
+            </div>
+            <p class="linea-sub">Valido 100 minuti su 1 operatore UDR oppure 1 corsa semplice Cotral fino a 10 km.</p>
+          </div>
+          <div class="tariff-card">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+              <strong>Biglietto semplice 100 on board</strong>
+              <span class="price-tag">€ 2,00</span>
+            </div>
+            <p class="linea-sub">Valido 100 minuti solo su 1 operatore UDR (acquistato direttamente a bordo).</p>
+          </div>
+          <div class="tariff-card">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+              <strong>Integrato UDR-Cotral Rete 10/100</strong>
+              <span class="price-tag">€ 2,10</span>
+            </div>
+            <p class="linea-sub">Valido 100 minuti su 1 operatore UDR + 1 corsa semplice Cotral fino a 10 km.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title" style="font-size:1.05rem">Abbonamenti Metrebus Plus (Unità di Rete)</h3>
+        <p class="card-sub">Ogni abbonamento è valido per un'unica Unità di Rete, con tariffa agevolata per titolari di abbonamento Metrebus Lazio.</p>
+        <div class="tariff-grid">
+          <div class="tariff-card">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+              <strong>Metrebus Plus Mensile</strong>
+              <span class="price-tag">€ 30,00</span>
+            </div>
+            <p class="linea-sub">Con Metrebus Lazio: <strong>€ 26,00</strong> · Validità 1 mese solare.</p>
+          </div>
+          <div class="tariff-card">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+              <strong>Metrebus Plus Annuale</strong>
+              <span class="price-tag">€ 210,00</span>
+            </div>
+            <p class="linea-sub">Con Metrebus Lazio: <strong>€ 180,00</strong> · Validità 365 giorni dall'acquisto.</p>
+          </div>
+          <div class="tariff-card">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+              <strong>Metrebus Plus Annuale Studenti</strong>
+              <span class="price-tag">€ 175,00</span>
+            </div>
+            <p class="linea-sub">Con Metrebus Lazio: <strong>€ 150,00</strong> · Validità 10 mesi (settembre–giugno).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title" style="font-size:1.05rem">Dove acquistarli e info utili</h3>
+        <p class="card-sub">Riferimenti pratici per acquistare e utilizzare i titoli di viaggio sulla rete UDR 6.</p>
+
+        <div class="tariff-grid">
+          <div class="tariff-card">
+            <strong>1. Tabaccherie rete Lottomatica</strong>
+            <p class="linea-sub">I biglietti UdR sono acquistabili presso le tabaccherie e i punti vendita aderenti alla <strong>rete Lottomatica</strong> abilitati al servizio.</p>
+          </div>
+          <div class="tariff-card">
+            <strong>2. A bordo del mezzo</strong>
+            <p class="linea-sub">Il biglietto <em>on board</em> (€ 2,00) consente di salire anche quando non è disponibile una rivendita aperta lungo il percorso.</p>
+          </div>
+          <div class="tariff-card">
+            <strong>3. E-commerce Cotral, Wallet e Tessera Sanitaria</strong>
+            <p class="linea-sub">Gestione abbonamenti online, riduzione Metrebus Lazio (caricando ricevuta/titolo), Wallet digitale su Home e supporto Tessera Sanitaria.</p>
+          </div>
+          <div class="tariff-card">
+            <strong>4. QR Code &amp; Canali ufficiali Astral</strong>
+            <p class="linea-sub">Sul portale ufficiale Astral trovi gli aggiornamenti su rivendite convenzionate, agevolazioni e regolamenti tariffari.</p>
+          </div>
+        </div>
+
+        <div class="notice-box" style="margin-top:14px">
+          <strong>Promemoria rapido per il viaggio</strong>
+          <ul class="info-bullets">
+            <li>Verifica sempre che il punto vendita Lottomatica sia abilitato all'emissione dei titoli del trasporto pubblico regionale/UdR.</li>
+            <li>Se hai già un abbonamento <strong>Metrebus Lazio</strong>, controlla la tariffa ridotta dedicata agli abbonamenti Metrebus Plus.</li>
+            <li>Per aggiornamenti su rivendite o nuove modalità di acquisto consulta il comunicato ufficiale Astral qui sotto:</li>
+          </ul>
+          <div style="margin-top:10px">
+            <a href="https://www.astralspa.it/trasporti-astral-da-oggi-biglietti-per-le-udr-acquistabili-anche-nelle-tabaccherie-della-rete-lottomatica/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              <span>Comunicato ufficiale Astral rete Lottomatica ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="legal-footer" role="contentinfo">
+      <div>
+        <strong>Muoviti Tuscia</strong> è un portale informativo indipendente dedicato alla consultazione rapida delle linee e dei titoli di viaggio della <strong>UDR 6 Tuscia</strong>. Non è il sito ufficiale e non sostituisce le comunicazioni degli enti gestori: per orari ufficiali, variazioni di servizio e acquisto titoli si rimanda ai canali ufficiali <strong>Astral S.p.A.</strong> e <strong>T Mobility srl</strong>.
+      </div>
+      <div class="legal-links">
+        <a href="https://udr6.astralspa.it/" target="_blank" rel="noopener noreferrer">Portale Ufficiale UDR 6 (Astral S.p.A.) ↗</a>
+        <a href="https://udr.astralspa.it/abbonamenti/" target="_blank" rel="noopener noreferrer">Tariffe e Abbonamenti UDR ↗</a>
+      </div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+  <nav class="bottom-nav" aria-label="Navigazione principale">
+    <div class="bottom-nav-inner" role="tablist">
+      <button type="button" id="tab-percorsi" class="nav-btn" role="tab" aria-selected="true" data-tab="percorsi">
+        <svg class="svg-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+          <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path>
+          <circle cx="12" cy="9.5" r="2.5"></circle>
+        </svg>
+        <span>Percorsi</span>
+      </button>
+
+      <button type="button" id="tab-linee" class="nav-btn" role="tab" aria-selected="false" data-tab="linee">
+        <svg class="svg-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="14" rx="3"></rect>
+          <line x1="4" y1="13" x2="20" y2="13"></line>
+          <circle cx="8" cy="16" r="1"></circle>
+          <circle cx="16" cy="16" r="1"></circle>
+          <line x1="7" y1="18" x2="7" y2="21"></line>
+          <line x1="17" y1="18" x2="17" y2="21"></line>
+        </svg>
+        <span>Linee</span>
+      </button>
+
+      <button type="button" id="tab-biglietti" class="nav-btn" role="tab" aria-selected="false" data-tab="biglietti">
+        <svg class="svg-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+          <path d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V7z"></path>
+          <line x1="12" y1="7" x2="12" y2="17" stroke-dasharray="2 2"></line>
+        </svg>
+        <span>Biglietti</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    const FALLBACK_COMUNI = [
+      { comune: "Acquapendente", cap: "01021", lat: 42.7458, lng: 11.8644, linee: [
+        { id: "TU117", badge: "117", color: "#671FAD", tratta: "Acquapendente – Valentano", corse: 22, kmMax: "47,8 km" }
+      ]},
+      { comune: "Arlena di Castro", cap: "01010", lat: 42.4731, lng: 11.8167, linee: [
+        { id: "TU203", badge: "203", color: "#AD1F6C", tratta: "Arlena di Castro – Tuscia Nord", corse: 8, kmMax: "24,0 km" }
+      ]},
+      { comune: "Attigliano", cap: "05012", lat: 42.5153, lng: 12.2947, linee: [
+        { id: "TU109", badge: "109", color: "#1FAD8A", tratta: "Vitorchiano – Soriano – Attigliano", corse: 14, kmMax: "28 km" }
+      ]},
+      { comune: "Bagnoregio", cap: "01022", lat: 42.6289, lng: 12.0889, linee: [
+        { id: "TU280", badge: "80", color: "#1FADA8", tratta: "Bagnoregio", corse: 38, kmMax: "41,8 km" },
+        { id: "TU282", badge: "82", color: "#AD1F89", tratta: "Bagnoregio – Lubriano – Bagnoregio", corse: 4, kmMax: "7,1 km" },
+        { id: "TU107", badge: "107", color: "#30AD1F", tratta: "Bagnoregio – Bolsena", corse: 4, kmMax: "13,5 km" },
+        { id: "TU108", badge: "108", color: "#371FAD", tratta: "Bagnoregio – Montefiascone", corse: 18, kmMax: "27,2 km" }
+      ]},
+      { comune: "Barbarano Romano", cap: "01010", lat: 42.3456, lng: 12.0678, linee: [
+        { id: "TU119", badge: "119", color: "#AD901F", tratta: "Monte Romano – Blera – Barbarano – Vejano – Oriolo", corse: 14, kmMax: "53,6 km" }
+      ]},
+      { comune: "Bassano in Teverina", cap: "01020", lat: 42.4714, lng: 12.3136, linee: [
+        { id: "TU110", badge: "110", color: "#AD1FA7", tratta: "Orte – Bassano in T. – Vasanello", corse: 7, kmMax: "42 km" }
+      ]},
+      { comune: "Bassano Romano", cap: "01030", lat: 42.2233, lng: 12.1872, linee: [
+        { id: "TU242", badge: "42", color: "#541FAD", tratta: "Capranica", corse: 1, kmMax: "13,8 km" },
+        { id: "TU293", badge: "93", color: "#1FAD5B", tratta: "Sutri", corse: 9, kmMax: "46,9 km" },
+        { id: "TU116", badge: "116", color: "#1FAD3D", tratta: "Ronciglione – Capranica – Bassano", corse: 15, kmMax: "26,9 km" },
+        { id: "TU121", badge: "121", color: "#AD1F77", tratta: "Bassano – Sutri – Trevignano", corse: 16, kmMax: "34,3 km" }
+      ]},
+      { comune: "Blera", cap: "01010", lat: 42.2731, lng: 12.0256, linee: [
+        { id: "TU111", badge: "111", color: "#7DAD1F", tratta: "Vetralla – Villa San Giovanni – Blera", corse: 8, kmMax: "39,9 km" },
+        { id: "TU119", badge: "119", color: "#AD901F", tratta: "Monte Romano – Blera – Barbarano – Vejano – Oriolo", corse: 14, kmMax: "53,6 km" }
+      ]},
+      { comune: "Bolsena", cap: "01023", lat: 42.6442, lng: 11.9869, linee: [
+        { id: "TU280", badge: "80", color: "#1FADA8", tratta: "Bagnoregio", corse: 38, kmMax: "41,8 km" },
+        { id: "TU107", badge: "107", color: "#30AD1F", tratta: "Bagnoregio – Bolsena", corse: 4, kmMax: "13,5 km" }
+      ]},
+      { comune: "Bomarzo", cap: "01020", lat: 42.4878, lng: 12.2489, linee: [
+        { id: "TU109", badge: "109", color: "#1FAD8A", tratta: "Vitorchiano – Soriano – Attigliano", corse: 14, kmMax: "28 km" }
+      ]},
+      { comune: "Calcata", cap: "01030", lat: 42.2169, lng: 12.4239, linee: [
+        { id: "TU114", badge: "114", color: "#1F54AD", tratta: "Calcata – Faleria – Rignano – Civita", corse: 18, kmMax: "34 km" }
+      ]},
+      { comune: "Canepina", cap: "01030", lat: 42.3822, lng: 12.2314, linee: [
+        { id: "VT108", badge: "108", color: "#AD611F", tratta: "Canepina – Vallerano – Vignanello", corse: 7, kmMax: "13,5 km" }
+      ]},
+      { comune: "Capranica", cap: "01012", lat: 42.2564, lng: 12.1694, linee: [
+        { id: "TU240", badge: "40", color: "#AD1F3C", tratta: "Capranica", corse: 14, kmMax: "10,2 km" },
+        { id: "TU241", badge: "41", color: "#1FAD2B", tratta: "Capranica", corse: 2, kmMax: "17,4 km" },
+        { id: "TU242", badge: "42", color: "#541FAD", tratta: "Capranica", corse: 1, kmMax: "13,8 km" },
+        { id: "TU293", badge: "93", color: "#1FAD5B", tratta: "Sutri", corse: 9, kmMax: "46,9 km" },
+        { id: "TU104", badge: "104", color: "#AD1F5A", tratta: "Sutri – Capranica", corse: 22, kmMax: "9 km" },
+        { id: "TU116", badge: "116", color: "#1FAD3D", tratta: "Ronciglione – Capranica – Bassano", corse: 15, kmMax: "26,9 km" }
+      ]},
+      { comune: "Caprarola", cap: "01032", lat: 42.3289, lng: 12.2367, linee: [
+        { id: "TU103", badge: "103", color: "#1F83AD", tratta: "Circolare Sutri – Ronciglione", corse: 12, kmMax: "20 km" },
+        { id: "TU115", badge: "115", color: "#AD1F2A", tratta: "Ronciglione – Caprarola – Fabrica – Corchiano – Civita Castellana – Borghetto", corse: 19, kmMax: "37,8 km" },
+        { id: "TU275", badge: "B", color: "#1F71AD", tratta: "Caprarola", corse: 8, kmMax: "11,8 km" }
+      ]},
+      { comune: "Carbognano", cap: "01030", lat: 42.3347, lng: 12.3036, linee: [
+        { id: "TU115", badge: "115", color: "#AD1F2A", tratta: "Ronciglione – Caprarola – Fabrica – Corchiano – Civita Castellana – Borghetto", corse: 19, kmMax: "37,8 km" }
+      ]},
+      { comune: "Castel Sant'Elia", cap: "01030", lat: 42.2539, lng: 12.3711, linee: [
+        { id: "TU230", badge: "30", color: "#1F66AD", tratta: "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano", corse: 25, kmMax: "58,7 km" }
+      ]},
+      { comune: "Castiglione in Teverina", cap: "01024", lat: 42.6339, lng: 12.1642, linee: [
+        { id: "TU284", badge: "B", color: "#AD1F47", tratta: "Graffignano – Castiglione in Teverina", corse: 10, kmMax: "33,3 km" }
+      ]},
+      { comune: "Celleno", cap: "01020", lat: 42.5597, lng: 12.1422, linee: [
+        { id: "TU108", badge: "108", color: "#371FAD", tratta: "Bagnoregio – Montefiascone", corse: 18, kmMax: "27,2 km" }
+      ]},
+      { comune: "Civita Castellana", cap: "01033", lat: 42.2939, lng: 12.4097, linee: [
+        { id: "TU270", badge: "1", color: "#1FAD48", tratta: "Civita Castellana (Centro – Ospedale – Stazione)", corse: 29, kmMax: "19,5 km" },
+        { id: "TU271", badge: "2", color: "#AD9C1F", tratta: "Civita Castellana (Quartieri – Catalano)", corse: 5, kmMax: "20,2 km" },
+        { id: "TU272", badge: "2B", color: "#1F96AD", tratta: "Civita Castellana (Sassacci – Stazione)", corse: 18, kmMax: "23,5 km" },
+        { id: "TU273", badge: "3", color: "#42AD1F", tratta: "Civita Castellana – Borghetto Stazione – Gallese", corse: 12, kmMax: "33,1 km" },
+        { id: "TU210", badge: "10", color: "#1FAD78", tratta: "Civita Castellana – Fabrica di Roma", corse: 5, kmMax: "36,8 km" },
+        { id: "TU220", badge: "20", color: "#8FAD1F", tratta: "Civita Castellana – Corchiano", corse: 14, kmMax: "27,3 km" },
+        { id: "TU250", badge: "50", color: "#AD7E1F", tratta: "Civita Castellana – Gallese", corse: 9, kmMax: "13,4 km" },
+        { id: "TU114", badge: "114", color: "#1F54AD", tratta: "Calcata – Faleria – Rignano – Civita", corse: 18, kmMax: "34 km" },
+        { id: "TU115", badge: "115", color: "#AD1F2A", tratta: "Ronciglione – Caprarola – Fabrica – Corchiano – Civita Castellana – Borghetto", corse: 19, kmMax: "37,8 km" },
+        { id: "TU255", badge: "A", color: "#1F24AD", tratta: "Civita Castellana – Magliano Sabina", corse: 4, kmMax: "36,6 km" },
+        { id: "TU256", badge: "B", color: "#961FAD", tratta: "Civita Castellana – Magliano Sabina", corse: 4, kmMax: "32,8 km" },
+        { id: "TU257", badge: "F.S.", color: "#AD731F", tratta: "Civita Castellana – Borghetto Stazione FS – Magliano Sabina", corse: 18, kmMax: "8,8 km" }
+      ]},
+      { comune: "Civitella d'Agliano", cap: "01020", lat: 42.6033, lng: 12.1869, linee: [
+        { id: "TU284", badge: "B", color: "#AD1F47", tratta: "Graffignano – Castiglione in Teverina", corse: 10, kmMax: "33,3 km" }
+      ]},
+      { comune: "Corchiano", cap: "01030", lat: 42.3453, lng: 12.3575, linee: [
+        { id: "TU220", badge: "20", color: "#8FAD1F", tratta: "Civita Castellana – Corchiano", corse: 14, kmMax: "27,3 km" },
+        { id: "TU101", badge: "101", color: "#ADAD1F", tratta: "Corchiano – Vignanello", corse: 16, kmMax: "14,7 km" },
+        { id: "TU115", badge: "115", color: "#AD1F2A", tratta: "Ronciglione – Caprarola – Fabrica – Corchiano – Civita Castellana – Borghetto", corse: 19, kmMax: "37,8 km" }
+      ]},
+      { comune: "Fabrica di Roma", cap: "01034", lat: 42.3336, lng: 12.3014, linee: [
+        { id: "TU210", badge: "10", color: "#1FAD78", tratta: "Civita Castellana – Fabrica di Roma", corse: 5, kmMax: "36,8 km" },
+        { id: "TU211", badge: "11", color: "#A21FAD", tratta: "Fabrica di Roma", corse: 11, kmMax: "26,1 km" },
+        { id: "TU115", badge: "115", color: "#AD1F2A", tratta: "Ronciglione – Caprarola – Fabrica – Corchiano – Civita Castellana – Borghetto", corse: 19, kmMax: "37,8 km" }
+      ]},
+      { comune: "Faleria", cap: "01030", lat: 42.2267, lng: 12.4089, linee: [
+        { id: "TU114", badge: "114", color: "#1F54AD", tratta: "Calcata – Faleria – Rignano – Civita", corse: 18, kmMax: "34 km" }
+      ]},
+      { comune: "Gallese", cap: "01035", lat: 42.3622, lng: 12.3986, linee: [
+        { id: "TU273", badge: "3", color: "#42AD1F", tratta: "Civita Castellana – Borghetto Stazione – Gallese", corse: 12, kmMax: "33,1 km" },
+        { id: "TU250", badge: "50", color: "#AD7E1F", tratta: "Civita Castellana – Gallese", corse: 9, kmMax: "13,4 km" }
+      ]},
+      { comune: "Gradoli", cap: "01010", lat: 42.6514, lng: 11.8606, linee: [
+        { id: "TU117", badge: "117", color: "#671FAD", tratta: "Acquapendente – Valentano", corse: 22, kmMax: "47,8 km" }
+      ]},
+      { comune: "Graffignano", cap: "01020", lat: 42.5736, lng: 12.1981, linee: [
+        { id: "TU283", badge: "A", color: "#1FAD6D", tratta: "Graffignano", corse: 6, kmMax: "15,7 km" },
+        { id: "TU284", badge: "B", color: "#AD1F47", tratta: "Graffignano – Castiglione in Teverina", corse: 10, kmMax: "33,3 km" }
+      ]},
+      { comune: "Grotte di Castro", cap: "01025", lat: 42.6758, lng: 11.8747, linee: [
+        { id: "TU117", badge: "117", color: "#671FAD", tratta: "Acquapendente – Valentano", corse: 22, kmMax: "47,8 km" }
+      ]},
+      { comune: "Latera", cap: "01010", lat: 42.6433, lng: 11.8253, linee: [
+        { id: "TU117", badge: "117", color: "#671FAD", tratta: "Acquapendente – Valentano", corse: 22, kmMax: "47,8 km" }
+      ]},
+      { comune: "Lubriano", cap: "01020", lat: 42.6331, lng: 12.1047, linee: [
+        { id: "TU280", badge: "80", color: "#1FADA8", tratta: "Bagnoregio", corse: 38, kmMax: "41,8 km" },
+        { id: "TU282", badge: "82", color: "#AD1F89", tratta: "Bagnoregio – Lubriano – Bagnoregio", corse: 4, kmMax: "7,1 km" }
+      ]},
+      { comune: "Magliano Sabina", cap: "02046", lat: 42.3622, lng: 12.4828, linee: [
+        { id: "TU255", badge: "A", color: "#1F24AD", tratta: "Civita Castellana – Magliano Sabina", corse: 4, kmMax: "36,6 km" },
+        { id: "TU256", badge: "B", color: "#961FAD", tratta: "Civita Castellana – Magliano Sabina", corse: 4, kmMax: "32,8 km" },
+        { id: "TU257", badge: "F.S.", color: "#AD731F", tratta: "Civita Castellana – Borghetto Stazione FS – Magliano Sabina", corse: 18, kmMax: "8,8 km" }
+      ]},
+      { comune: "Mazzano Romano", cap: "00060", lat: 42.2056, lng: 12.3992, linee: [
+        { id: "TU114", badge: "114", color: "#1F54AD", tratta: "Calcata – Faleria – Rignano – Civita", corse: 18, kmMax: "34 km" }
+      ]},
+      { comune: "Monte Romano", cap: "01010", lat: 42.2647, lng: 11.8942, linee: [
+        { id: "TU119", badge: "119", color: "#AD901F", tratta: "Monte Romano – Blera – Barbarano – Vejano – Oriolo", corse: 14, kmMax: "53,6 km" }
+      ]},
+      { comune: "Montefiascone", cap: "01027", lat: 42.5364, lng: 12.0333, linee: [
+        { id: "TU201", badge: "1", color: "#AD1F1F", tratta: "Montefiascone Grazie", corse: 13, kmMax: "7 km" },
+        { id: "TU202", badge: "2", color: "#721FAD", tratta: "Montefiascone Zepponami", corse: 21, kmMax: "13,1 km" },
+        { id: "TU203-MF", badge: "3", color: "#AD1F6C", tratta: "Montefiascone Mosse", corse: 14, kmMax: "30,1 km" },
+        { id: "TU204", badge: "4", color: "#251FAD", tratta: "Montefiascone Coste", corse: 9, kmMax: "14,8 km" },
+        { id: "TU205", badge: "5", color: "#AD4E1F", tratta: "Montefiascone – Viterbo – Montefiascone", corse: 7, kmMax: "39,1 km" },
+        { id: "TU108", badge: "108", color: "#371FAD", tratta: "Bagnoregio – Montefiascone", corse: 18, kmMax: "27,2 km" }
+      ]},
+      { comune: "Monterosi", cap: "01030", lat: 42.1931, lng: 12.3097, linee: [
+        { id: "TU230", badge: "30", color: "#1F66AD", tratta: "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano", corse: 25, kmMax: "58,7 km" }
+      ]},
+      { comune: "Nepi", cap: "01036", lat: 42.2439, lng: 12.3458, linee: [
+        { id: "TU230", badge: "30", color: "#1F66AD", tratta: "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano", corse: 25, kmMax: "58,7 km" }
+      ]},
+      { comune: "Onano", cap: "01010", lat: 42.6889, lng: 11.8153, linee: [
+        { id: "TU117", badge: "117", color: "#671FAD", tratta: "Acquapendente – Valentano", corse: 22, kmMax: "47,8 km" }
+      ]},
+      { comune: "Oriolo Romano", cap: "01010", lat: 42.1603, lng: 12.1422, linee: [
+        { id: "TU119", badge: "119", color: "#AD901F", tratta: "Monte Romano – Blera – Barbarano – Vejano – Oriolo", corse: 14, kmMax: "53,6 km" }
+      ]},
+      { comune: "Orte", cap: "01028", lat: 42.4597, lng: 12.3856, linee: [
+        { id: "TU110", badge: "110", color: "#AD1FA7", tratta: "Orte – Bassano in T. – Vasanello", corse: 7, kmMax: "42 km" },
+        { id: "TU260", badge: "A", color: "#AD431F", tratta: "Orte (Stazione FS – Centro)", corse: 9, kmMax: "30,4 km" },
+        { id: "TU261", badge: "B", color: "#9BAD1F", tratta: "Orte (Petignano – Stazione FS)", corse: 9, kmMax: "24,2 km" },
+        { id: "TU262", badge: "C", color: "#1FAD20", tratta: "Orte", corse: 8, kmMax: "23,8 km" },
+        { id: "TU263", badge: "D", color: "#491FAD", tratta: "Orte", corse: 8, kmMax: "20,5 km" }
+      ]},
+      { comune: "Proceno", cap: "01030", lat: 42.7586, lng: 11.8322, linee: [
+        { id: "TU117", badge: "117", color: "#671FAD", tratta: "Acquapendente – Valentano", corse: 22, kmMax: "47,8 km" }
+      ]},
+      { comune: "Rignano Flaminio", cap: "00068", lat: 42.2078, lng: 12.4858, linee: [
+        { id: "TU114", badge: "114", color: "#1F54AD", tratta: "Calcata – Faleria – Rignano – Civita", corse: 18, kmMax: "34 km" }
+      ]},
+      { comune: "Roma", cap: "00100", lat: 42.0650, lng: 12.3900, linee: [
+        { id: "TU230", badge: "30", color: "#1F66AD", tratta: "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano", corse: 25, kmMax: "58,7 km" }
+      ]},
+      { comune: "Ronciglione", cap: "01037", lat: 42.2889, lng: 12.2169, linee: [
+        { id: "TU103", badge: "103", color: "#1F83AD", tratta: "Circolare Sutri – Ronciglione", corse: 12, kmMax: "20 km" },
+        { id: "TU115", badge: "115", color: "#AD1F2A", tratta: "Ronciglione – Caprarola – Fabrica – Corchiano – Civita Castellana – Borghetto", corse: 19, kmMax: "37,8 km" },
+        { id: "TU116", badge: "116", color: "#1FAD3D", tratta: "Ronciglione – Capranica – Bassano", corse: 15, kmMax: "26,9 km" }
+      ]},
+      { comune: "San Lorenzo Nuovo", cap: "01020", lat: 42.6872, lng: 11.9050, linee: [
+        { id: "TU117", badge: "117", color: "#671FAD", tratta: "Acquapendente – Valentano", corse: 22, kmMax: "47,8 km" }
+      ]},
+      { comune: "Soriano nel Cimino", cap: "01038", lat: 42.4189, lng: 12.2344, linee: [
+        { id: "TU109", badge: "109", color: "#1FAD8A", tratta: "Vitorchiano – Soriano – Attigliano", corse: 14, kmMax: "28 km" },
+        { id: "TU245", badge: "245", color: "#4DAD1F", tratta: "Soriano", corse: 13, kmMax: "13,3 km" }
+      ]},
+      { comune: "Sutri", cap: "01015", lat: 42.2439, lng: 12.2186, linee: [
+        { id: "TU290", badge: "90", color: "#60AD1F", tratta: "Sutri", corse: 8, kmMax: "6,5 km" },
+        { id: "TU291", badge: "91", color: "#1F36AD", tratta: "Sutri", corse: 3, kmMax: "7,8 km" },
+        { id: "TU292", badge: "92", color: "#AD311F", tratta: "Sutri", corse: 3, kmMax: "10,4 km" },
+        { id: "TU293", badge: "93", color: "#1FAD5B", tratta: "Sutri", corse: 9, kmMax: "46,9 km" },
+        { id: "TU103", badge: "103", color: "#1F83AD", tratta: "Circolare Sutri – Ronciglione", corse: 12, kmMax: "20 km" },
+        { id: "TU104", badge: "104", color: "#AD1F5A", tratta: "Sutri – Capranica", corse: 22, kmMax: "9 km" },
+        { id: "TU116", badge: "116", color: "#1FAD3D", tratta: "Ronciglione – Capranica – Bassano", corse: 15, kmMax: "26,9 km" },
+        { id: "TU121", badge: "121", color: "#AD1F77", tratta: "Bassano – Sutri – Trevignano", corse: 16, kmMax: "34,3 km" }
+      ]},
+      { comune: "Trevignano Romano", cap: "00069", lat: 42.1558, lng: 12.2450, linee: [
+        { id: "TU121", badge: "121", color: "#AD1F77", tratta: "Bassano – Sutri – Trevignano", corse: 16, kmMax: "34,3 km" }
+      ]},
+      { comune: "Valentano", cap: "01018", lat: 42.5675, lng: 11.8250, linee: [
+        { id: "TU117", badge: "117", color: "#671FAD", tratta: "Acquapendente – Valentano", corse: 22, kmMax: "47,8 km" }
+      ]},
+      { comune: "Vallerano", cap: "01030", lat: 42.3850, lng: 12.2636, linee: [
+        { id: "TU101", badge: "101", color: "#ADAD1F", tratta: "Corchiano – Vignanello", corse: 16, kmMax: "14,7 km" },
+        { id: "VT108", badge: "108", color: "#AD611F", tratta: "Canepina – Vallerano – Vignanello", corse: 7, kmMax: "13,5 km" }
+      ]},
+      { comune: "Vasanello", cap: "01030", lat: 42.4119, lng: 12.3450, linee: [
+        { id: "TU110", badge: "110", color: "#AD1FA7", tratta: "Orte – Bassano in T. – Vasanello", corse: 7, kmMax: "42 km" }
+      ]},
+      { comune: "Vejano", cap: "01010", lat: 42.2122, lng: 12.0942, linee: [
+        { id: "TU119", badge: "119", color: "#AD901F", tratta: "Monte Romano – Blera – Barbarano – Vejano – Oriolo", corse: 14, kmMax: "53,6 km" }
+      ]},
+      { comune: "Vetralla", cap: "01019", lat: 42.3133, lng: 12.0789, linee: [
+        { id: "TU111", badge: "111", color: "#7DAD1F", tratta: "Vetralla – Villa San Giovanni – Blera", corse: 8, kmMax: "39,9 km" },
+        { id: "TU119", badge: "119", color: "#AD901F", tratta: "Monte Romano – Blera – Barbarano – Vejano – Oriolo", corse: 14, kmMax: "53,6 km" },
+        { id: "TU120", badge: "120", color: "#1FA1AD", tratta: "Circolare Vetralla", corse: 7, kmMax: "46,5 km" }
+      ]},
+      { comune: "Vignanello", cap: "01039", lat: 42.3831, lng: 12.2781, linee: [
+        { id: "TU101", badge: "101", color: "#ADAD1F", tratta: "Corchiano – Vignanello", corse: 16, kmMax: "14,7 km" },
+        { id: "VT108", badge: "108", color: "#AD611F", tratta: "Canepina – Vallerano – Vignanello", corse: 7, kmMax: "13,5 km" }
+      ]},
+      { comune: "Villa San Giovanni in Tuscia", cap: "01010", lat: 42.2994, lng: 12.0369, linee: [
+        { id: "TU111", badge: "111", color: "#7DAD1F", tratta: "Vetralla – Villa San Giovanni – Blera", corse: 8, kmMax: "39,9 km" }
+      ]},
+      { comune: "Viterbo", cap: "01100", lat: 42.4174, lng: 12.1047, linee: [
+        { id: "TU205", badge: "5", color: "#AD4E1F", tratta: "Montefiascone – Viterbo – Montefiascone", corse: 7, kmMax: "39,1 km" },
+        { id: "TU100", badge: "100", color: "#841FAD", tratta: "Vitorchiano – Viterbo", corse: 8, kmMax: "30,8 km" },
+        { id: "TU108", badge: "108", color: "#371FAD", tratta: "Bagnoregio – Montefiascone", corse: 18, kmMax: "27,2 km" },
+        { id: "TU120", badge: "120", color: "#1FA1AD", tratta: "Circolare Vetralla", corse: 7, kmMax: "46,5 km" }
+      ]},
+      { comune: "Vitorchiano", cap: "01030", lat: 42.4644, lng: 12.1711, linee: [
+        { id: "TU100", badge: "100", color: "#841FAD", tratta: "Vitorchiano – Viterbo", corse: 8, kmMax: "30,8 km" },
+        { id: "TU109", badge: "109", color: "#1FAD8A", tratta: "Vitorchiano – Soriano – Attigliano", corse: 14, kmMax: "28 km" }
+      ]}
+    ];
+
+    const UDR6_LUOGHI = [
+      { label: "Borghetto Stazione (Civita Castellana)", comune: "Civita Castellana", alias: ["borghetto", "stazione borghetto", "borghetto fs", "borghetto stazione"], lat: 42.3275, lng: 12.4358, lineIds: ["TU115", "TU273", "TU257"] },
+      { label: "Stazione di Cesano (Roma)", comune: "Roma", alias: ["cesano", "stazione cesano", "cesano fs", "stazione di cesano"], lat: 42.0650, lng: 12.3900, lineIds: ["TU230"] },
+      { label: "Piazza Bottata (Nepi)", comune: "Nepi", alias: ["piazza bottata", "bottata", "nepi centro"], lat: 42.2439, lng: 12.3458, lineIds: ["TU230"] },
+      { label: "Via Roma / Via Galilei (Nepi)", comune: "Nepi", alias: ["via roma nepi", "via roma galilei", "via galilei nepi"], lat: 42.2465, lng: 12.3530, lineIds: ["TU230"] },
+      { label: "Via Cadorna (Nepi)", comune: "Nepi", alias: ["via cadorna", "via cadorna nepi", "cadorna nepi"], lat: 42.2452, lng: 12.3490, lineIds: ["TU230"] },
+      { label: "Settevene / Via Mazzanese (Nepi)", comune: "Nepi", alias: ["settevene", "via mazzanese", "gabelletta", "grezzano pian delle rose"], lat: 42.2120, lng: 12.3390, lineIds: ["TU230"] },
+      { label: "Piazzale Varisco (Monterosi)", comune: "Monterosi", alias: ["varisco", "piazzale varisco", "monterosi centro"], lat: 42.1931, lng: 12.3097, lineIds: ["TU230"] },
+      { label: "P.le Rimembranze / Via Alessi / Via Zuccari (Capranica)", comune: "Capranica", alias: ["p.le rimembranze", "piazzale rimembranze", "via alessi", "via zuccari", "capranica centro"], lat: 42.2564, lng: 12.1694, lineIds: ["TU240", "TU241", "TU242", "TU104", "TU116"] },
+      { label: "Talano / Via San Rocco (Vignanello)", comune: "Vignanello", alias: ["talano", "via san rocco", "vignanello talano"], lat: 42.3831, lng: 12.2781, lineIds: ["VT108", "TU101"] },
+      { label: "Zona Industriale / Via Vallerano Via Roma (Canepina)", comune: "Canepina", alias: ["zona industriale canepina", "via viterbo via braccini", "via vallerano via roma"], lat: 42.3822, lng: 12.2314, lineIds: ["VT108"] },
+      { label: "Via San Rocco Via Don Minzoni / Via Canepinese Via Alvaro (Vallerano)", comune: "Vallerano", alias: ["via don minzoni vallerano", "via canepinese via alvaro"], lat: 42.3850, lng: 12.2636, lineIds: ["VT108"] },
+      { label: "Stazione FS Orte", comune: "Orte", alias: ["orte stazione", "stazione orte", "orte scalo"], lat: 42.4631, lng: 12.3994, lineIds: ["TU110", "TU260", "TU261"] },
+      { label: "Zepponami (Montefiascone)", comune: "Montefiascone", alias: ["zepponami", "stazione montefiascone"], lat: 42.5180, lng: 12.0620, lineIds: ["TU202"] },
+      { label: "Ospedale Andosilla (Civita Castellana)", comune: "Civita Castellana", alias: ["ospedale civita", "andosilla", "sassacci", "via roma civita castellana"], lat: 42.2995, lng: 12.4040, lineIds: ["TU270", "TU272", "TU115"] },
+      { label: "Civita di Bagnoregio", comune: "Bagnoregio", alias: ["civita di bagnoregio", "bagnoregio centro"], lat: 42.6278, lng: 12.1139, lineIds: ["TU280", "TU282"] }
+    ];
+
+    const LINE_INTERNAL_DATA = {
+      "TU230": {
+        percorsi: [
+          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "A", titolo: "da Piazza Bottata a Piazza Bottata", note: "Percorso principale · 5 corse nel giorno · 58,7 km", principale: true },
+          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "B", titolo: "da Piazza Bottata a Piazza Bottata", note: "Passa anche da Via Marconi Via Gori, Via Roma Via Galilei, Via Roma Via Matteotti e altre 3; non passa da Stazione di Cesano · variante · 3 corse nel giorno · 25,5 km" },
+          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "C", titolo: "da Piazza Bottata a Piazza Bottata", note: "Non passa da Stazione di Cesano · variante · 3 corse nel giorno · 20 km" },
+          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "D", titolo: "da Liceo a Scuole Medie", note: "Passa anche da Via Gori Via Mazzini, Via Cadorna, Via Mazzanese (Settevene) e altre 1; non passa da Via Umiltà Via del Concio, Via Umiltà Via S. Marcello · variante · 2 corse nel giorno · 31,9 km" },
+          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "E", titolo: "da Scuole Medie a Piazza Bottata", note: "Passa anche da Via Cadorna, Via Gori Via Mazzini, Liceo e altre 5; non passa da Via Umiltà Via del Concio, Via Umiltà Via S. Marcello · variante · 2 corse nel giorno · 7,2 km" },
+          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "F", titolo: "da Piazza Bottata a Piazzale Varisco", note: "Passa anche da Via Cadorna, Via Marconi Via Gori, Via Roma Via Galilei e altre 3; non passa da Stazione di Cesano · variante · 1 corsa nel giorno · 30 km" },
+          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "G", titolo: "da Piazza Bottata a Piazza Bottata", note: "Passa anche da Via Cadorna, Via Marconi Via Gori, Via Roma Via Galilei e altre 6; non passa da Via Umiltà Via del Concio, Via Umiltà Via S. Marcello · variante · 1 corsa nel giorno · 24,1 km" },
+          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "H", titolo: "da Piazza Bottata a Piazza Bottata", note: "Passa anche da Via Marconi Via Gori, Via Roma Via Galilei, Via Roma Via Matteotti e altre 3; non passa da Via Umiltà Via del Concio · variante · 1 corsa nel giorno · 30,8 km" },
+          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "I", titolo: "da Piazza Bottata a Piazza Bottata", note: "Passa anche da Via Gori Via Mazzini, Liceo, Via Marconi Via Gori e altre 4; non passa da Via Umiltà Via del Concio · variante · 1 corsa nel giorno · 6,2 km" },
+          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "J", titolo: "da Piazza Bottata a Piazza Bottata", note: "Passa anche da Via Marconi Via Gori, Via Roma Via Galilei, Via Roma Via Matteotti e altre 3; non passa da Stazione di Cesano · variante · 1 corsa nel giorno · 25,4 km" },
+          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "K", titolo: "da Piazza Bottata a Piazza Bottata", note: "Non passa da Via Umiltà Via del Concio, Via Umiltà Via S. Marcello e altre 8 · variante · 1 corsa nel giorno · 14,9 km" },
+          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "L", titolo: "da Piazza Bottata a Piazza Bottata", note: "Passa anche da Via Mazzanese (Settevene), Grezzano Pian delle Rose, Via Cadorna e altre 5; non passa da Via Umiltà, Stazione di Cesano · variante · 1 corsa nel giorno · 37 km" },
+          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "M", titolo: "da Piazza Bottata a Piazza Bottata", note: "Passa anche da Via Mazzanese (Settevene), Via Cadorna, Via Marconi Via Gori e altre 4; non passa da Via Umiltà Via del Concio · variante · 1 corsa nel giorno · 31,2 km" },
+          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "N", titolo: "da Piazza Bottata a Piazza Bottata", note: "Passa anche da Via Cadorna, Via Marconi Via Gori, Via Roma Via Galilei e altre 3; non passa da Via Umiltà Via del Concio · variante · 1 corsa nel giorno · 17,2 km" },
+          { gruppo: "NEPI / VIA MAZZANESE (SETTEVENE)", code: "A", titolo: "da Via Mazzanese (Settevene) a Piazza Bottata", note: "1 corsa in totale, 1 nel giorno · 17,4 km", principale: true }
+        ],
+        colonneOrari: ["1", "2", "3"],
+        fermate: [
+          { fermata: "Piazza Bottata", comune: "Nepi", lat: 42.2439, lng: 12.3458, orari: ["05:40", "08:00", "12:30"] },
+          { fermata: "Via Nepesina Via Sutrina", comune: "Nepi", lat: 42.2402, lng: 12.3385, orari: ["05:45", "08:05", "12:35"] },
+          { fermata: "Via Umiltà / Via del Concio / S. Marcello", comune: "Nepi", lat: 42.2422, lng: 12.3420, orari: ["05:47", "—", "12:37"] },
+          { fermata: "Gabelletta", comune: "Nepi", lat: 42.2260, lng: 12.3360, orari: ["05:50", "08:09", "12:40"] },
+          { fermata: "Via Mazzanese (Settevene)", comune: "Nepi", lat: 42.2120, lng: 12.3390, orari: ["—", "—", "13:32"] },
+          { fermata: "Piazzale Varisco", comune: "Monterosi", lat: 42.1931, lng: 12.3097, orari: ["05:52", "08:12", "12:42"] },
+          { fermata: "Stazione di Cesano", comune: "Roma", lat: 42.0650, lng: 12.3900, orari: ["06:17", "08:37", "13:07"] },
+          { fermata: "Via Cadorna", comune: "Nepi", lat: 42.2452, lng: 12.3490, orari: ["06:42", "—", "—"] },
+          { fermata: "Via Roma Via Matteotti", comune: "Castel Sant'Elia", lat: 42.2539, lng: 12.3711, orari: ["06:46", "09:33", "15:21"] },
+          { fermata: "Via Roma Via Galilei", comune: "Nepi", lat: 42.2465, lng: 12.3530, orari: ["06:51", "09:38", "15:26"] },
+          { fermata: "Liceo / Scuole Medie", comune: "Nepi", lat: 42.2485, lng: 12.3510, orari: ["07:36", "—", "14:10"] }
+        ]
+      },
+      "TU241": {
+        percorsi: [
+          { gruppo: "CAPRANICA / P.LE RIMEMBRANZE", code: "A", titolo: "da P. le Rimembranze a P. le Rimembranze", note: "Percorso principale · 1 corsa in totale, 1 nel giorno · 17,4 km", principale: true },
+          { gruppo: "CAPRANICA / P.LE RIMEMBRANZE", code: "B", titolo: "da P. le Rimembranze a P. le Rimembranze", note: "Passa anche da Via Alessi; non passa da Via Zuccari · variante · 1 corsa in totale, 1 nel giorno · 17,4 km" }
+        ],
+        colonneOrari: ["Corsa A", "Corsa B"],
+        fermate: [
+          { fermata: "P. le Rimembranze", comune: "Capranica", lat: 42.2564, lng: 12.1694, orari: ["Partenza", "Partenza"] },
+          { fermata: "Via Zuccari", comune: "Capranica", lat: 42.2578, lng: 12.1665, orari: ["Passa", "—"] },
+          { fermata: "Via Alessi", comune: "Capranica", lat: 42.2548, lng: 12.1720, orari: ["—", "Passa"] },
+          { fermata: "P. le Rimembranze", comune: "Capranica", lat: 42.2564, lng: 12.1694, orari: ["Arrivo", "Arrivo"] }
+        ]
+      },
+      "VT108": {
+        percorsi: [
+          { gruppo: "VIGNANELLO / TALANO", code: "A", titolo: "da Talano a Talano", note: "Percorso principale · 7 corse in totale, 7 nel giorno · 13,5 km", principale: true }
+        ],
+        colonneOrari: ["1", "2"],
+        fermate: [
+          { fermata: "Talano", comune: "Vignanello", lat: 42.3831, lng: 12.2781, orari: ["07:30", "09:00"] },
+          { fermata: "Via San Rocco", comune: "Vignanello", lat: 42.3842, lng: 12.2750, orari: ["07:35", "09:05"] },
+          { fermata: "Via San Rocco Via Don Minzoni", comune: "Vallerano", lat: 42.3850, lng: 12.2636, orari: ["07:36", "09:06"] },
+          { fermata: "Zona Industriale", comune: "Canepina", lat: 42.3838, lng: 12.2440, orari: ["07:40", "09:10"] },
+          { fermata: "Via Viterbo Via Braccini", comune: "Canepina", lat: 42.3822, lng: 12.2314, orari: ["07:45", "09:15"] },
+          { fermata: "Via Vallerano Via Roma", comune: "Canepina", lat: 42.3815, lng: 12.2355, orari: ["07:50", "09:20"] },
+          { fermata: "Via Canepinese Via Alvaro", comune: "Vallerano", lat: 42.3844, lng: 12.2615, orari: ["07:52", "09:22"] },
+          { fermata: "Via San Rocco", comune: "Vignanello", lat: 42.3842, lng: 12.2750, orari: ["07:56", "09:26"] },
+          { fermata: "Talano", comune: "Vignanello", lat: 42.3831, lng: 12.2781, orari: ["07:58", "09:28"] }
+        ]
+      }
+    };
+
+    let activeComuni = FALLBACK_COMUNI.slice();
+    let COMUNI_BY_NAME = new Map();
+    let COMUNI_BY_LENGTH = [];
+    let COMUNI_SERVITI_BY_LINE = new Map();
+
+    function rebuildIndexes() {
+      COMUNI_BY_NAME = new Map(activeComuni.map(c => [c.comune.toLowerCase(), c]));
+      COMUNI_BY_LENGTH = [...activeComuni].sort((a, b) => b.comune.length - a.comune.length);
+      COMUNI_SERVITI_BY_LINE = new Map();
+      activeComuni.forEach(c => {
+        (c.linee || []).forEach(l => {
+          if (!COMUNI_SERVITI_BY_LINE.has(l.id)) COMUNI_SERVITI_BY_LINE.set(l.id, []);
+          COMUNI_SERVITI_BY_LINE.get(l.id).push(c);
+        });
+      });
+    }
+    rebuildIndexes();
+
+    const state = {
+      tab: "percorsi",
+      selectedComune: "",
+      dayMode: "scolastico",
+      lineQuery: "",
+      isIframe: window.self !== window.top
+    };
+
+    let activeLineMap = null;
+    let activeMapBounds = null;
+    let leafletPromise = null;
+
+    function loadLeafletOnce() {
+      if (typeof L !== "undefined") return Promise.resolve(L);
+      if (leafletPromise) return leafletPromise;
+      leafletPromise = new Promise((resolve, reject) => {
+        const css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+        css.crossOrigin = "";
+        document.head.appendChild(css);
+
+        const script = document.createElement("script");
+        script.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+        script.crossOrigin = "";
+        script.onload = () => resolve(window.L);
+        script.onerror = () => reject(new Error("Impossibile caricare Leaflet"));
+        document.body.appendChild(script);
+      });
+      return leafletPromise;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const toRad = d => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    const VALID_TABS = ["percorsi", "linee", "biglietti"];
+
+    function setTab(tabName) {
+      const targetTab = VALID_TABS.includes(tabName) ? tabName : "percorsi";
+      state.tab = targetTab;
+
+      VALID_TABS.forEach(t => {
+        const viewEl = document.getElementById("view-" + t);
+        const tabEl = document.getElementById("tab-" + t);
+        const isCurrent = t === targetTab;
+        if (viewEl) viewEl.classList.toggle("hidden", !isCurrent);
+        if (tabEl) tabEl.setAttribute("aria-selected", String(isCurrent));
+      });
+
+      if (targetTab === "linee") {
+        renderComuniLines();
+        if (activeLineMap) {
+          setTimeout(() => {
+            if (activeLineMap) activeLineMap.invalidateSize();
+          }, 60);
+        }
+      }
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const requested = btn.dataset.tab || btn.id.replace(/^tab-/, "");
+        setTab(requested);
+      });
+    });
+
+    const aaToggle = document.getElementById("aaToggle");
+    const aaPanel = document.getElementById("aaPanel");
+    if (aaToggle && aaPanel) {
+      aaToggle.addEventListener("click", () => {
+        const open = aaPanel.classList.toggle("hidden") === false;
+        aaToggle.setAttribute("aria-expanded", String(open));
+      });
+    }
+
+    document.querySelectorAll("[data-scale]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.documentElement.style.setProperty("--font-scale", btn.dataset.scale);
+        document.querySelectorAll("[data-scale]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      });
+    });
+
+    document.querySelectorAll("[data-contrast]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.body.classList.toggle("high-contrast", btn.dataset.contrast === "on");
+        document.querySelectorAll("[data-contrast]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      });
+    });
+
+    function getDayFactor() {
+      if (state.dayMode === "non-scolastico") return 0.72;
+      if (state.dayMode === "festivo") return 0.35;
+      return 1;
+    }
+
+    function normalizeLineQuery(raw) {
+      return raw
+        .trim()
+        .toLowerCase()
+        .replace(/^linea\s*/i, "")
+        .trim();
+    }
+
+    function matchesLineTerm(l, rawQ) {
+      const q = rawQ.trim().toLowerCase();
+      const lineNum = normalizeLineQuery(rawQ);
+      if (!q) return true;
+      const badgeLow = l.badge.toLowerCase();
+      const idLow = l.id.toLowerCase();
+      const trattaLow = l.tratta.toLowerCase();
+      const internal = LINE_INTERNAL_DATA[l.id];
+      const stopHit = internal && Array.isArray(internal.fermate)
+        ? internal.fermate.some(f => f.fermata.toLowerCase().includes(q) || f.comune.toLowerCase().includes(q))
+        : false;
+      return (
+        badgeLow === lineNum ||
+        badgeLow.includes(lineNum) ||
+        idLow.includes(q) ||
+        idLow.includes(lineNum) ||
+        trattaLow.includes(q) ||
+        (lineNum.length >= 2 && trattaLow.includes(lineNum)) ||
+        stopHit
+      );
+    }
+
+    function closeAllDropdowns() {
+      const fromSuggest = document.getElementById("fromSuggest");
+      const toSuggest = document.getElementById("toSuggest");
+      const stopDropdown = document.getElementById("stopDropdown");
+      const stopTrigger = document.getElementById("stopSelectorTrigger");
+      if (fromSuggest) fromSuggest.classList.add("hidden");
+      if (toSuggest) toSuggest.classList.add("hidden");
+      if (stopDropdown) stopDropdown.classList.add("hidden");
+      if (stopTrigger) stopTrigger.setAttribute("aria-expanded", "false");
+    }
+
+    function clearSelectedStop(notify = false) {
+      state.selectedComune = "";
+      const stopLabel = document.getElementById("stopSelectorLabel");
+      const clearBtn = document.getElementById("clearSelectedStopBtn");
+      const filterInput = document.getElementById("stopFilterInput");
+      const dd = document.getElementById("stopDropdown");
+      const trigger = document.getElementById("stopSelectorTrigger");
+      const arrivalsEl = document.getElementById("arrivalsContainer");
+      const gpsNoticeEl = document.getElementById("gpsNotice");
+
+      if (stopLabel) stopLabel.textContent = "Seleziona un comune o fermata…";
+      if (clearBtn) clearBtn.classList.add("hidden");
+      if (filterInput) filterInput.value = "";
+      if (dd) dd.classList.add("hidden");
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+      if (arrivalsEl) arrivalsEl.innerHTML = "";
+      if (gpsNoticeEl) gpsNoticeEl.classList.add("hidden");
+      renderStopOptions("");
+      if (notify) showToast("Comune selezionato cancellato");
+    }
+
+    const clearSelectedStopBtn = document.getElementById("clearSelectedStopBtn");
+    if (clearSelectedStopBtn) {
+      clearSelectedStopBtn.addEventListener("click", () => clearSelectedStop(true));
+    }
+
+    function renderArrivalsForComune(comuneName, distKm = null) {
+      const obj = activeComuni.find(c => c.comune === comuneName);
+      const container = document.getElementById("arrivalsContainer");
+      const label = document.getElementById("stopSelectorLabel");
+      const clearBtn = document.getElementById("clearSelectedStopBtn");
+      if (!obj || !container) return;
+
+      state.selectedComune = obj.comune;
+      if (label) {
+        label.textContent = distKm !== null
+          ? `${obj.comune} (CAP ${obj.cap}) · ~${distKm.toFixed(1)} km`
+          : `${obj.comune} (CAP ${obj.cap})`;
+      }
+      if (clearBtn) clearBtn.classList.remove("hidden");
+
+      const now = new Date();
+      const baseMin = now.getHours() * 60 + now.getMinutes();
+
+      container.innerHTML = obj.linee.map((ln, idx) => {
+        const waitMin = ((idx * 9 + (baseMin % 14) + 4) % 28) + 2;
+        const arrTotal = baseMin + waitMin;
+        const hh = String(Math.floor((arrTotal % 1440) / 60)).padStart(2, "0");
+        const mm = String(arrTotal % 60).padStart(2, "0");
+        return `
+          <button type="button" class="arrival-item" data-arrival-line="${escapeHtml(ln.id)}" data-arrival-comune="${escapeHtml(obj.comune)}">
+            <div class="linea-main">
+              <span class="line-badge" style="background:${escapeHtml(ln.color)}">${escapeHtml(ln.badge)}</span>
+              <div>
+                <div class="linea-title">${escapeHtml(ln.tratta)}</div>
+                <div class="linea-sub">Passaggio stimato alle <strong>${hh}:${mm}</strong> · Tocca per percorsi interni e fermate ›</div>
+              </div>
+            </div>
+            <span class="eta-pill">tra ${waitMin} min</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    const arrivalsContainer = document.getElementById("arrivalsContainer");
+    if (arrivalsContainer) {
+      arrivalsContainer.addEventListener("click", e => {
+        const btn = e.target.closest("[data-arrival-line]");
+        if (!btn) return;
+        setTab("linee");
+        openLineDetail(btn.dataset.arrivalLine, btn.dataset.arrivalComune);
+      });
+    }
+
+    function scoreComuneMatch(c, q) {
+      const nome = c.comune.toLowerCase();
+      const lineNum = normalizeLineQuery(q);
+      if (nome === q) return 0;
+      if (nome.startsWith(q)) return 1;
+      if (nome.includes(q)) return 2;
+      if (c.linee.some(l => l.badge.toLowerCase() === lineNum)) return 3;
+      if (c.cap === q) return 4;
+      return 5;
+    }
+
+    function renderStopOptions(filterText = "") {
+      const q = filterText.trim().toLowerCase();
+      const isFiveDigitCap = /^\d{5}$/.test(q);
+      const box = document.getElementById("stopOptionsContainer");
+      if (!box) return;
+      const matches = activeComuni
+        .filter(c =>
+          !q ||
+          c.comune.toLowerCase().includes(q) ||
+          (isFiveDigitCap && c.cap === q) ||
+          c.linee.some(l => matchesLineTerm(l, q))
+        )
+        .sort((a, b) => {
+          if (!q) return a.comune.localeCompare(b.comune, "it");
+          const diff = scoreComuneMatch(a, q) - scoreComuneMatch(b, q);
+          return diff !== 0 ? diff : a.comune.localeCompare(b.comune, "it");
+        });
+
+      box.innerHTML = matches.map(c => `
+        <button type="button" class="dropdown-item" data-pick-comune="${escapeHtml(c.comune)}">
+          <span><strong>${escapeHtml(c.comune)}</strong> <span class="dropdown-sub">CAP ${escapeHtml(c.cap)}</span></span>
+          <span class="dropdown-sub">Linee: ${c.linee.map(l => escapeHtml(l.badge)).join(", ")}</span>
+        </button>
+      `).join("") || `<div class="dropdown-item"><span class="dropdown-sub">Nessun comune trovato</span></div>`;
+    }
+
+    const stopOptionsContainer = document.getElementById("stopOptionsContainer");
+    if (stopOptionsContainer) {
+      stopOptionsContainer.addEventListener("click", e => {
+        const item = e.target.closest("[data-pick-comune]");
+        if (!item) return;
+        renderArrivalsForComune(item.dataset.pickComune);
+        closeAllDropdowns();
+      });
+    }
+
+    const stopSelectorTrigger = document.getElementById("stopSelectorTrigger");
+    if (stopSelectorTrigger) {
+      stopSelectorTrigger.addEventListener("click", () => {
+        const dd = document.getElementById("stopDropdown");
+        if (!dd) return;
+        const isOpen = dd.classList.toggle("hidden") === false;
+        stopSelectorTrigger.setAttribute("aria-expanded", String(isOpen));
+        if (isOpen) {
+          const stopFilter = document.getElementById("stopFilterInput");
+          if (stopFilter) {
+            stopFilter.value = "";
+            renderStopOptions("");
+            stopFilter.focus();
+          }
+        }
+      });
+    }
+
+    const stopFilterInput = document.getElementById("stopFilterInput");
+    if (stopFilterInput) {
+      stopFilterInput.addEventListener("input", e => renderStopOptions(e.target.value));
+    }
+
+    const clearStopFilterBtn = document.getElementById("clearStopFilterBtn");
+    if (clearStopFilterBtn) {
+      clearStopFilterBtn.addEventListener("click", () => {
+        const stopFilter = document.getElementById("stopFilterInput");
+        if (stopFilter) {
+          stopFilter.value = "";
+          renderStopOptions("");
+          stopFilter.focus();
+        }
+      });
+    }
+
+    const gpsBtn = document.getElementById("gpsBtn");
+    const gpsNotice = document.getElementById("gpsNotice");
+
+    function showQuickComuniFallback(reasonText) {
+      const quickList = ["Nepi", "Capranica", "Civita Castellana", "Montefiascone", "Bolsena", "Acquapendente"];
+      if (!gpsNotice) return;
+      gpsNotice.classList.remove("hidden");
+      gpsNotice.innerHTML = `
+        <div><strong>${escapeHtml(reasonText)}</strong></div>
+        <div class="linea-sub" style="margin-top:4px">Scegli un comune della Tuscia qui sotto oppure usa il selettore:</div>
+        <div class="quick-pills">
+          ${quickList.map(name => `<button type="button" class="pill-btn" data-quick-comune="${escapeHtml(name)}">${escapeHtml(name)}</button>`).join("")}
+        </div>
+      `;
+      showToast("Posizione GPS non accessibile: usa i pulsanti o il selettore");
+    }
+
+    if (gpsNotice) {
+      gpsNotice.addEventListener("click", e => {
+        const btn = e.target.closest("[data-quick-comune]");
+        if (!btn) return;
+        renderArrivalsForComune(btn.dataset.quickComune);
+        showToast("Posizione impostata su " + btn.dataset.quickComune);
+      });
+    }
+
+    if (gpsBtn) {
+      gpsBtn.addEventListener("click", () => {
+        const gpsBtnText = document.getElementById("gpsBtnText");
+        if (state.isIframe) {
+          showQuickComuniFallback("In anteprima o pagina incorporata il GPS del browser è limitato.");
+          return;
+        }
+        if (!navigator.geolocation) {
+          showQuickComuniFallback("Geolocalizzazione non supportata su questo dispositivo.");
+          return;
+        }
+
+        if (gpsBtnText) gpsBtnText.textContent = "Rilevamento posizione…";
+        navigator.geolocation.getCurrentPosition(
+          pos => {
+            if (gpsBtnText) gpsBtnText.textContent = "Usa la mia posizione (GPS)";
+            if (gpsNotice) gpsNotice.classList.add("hidden");
+            const { latitude, longitude } = pos.coords;
+            let best = activeComuni[0];
+            let bestDist = Infinity;
+            for (const c of activeComuni) {
+              const d = haversineKm(latitude, longitude, c.lat, c.lng);
+              if (d < bestDist) {
+                bestDist = d;
+                best = c;
+              }
+            }
+            if (best) {
+              renderArrivalsForComune(best.comune, bestDist);
+              showToast(`Comune più vicino: ${best.comune} (${bestDist.toFixed(1)} km)`);
+            }
+          },
+          () => {
+            if (gpsBtnText) gpsBtnText.textContent = "Usa la mia posizione (GPS)";
+            showQuickComuniFallback("Permesso GPS negato o non disponibile.");
+          },
+          { enableHighAccuracy: true, timeout: 4500, maximumAge: 60000 }
+        );
+      });
+    }
+
+    const STREET_PREFIXES = ["via ", "piazza ", "p.za ", "p.le ", "piazzale ", "viale ", "corso ", "c.so ", "largo ", "strada ", "localita ", "località ", "loc. "];
+
+    function detectComuneInText(cleanText) {
+      const padded = ` ${cleanText.replace(/,/g, " ")} `;
+      for (const c of COMUNI_BY_LENGTH) {
+        if (padded.includes(` ${c.comune.toLowerCase()} `)) {
+          return c;
+        }
+      }
+      return null;
+    }
+
+    function removeComuneToken(text, comuneName) {
+      const tokens = text.split(/[\s,]+/).filter(Boolean);
+      const cTokens = comuneName.toLowerCase().split(/\s+/);
+      const out = [];
+      let i = 0;
+      while (i < tokens.length) {
+        const sliceMatch = cTokens.every((ct, idx) => tokens[i + idx] === ct);
+        if (sliceMatch) {
+          i += cTokens.length;
+        } else {
+          out.push(tokens[i]);
+          i += 1;
+        }
+      }
+      return out.join(" ").trim();
+    }
+
+    function buildSearchSuggestions(rawQuery) {
+      const q = rawQuery.replace(/\(.*?\)/g, "").trim().toLowerCase();
+      if (!q) return [];
+      const isFiveDigitCap = /^\d{5}$/.test(q);
+
+      const results = [];
+
+      UDR6_LUOGHI.forEach(lg => {
+        const lblLow = lg.label.toLowerCase();
+        const mainPlace = lg.label.replace(/\(.*?\)/g, "").trim().toLowerCase();
+        const hitAlias = lg.alias.some(a => a.includes(q) || q.includes(a));
+        if (lblLow.includes(q) || mainPlace.includes(q) || hitAlias) {
+          const priority = mainPlace.startsWith(q) || lg.alias.some(a => a.startsWith(q)) ? 0.5 : 2.5;
+          const parentComune = COMUNI_BY_NAME.get(lg.comune.toLowerCase());
+          const lineBadges = parentComune
+            ? parentComune.linee.filter(l => lg.lineIds.includes(l.id)).map(l => `Linea ${l.badge}`)
+            : [];
+          results.push({
+            value: lg.label,
+            title: lg.label,
+            badgeText: "Via / Fermata",
+            sub: `${lg.comune} · ${lineBadges.join(", ") || "Rete UDR 6"}`,
+            priority
+          });
+        }
+      });
+
+      const hasStreetWord = STREET_PREFIXES.some(p => q.startsWith(p) || q.includes(" " + p));
+      const matchedComune = detectComuneInText(q);
+      if (hasStreetWord && matchedComune) {
+        const streetPart = removeComuneToken(q, matchedComune.comune).replace(/\b\w/g, ch => ch.toUpperCase());
+        const combinedLabel = streetPart ? `${streetPart} (${matchedComune.comune})` : matchedComune.comune;
+        results.push({
+          value: combinedLabel,
+          title: combinedLabel,
+          badgeText: `Indirizzo · ${matchedComune.comune}`,
+          sub: `Linee attive: ${matchedComune.linee.map(l => `Linea ${l.badge} · ${l.tratta}`).join(" | ")}`,
+          priority: 0.25
+        });
+      }
+
+      activeComuni.forEach(c => {
+        const matchComune =
+          c.comune.toLowerCase().includes(q) ||
+          (isFiveDigitCap && c.cap === q) ||
+          c.linee.some(l => l.tratta.toLowerCase().includes(q));
+        if (matchComune) {
+          results.push({
+            value: c.comune,
+            title: c.comune,
+            badgeText: `CAP ${c.cap}`,
+            sub: c.linee.map(l => `Linea ${l.badge} · ${l.tratta}`).join(" | "),
+            priority: scoreComuneMatch(c, q)
+          });
+        }
+      });
+
+      return results
+        .sort((a, b) => a.priority - b.priority || a.title.localeCompare(b.title, "it"))
+        .slice(0, 8);
+    }
+
+    function attachAutocomplete(inputId, suggestId) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(suggestId);
+      if (!input || !box) return;
+
+      function update() {
+        const hits = buildSearchSuggestions(input.value);
+        if (!hits.length) {
+          box.classList.add("hidden");
+          return;
+        }
+
+        box.innerHTML = hits.map(item => `
+          <button type="button" class="dropdown-item" data-val="${escapeHtml(item.value)}">
+            <span><strong>${escapeHtml(item.title)}</strong> <span class="dropdown-sub">(${escapeHtml(item.badgeText)})</span></span>
+            <span class="dropdown-sub">${escapeHtml(item.sub)}</span>
+          </button>
+        `).join("");
+        box.classList.remove("hidden");
+      }
+
+      box.addEventListener("click", e => {
+        const btn = e.target.closest("[data-val]");
+        if (!btn) return;
+        input.value = btn.dataset.val;
+        box.classList.add("hidden");
+      });
+
+      input.addEventListener("input", update);
+      input.addEventListener("focus", update);
+    }
+
+    attachAutocomplete("fromInput", "fromSuggest");
+    attachAutocomplete("toInput", "toSuggest");
+
+    document.addEventListener("click", e => {
+      if (e.target.closest(".nav-btn")) return;
+      if (!e.target.closest("#fromInput") && !e.target.closest("#fromSuggest")) {
+        const el = document.getElementById("fromSuggest");
+        if (el) el.classList.add("hidden");
+      }
+      if (!e.target.closest("#toInput") && !e.target.closest("#toSuggest")) {
+        const el = document.getElementById("toSuggest");
+        if (el) el.classList.add("hidden");
+      }
+      if (!e.target.closest("#stopSelectorTrigger") && !e.target.closest("#stopDropdown")) {
+        const dd = document.getElementById("stopDropdown");
+        const tr = document.getElementById("stopSelectorTrigger");
+        if (dd) dd.classList.add("hidden");
+        if (tr) tr.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("focusin", e => {
+      if (!e.target.closest("#fromInput") && !e.target.closest("#fromSuggest")) {
+        const el = document.getElementById("fromSuggest");
+        if (el) el.classList.add("hidden");
+      }
+      if (!e.target.closest("#toInput") && !e.target.closest("#toSuggest")) {
+        const el = document.getElementById("toSuggest");
+        if (el) el.classList.add("hidden");
+      }
+      if (!e.target.closest("#stopSelectorTrigger") && !e.target.closest("#stopDropdown")) {
+        const dd = document.getElementById("stopDropdown");
+        const tr = document.getElementById("stopSelectorTrigger");
+        if (dd) dd.classList.add("hidden");
+        if (tr) tr.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeAllDropdowns();
+      }
+    });
+
+    const swapBtn = document.getElementById("swapBtn");
+    if (swapBtn) {
+      swapBtn.addEventListener("click", () => {
+        const f = document.getElementById("fromInput");
+        const t = document.getElementById("toInput");
+        if (!f || !t) return;
+        const tmp = f.value;
+        f.value = t.value;
+        t.value = tmp;
+        if (resolveLocationLocal(f.value) && resolveLocationLocal(t.value)) {
+          const srBtn = document.getElementById("searchRouteBtn");
+          if (srBtn) srBtn.click();
+        }
+      });
+    }
+
+    function clearRouteSearch() {
+      const f = document.getElementById("fromInput");
+      const t = document.getElementById("toInput");
+      const fs = document.getElementById("fromSuggest");
+      const ts = document.getElementById("toSuggest");
+      const rr = document.getElementById("routeResults");
+      if (f) f.value = "";
+      if (t) t.value = "";
+      if (fs) fs.classList.add("hidden");
+      if (ts) ts.classList.add("hidden");
+      if (rr) rr.innerHTML = "";
+    }
+
+    const clearRouteBtn = document.getElementById("clearRouteBtn");
+    if (clearRouteBtn) {
+      clearRouteBtn.addEventListener("click", () => {
+        clearRouteSearch();
+        showToast("Ricerca percorso azzerata");
+      });
+    }
+
+    function resolveLocationLocal(rawQuery) {
+      const fullClean = rawQuery.trim().toLowerCase();
+      const noParen = rawQuery.replace(/\(.*?\)/g, "").trim().toLowerCase();
+      if (!noParen) return null;
+
+      const exactComune = activeComuni.find(c => c.comune.toLowerCase() === noParen || c.cap === noParen);
+      if (exactComune) {
+        return {
+          displayName: exactComune.comune,
+          comuneObj: exactComune,
+          isSpecificPlace: false,
+          isFreeAddress: false,
+          nearestStopLabel: null,
+          nearestDistKm: null,
+          preferredLineIds: null,
+          lat: exactComune.lat,
+          lng: exactComune.lng
+        };
+      }
+
+      const luogoHit = UDR6_LUOGHI.find(lg => {
+        const mainPlace = lg.label.replace(/\(.*?\)/g, "").trim().toLowerCase();
+        return (
+          lg.label.toLowerCase() === fullClean ||
+          mainPlace === noParen ||
+          mainPlace.includes(noParen) ||
+          lg.alias.some(a => a === noParen || noParen.includes(a))
+        );
+      });
+      if (luogoHit) {
+        const cObj = COMUNI_BY_NAME.get(luogoHit.comune.toLowerCase());
+        if (cObj) {
+          return {
+            displayName: luogoHit.label,
+            comuneObj: cObj,
+            isSpecificPlace: true,
+            isFreeAddress: false,
+            nearestStopLabel: luogoHit.label,
+            nearestDistKm: 0,
+            preferredLineIds: luogoHit.lineIds,
+            lat: luogoHit.lat,
+            lng: luogoHit.lng
+          };
+        }
+      }
+
+      const embeddedComune = detectComuneInText(fullClean);
+      if (embeddedComune) {
+        const streetOnly = removeComuneToken(fullClean, embeddedComune.comune);
+        const formattedStreet = streetOnly
+          ? `${streetOnly.replace(/\b\w/g, ch => ch.toUpperCase())} (${embeddedComune.comune})`
+          : embeddedComune.comune;
+        return {
+          displayName: formattedStreet,
+          comuneObj: embeddedComune,
+          isSpecificPlace: Boolean(streetOnly),
+          isFreeAddress: Boolean(streetOnly),
+          nearestStopLabel: streetOnly ? embeddedComune.comune : null,
+          nearestDistKm: streetOnly ? 0.6 : null,
+          preferredLineIds: null,
+          lat: embeddedComune.lat,
+          lng: embeddedComune.lng
+        };
+      }
+
+      const cHit =
+        activeComuni.find(c => c.comune.toLowerCase().startsWith(noParen)) ||
+        activeComuni.find(c => c.comune.toLowerCase().includes(noParen)) ||
+        null;
+
+      if (cHit) {
+        return {
+          displayName: cHit.comune,
+          comuneObj: cHit,
+          isSpecificPlace: false,
+          isFreeAddress: false,
+          nearestStopLabel: null,
+          nearestDistKm: null,
+          preferredLineIds: null,
+          lat: cHit.lat,
+          lng: cHit.lng
+        };
+      }
+      return null;
+    }
+
+    function getComuniServitiDaLinea(lineId) {
+      return COMUNI_SERVITI_BY_LINE.get(lineId) || [];
+    }
+
+    const routeResultsEl = document.getElementById("routeResults");
+    if (routeResultsEl) {
+      routeResultsEl.addEventListener("click", e => {
+        const btn = e.target.closest("[data-open-linea]");
+        if (!btn) return;
+        setTab("linee");
+        openLineDetail(btn.dataset.openLinea, btn.dataset.openComune);
+      });
+    }
+
+    const searchRouteBtn = document.getElementById("searchRouteBtn");
+    if (searchRouteBtn) {
+      searchRouteBtn.addEventListener("click", () => {
+        closeAllDropdowns();
+
+        const fromInput = document.getElementById("fromInput");
+        const toInput = document.getElementById("toInput");
+        const rawFrom = fromInput ? fromInput.value.trim() : "";
+        const rawTo = toInput ? toInput.value.trim() : "";
+        const resBox = routeResultsEl;
+        if (!resBox) return;
+
+        if (!rawFrom || !rawTo) {
+          resBox.innerHTML = `<div class="notice-box">Inserisci sia la <strong>Partenza (Da)</strong> sia l'<strong>Arrivo (A)</strong> per calcolare il percorso.</div>`;
+          return;
+        }
+
+        const fromLoc = resolveLocationLocal(rawFrom);
+        const toLoc = resolveLocationLocal(rawTo);
+
+        if (!fromLoc || !toLoc) {
+          resBox.innerHTML = `<div class="notice-box">Località non riconosciuta nella rete UDR 6. Prova con una via e un comune come <em>Via Roma Nepi</em>, <em>Civita Castellana</em> o <em>Borghetto Stazione</em>.</div>`;
+          return;
+        }
+
+        const fromComune = fromLoc.comuneObj;
+        const toComune = toLoc.comuneObj;
+
+        if (fromLoc.displayName === toLoc.displayName && fromComune.comune === toComune.comune) {
+          resBox.innerHTML = `<div class="notice-box">Partenza e arrivo coincidono su <strong>${escapeHtml(fromLoc.displayName)}</strong>. Usa il riquadro in alto per i passaggi locali.</div>`;
+          return;
+        }
+
+        const distKm = Math.max(1.2, haversineKm(fromLoc.lat, fromLoc.lng, toLoc.lat, toLoc.lng));
+        const estMins = Math.max(8, Math.round(distKm * 1.9 + 5));
+
+        const addressNotes = [];
+        if (fromLoc.isFreeAddress && fromLoc.nearestStopLabel) {
+          addressNotes.push(`Partenza da <strong>${escapeHtml(fromLoc.displayName)}</strong> → riferimento: <strong>${escapeHtml(fromLoc.nearestStopLabel)}</strong>`);
+        }
+        if (toLoc.isFreeAddress && toLoc.nearestStopLabel) {
+          addressNotes.push(`Arrivo verso <strong>${escapeHtml(toLoc.displayName)}</strong> → riferimento: <strong>${escapeHtml(toLoc.nearestStopLabel)}</strong>`);
+        }
+        const addressNoteHtml = addressNotes.length
+          ? `<div class="linea-sub" style="margin-top:8px;color:var(--forest)">${addressNotes.join("<br/>")}</div>`
+          : "";
+
+        let directLines = fromComune.linee.filter(lFrom =>
+          toComune.linee.some(lTo => lTo.id === lFrom.id)
+        );
+
+        if (fromLoc.preferredLineIds) {
+          const filtered = directLines.filter(l => fromLoc.preferredLineIds.includes(l.id));
+          if (filtered.length > 0) directLines = filtered;
+        }
+        if (toLoc.preferredLineIds) {
+          const filtered = directLines.filter(l => toLoc.preferredLineIds.includes(l.id));
+          if (filtered.length > 0) directLines = filtered;
+        }
+
+        if (directLines.length > 0) {
+          resBox.innerHTML = directLines.map(ln => {
+            const comuniToccati = getComuniServitiDaLinea(ln.id).map(c => c.comune);
+            const idxStart = comuniToccati.indexOf(fromComune.comune);
+            const idxEnd = comuniToccati.indexOf(toComune.comune);
+            let tappe = [];
+            if (idxStart !== -1 && idxEnd !== -1 && fromComune.comune !== toComune.comune) {
+              tappe = idxStart <= idxEnd
+                ? comuniToccati.slice(idxStart, idxEnd + 1)
+                : comuniToccati.slice(idxEnd, idxStart + 1).reverse();
+            } else {
+              tappe = [fromLoc.displayName, toLoc.displayName];
+            }
+
+            return `
+              <div class="route-card">
+                <div class="route-card-head">
+                  <div class="linea-main">
+                    <span class="line-badge" style="background:${escapeHtml(ln.color)}">${escapeHtml(ln.badge)}</span>
+                    <div>
+                      <div class="linea-title">${escapeHtml(fromLoc.displayName)} → ${escapeHtml(toLoc.displayName)}</div>
+                      <div class="linea-sub">Linea ${escapeHtml(ln.badge)} (${escapeHtml(ln.tratta)}) · ${ln.corse} corse/giorno</div>
+                    </div>
+                  </div>
+                  <span class="eta-pill">Diretto · ~${estMins} min</span>
+                </div>
+
+                <div class="route-steps">
+                  <div class="route-step">
+                    <strong>Partenza: ${escapeHtml(fromLoc.displayName)}</strong> (${escapeHtml(fromComune.cap)})
+                    <div class="linea-sub">Fermata/polo di riferimento: <strong>${escapeHtml(fromLoc.nearestStopLabel || fromComune.comune)}</strong> · Linea ${escapeHtml(ln.badge)}</div>
+                  </div>
+                  ${tappe.length > 2 ? `
+                    <div class="route-step transfer">
+                      <span class="linea-sub">Passa per: <strong>${tappe.slice(1, -1).map(escapeHtml).join(" → ")}</strong></span>
+                    </div>
+                  ` : ""}
+                  <div class="route-step">
+                    <strong>Arrivo: ${escapeHtml(toLoc.displayName)}</strong> (${escapeHtml(toComune.cap)})
+                    <div class="linea-sub">Fermata/polo di riferimento: <strong>${escapeHtml(toLoc.nearestStopLabel || toComune.comune)}</strong> · ~${distKm.toFixed(1)} km</div>
+                  </div>
+                </div>
+
+                ${addressNoteHtml}
+
+                <div style="margin-top:12px;display:flex;justify-content:flex-end">
+                  <button type="button" class="btn-secondary" data-open-linea="${escapeHtml(ln.id)}" data-open-comune="${escapeHtml(fromComune.comune)}">Vedi percorsi e fermate Linea ${escapeHtml(ln.badge)}</button>
+                </div>
+              </div>
+            `;
+          }).join("");
+        } else {
+          const transferOptions = [];
+          const startLines = fromLoc.preferredLineIds
+            ? fromComune.linee.filter(l => fromLoc.preferredLineIds.includes(l.id))
+            : fromComune.linee;
+
+          for (const l1 of startLines) {
+            const comuniL1 = getComuniServitiDaLinea(l1.id).map(c => c.comune);
+            for (const hubName of comuniL1) {
+              if (hubName === fromComune.comune || hubName === toComune.comune) continue;
+              const hubObj = COMUNI_BY_NAME.get(hubName.toLowerCase());
+              if (!hubObj) continue;
+              const l2 = hubObj.linee.find(lx => {
+                const reachesToComune = toComune.linee.some(lt => lt.id === lx.id);
+                const matchesToPlace = !toLoc.preferredLineIds || toLoc.preferredLineIds.includes(lx.id);
+                return reachesToComune && matchesToPlace;
+              });
+              if (l2) {
+                const key = `${l1.id}-${hubName}-${l2.id}`;
+                if (!transferOptions.some(o => o.key === key)) {
+                  transferOptions.push({ key, l1, hub: hubObj, l2 });
+                }
+              }
+            }
+          }
+
+          if (transferOptions.length > 0) {
+            resBox.innerHTML = transferOptions.slice(0, 4).map(opt => `
+              <div class="route-card">
+                <div class="route-card-head">
+                  <div class="linea-main">
+                    <span class="line-badge" style="background:${escapeHtml(opt.l1.color)}">${escapeHtml(opt.l1.badge)}</span>
+                    <span style="font-weight:800;color:var(--muted)">→</span>
+                    <span class="line-badge" style="background:${escapeHtml(opt.l2.color)}">${escapeHtml(opt.l2.badge)}</span>
+                    <div>
+                      <div class="linea-title">${escapeHtml(fromLoc.displayName)} → ${escapeHtml(toLoc.displayName)}</div>
+                      <div class="linea-sub">Cambio a <strong>${escapeHtml(opt.hub.comune)}</strong></div>
+                    </div>
+                  </div>
+                  <span class="transfer-pill">1 cambio · ~${estMins + 12} min</span>
+                </div>
+
+                <div class="route-steps">
+                  <div class="route-step">
+                    <strong>1. Parti da ${escapeHtml(fromLoc.displayName)}</strong> con <strong>Linea ${escapeHtml(opt.l1.badge)}</strong>
+                    <div class="linea-sub">Fermata/polo più vicino: <strong>${escapeHtml(fromLoc.nearestStopLabel || fromComune.comune)}</strong> · ${escapeHtml(opt.l1.tratta)}</div>
+                  </div>
+                  <div class="route-step transfer">
+                    <strong>2. Cambio bus a ${escapeHtml(opt.hub.comune)}</strong> (${escapeHtml(opt.hub.cap)})
+                    <div class="linea-sub">Coincidenza con Linea ${escapeHtml(opt.l2.badge)}</div>
+                  </div>
+                  <div class="route-step">
+                    <strong>3. Arrivo a ${escapeHtml(toLoc.displayName)}</strong> con <strong>Linea ${escapeHtml(opt.l2.badge)}</strong>
+                    <div class="linea-sub">Fermata/polo più vicino: <strong>${escapeHtml(toLoc.nearestStopLabel || toComune.comune)}</strong> · ${escapeHtml(opt.l2.tratta)}</div>
+                  </div>
+                </div>
+
+                ${addressNoteHtml}
+
+                <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+                  <button type="button" class="btn-secondary" data-open-linea="${escapeHtml(opt.l1.id)}" data-open-comune="${escapeHtml(fromComune.comune)}">Orari Linea ${escapeHtml(opt.l1.badge)}</button>
+                  <button type="button" class="btn-secondary" data-open-linea="${escapeHtml(opt.l2.id)}" data-open-comune="${escapeHtml(opt.hub.comune)}">Orari Linea ${escapeHtml(opt.l2.badge)}</button>
+                </div>
+              </div>
+            `).join("");
+          } else {
+            resBox.innerHTML = `
+              <div class="notice-box">
+                <strong>Nessun collegamento diretto o con 1 cambio UDR 6 trovato tra ${escapeHtml(fromLoc.displayName)} e ${escapeHtml(toLoc.displayName)}.</strong>
+                <div class="linea-sub" style="margin-top:6px">
+                  Linee da <strong>${escapeHtml(fromComune.comune)}</strong>: ${fromComune.linee.map(l => `Linea ${escapeHtml(l.badge)} (${escapeHtml(l.tratta)})`).join(", ")}.<br/>
+                  Linee per <strong>${escapeHtml(toComune.comune)}</strong>: ${toComune.linee.map(l => `Linea ${escapeHtml(l.badge)} (${escapeHtml(l.tratta)})`).join(", ")}.<br/>
+                  Per tratte interprovinciali lunghe verifica anche l'integrazione regionale Cotral (biglietto UDR-Cotral € 2,10).
+                </div>
+                ${addressNoteHtml}
+              </div>
+            `;
+          }
+        }
+      });
+    }
+
+    function buildLocalLoopPoints(centerPt) {
+      const dLat = 0.014;
+      const dLng = 0.018;
+      return [
+        { name: `${centerPt.name} · Centro`, lat: centerPt.lat, lng: centerPt.lng },
+        { name: `${centerPt.name} · Nord`, lat: centerPt.lat + dLat, lng: centerPt.lng - dLng * 0.4 },
+        { name: `${centerPt.name} · Est`, lat: centerPt.lat + dLat * 0.2, lng: centerPt.lng + dLng },
+        { name: `${centerPt.name} · Sud`, lat: centerPt.lat - dLat, lng: centerPt.lng + dLng * 0.3 },
+        { name: `${centerPt.name} · Ovest`, lat: centerPt.lat - dLat * 0.2, lng: centerPt.lng - dLng },
+        { name: `${centerPt.name} · Centro`, lat: centerPt.lat, lng: centerPt.lng }
+      ];
+    }
+
+    async function fetchRoadGeometry(waypoints) {
+      if (waypoints.length < 2) return null;
+      const coords = waypoints.map(p => `${p.lng.toFixed(5)},${p.lat.toFixed(5)}`).join(";");
+      const url = `https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson`;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 4500);
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) return null;
+        const data = await res.json();
+        const geom = data && data.routes && data.routes[0] && data.routes[0].geometry && data.routes[0].geometry.coordinates;
+        if (!Array.isArray(geom) || geom.length < 2) return null;
+        return geom.map(([lng, lat]) => [lat, lng]);
+      } catch (_) {
+        clearTimeout(timer);
+        return null;
+      }
+    }
+
+    async function renderLeafletEsriLineMap(containerId, points, lineColor) {
+      if (activeLineMap) {
+        activeLineMap.remove();
+        activeLineMap = null;
+      }
+      activeMapBounds = null;
+
+      const mapEl = document.getElementById(containerId);
+      const statusEl = document.getElementById("mapStatusTag");
+      if (!mapEl || !points.length) return;
+
+      let leafletLib;
+      try {
+        leafletLib = await loadLeafletOnce();
+      } catch (_) {
+        if (statusEl) statusEl.textContent = "Mappa non disponibile";
+        return;
+      }
+
+      if (!document.getElementById(containerId)) return;
+
+      const isSinglePoint = points.length === 1;
+      const effectivePoints = isSinglePoint ? buildLocalLoopPoints(points[0]) : points;
+
+      const map = leafletLib.map(containerId, {
+        zoomControl: true,
+        scrollWheelZoom: false
+      });
+
+      const esriImagery = leafletLib.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        {
+          attribution: "Tiles &copy; Esri",
+          maxZoom: 18
+        }
+      );
+
+      const esriLabels = leafletLib.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",
+        {
+          attribution: "Esri Transportation",
+          maxZoom: 18,
+          opacity: 0.75
+        }
+      );
+
+      esriImagery.addTo(map);
+      esriLabels.addTo(map);
+
+      const fallbackLatLngs = effectivePoints.map(p => [p.lat, p.lng]);
+      const polylineLayer = leafletLib.polyline(fallbackLatLngs, {
+        color: lineColor || "#E85D1A",
+        weight: 5,
+        opacity: 0.92
+      }).addTo(map);
+
+      const markersToShow = isSinglePoint ? effectivePoints.slice(0, -1) : effectivePoints;
+      markersToShow.forEach((pt, i) => {
+        const isEndpoint = !isSinglePoint && (i === 0 || i === markersToShow.length - 1);
+        leafletLib.circleMarker([pt.lat, pt.lng], {
+          radius: isEndpoint ? 8 : 6,
+          fillColor: isEndpoint ? "#E85D1A" : "#FFFFFF",
+          color: "#183A28",
+          weight: 2.5,
+          opacity: 1,
+          fillOpacity: 0.95
+        })
+          .bindPopup(`<strong>${i + 1}. ${escapeHtml(pt.name)}</strong>`)
+          .addTo(map);
+      });
+
+      const initialBounds = leafletLib.latLngBounds(fallbackLatLngs).pad(0.18);
+      activeMapBounds = initialBounds;
+      map.fitBounds(initialBounds);
+      activeLineMap = map;
+      if (statusEl) statusEl.textContent = "Calcolo tracciato stradale…";
+      setTimeout(() => map.invalidateSize(), 80);
+
+      const roadLatLngs = await fetchRoadGeometry(effectivePoints);
+      if (activeLineMap === map && roadLatLngs && roadLatLngs.length > 1) {
+        polylineLayer.setLatLngs(roadLatLngs);
+        const roadBounds = leafletLib.latLngBounds(roadLatLngs).pad(0.14);
+        activeMapBounds = roadBounds;
+        map.fitBounds(roadBounds);
+        if (statusEl) statusEl.textContent = "Tracciato stradale attivo";
+      } else if (activeLineMap === map && statusEl) {
+        statusEl.textContent = isSinglePoint ? "Circuito urbano" : "Collegamento tra tappe";
+      }
+    }
+
+    function getLineStructuredData(lineaObj, comuniObjs) {
+      const builtIn = LINE_INTERNAL_DATA[lineaObj.id] || {};
+      const corseDay = Math.max(1, Math.round(lineaObj.corse * getDayFactor()));
+      const kmInfo = lineaObj.kmMax ? ` · ${lineaObj.kmMax}` : "";
+
+      const percorsi = Array.isArray(lineaObj.percorsi) && lineaObj.percorsi.length
+        ? lineaObj.percorsi
+        : (Array.isArray(builtIn.percorsi) && builtIn.percorsi.length
+            ? builtIn.percorsi
+            : (() => {
+                const startCapolinea = comuniObjs.length ? comuniObjs[0].comune : lineaObj.tratta;
+                const endCapolinea = comuniObjs.length > 1 ? comuniObjs[comuniObjs.length - 1].comune : startCapolinea;
+                const titleRoute = startCapolinea === endCapolinea
+                  ? `da ${startCapolinea} a ${startCapolinea} (circolare / locale)`
+                  : `da ${startCapolinea} a ${endCapolinea} (e ritorno)`;
+                return [{
+                  gruppo: `${startCapolinea.toUpperCase()} / CAPOLINEA`,
+                  code: "A",
+                  titolo: titleRoute,
+                  note: `Percorso principale · ${lineaObj.corse} corse in totale, ${corseDay} nel giorno${kmInfo}`,
+                  principale: true
+                }];
+              })());
+
+      const fermate = Array.isArray(lineaObj.fermate) && lineaObj.fermate.length
+        ? lineaObj.fermate
+        : (Array.isArray(builtIn.fermate) && builtIn.fermate.length
+            ? builtIn.fermate
+            : comuniObjs.map((c, idx) => ({
+                fermata: idx === 0 || idx === comuniObjs.length - 1 ? `${c.comune} (Capolinea / Centro)` : `${c.comune} (Fermata principale)`,
+                comune: c.comune,
+                lat: c.lat,
+                lng: c.lng,
+                orari: Array.isArray(lineaObj.orari) && lineaObj.orari.length
+                  ? lineaObj.orari.slice(0, 3)
+                  : [`${corseDay} corse`]
+              })));
+
+      const colonneOrari = Array.isArray(lineaObj.colonneOrari) && lineaObj.colonneOrari.length
+        ? lineaObj.colonneOrari
+        : (Array.isArray(builtIn.colonneOrari) && builtIn.colonneOrari.length
+            ? builtIn.colonneOrari
+            : (fermate[0] && Array.isArray(fermate[0].orari) && fermate[0].orari.length > 1
+                ? fermate[0].orari.map((_, i) => String(i + 1))
+                : ["Corse / Orari"]));
+
+      return { percorsi, fermate, colonneOrari };
+    }
+
+    function renderLineVariantsHtml(percorsi) {
+      const groups = [];
+      const byGroup = new Map();
+      percorsi.forEach(p => {
+        const g = p.gruppo || "PERCORSI E VARIANTI DELLA LINEA";
+        if (!byGroup.has(g)) {
+          byGroup.set(g, []);
+          groups.push(g);
+        }
+        byGroup.get(g).push(p);
+      });
+
+      return `
+        <div class="variants-section">
+          ${groups.map(g => `
+            <div class="variants-section-title">▶ ${escapeHtml(g)}</div>
+            ${byGroup.get(g).map(p => `
+              <div class="variant-card ${p.principale ? "main-variant" : ""}">
+                <span class="variant-badge">${escapeHtml(p.code)}</span>
+                <div style="min-width:0">
+                  <div class="linea-title" style="font-size:0.92rem">${escapeHtml(p.titolo)}</div>
+                  <div class="linea-sub">${escapeHtml(p.note)}</div>
+                </div>
+              </div>
+            `).join("")}
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderStopsTimetableHtml(fermate, colonneOrari) {
+      const colsCount = colonneOrari.length;
+      return `
+        <div class="timetable-wrap">
+          <table class="timetable-table">
+            <thead>
+              <tr>
+                <th>Fermata</th>
+                ${colonneOrari.map(col => `<th class="time-col">${escapeHtml(col)}</th>`).join("")}
+              </tr>
+            </thead>
+            <tbody>
+              ${fermate.map(f => {
+                const cells = Array.from({ length: colsCount }, (_, idx) => {
+                  const val = Array.isArray(f.orari) && f.orari[idx] ? f.orari[idx] : "—";
+                  return `<td class="time-col">${escapeHtml(val)}</td>`;
+                }).join("");
+                return `
+                  <tr>
+                    <td>
+                      <span class="stop-main-name">${escapeHtml(f.fermata)}</span>
+                      <span class="stop-comune-sub">${escapeHtml(f.comune)}</span>
+                    </td>
+                    ${cells}
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function openLineDetail(lineId, comuneName) {
+      const comuneObj = activeComuni.find(c => c.comune === comuneName) || activeComuni.find(c => c.linee.some(l => l.id === lineId));
+      const lineaObj = comuneObj ? comuneObj.linee.find(l => l.id === lineId) || comuneObj.linee[0] : null;
+      const box = document.getElementById("lineDetailBox");
+      if (!lineaObj || !box) return;
+
+      const comuniObjs = getComuniServitiDaLinea(lineaObj.id);
+      const comuniCollegati = comuniObjs.map(c => c.comune);
+      const astralUrl = `https://udr6.astralspa.it/#linea-${encodeURIComponent(lineaObj.id)}`;
+      const { percorsi, fermate, colonneOrari } = getLineStructuredData(lineaObj, comuniObjs);
+
+      const mapPoints = fermate.some(f => typeof f.lat === "number" && typeof f.lng === "number")
+        ? fermate
+            .filter(f => typeof f.lat === "number" && typeof f.lng === "number")
+            .map(f => ({ name: `${f.fermata} (${f.comune})`, lat: f.lat, lng: f.lng }))
+        : comuniObjs.map(c => ({ name: c.comune, lat: c.lat, lng: c.lng }));
+
+      const variantsHtml = renderLineVariantsHtml(percorsi);
+      const timetableHtml = renderStopsTimetableHtml(fermate, colonneOrari);
+
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <div class="linea-main">
+            <span class="line-badge" style="background:${escapeHtml(lineaObj.color)}">${escapeHtml(lineaObj.badge)}</span>
+            <div>
+              <h3 class="card-title" style="margin:0;font-size:1.08rem">${escapeHtml(lineaObj.tratta)}</h3>
+              <div class="linea-sub">${comuniCollegati.map(escapeHtml).join(" · ")} · Codice ${escapeHtml(lineaObj.id)}</div>
+            </div>
+          </div>
+          <button type="button" id="closeDetailBtn" class="btn-secondary">Chiudi</button>
+        </div>
+
+        <div class="map-box">
+          <div class="map-box-header">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span>Mappa Esri &amp; tracciato · Linea ${escapeHtml(lineaObj.badge)}</span>
+              <span id="mapStatusTag" class="map-status-tag">Caricamento…</span>
+            </div>
+            <div class="map-toolbar">
+              <button type="button" id="recenterMapBtn" class="btn-ghost-clear" style="background:var(--surface)">Ricentra</button>
+              <a href="${astralUrl}" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:6px 10px;font-size:0.8rem">
+                Scheda su udr6.astralspa.it ↗
+              </a>
+            </div>
+          </div>
+          <div id="lineLeafletMap" class="leaflet-map-canvas" aria-label="Mappa del percorso della Linea ${escapeHtml(lineaObj.badge)}"></div>
+        </div>
+
+        ${variantsHtml}
+
+        <div class="variants-section-title">Fermate e orari del percorso</div>
+        ${timetableHtml}
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <a href="${astralUrl}" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            Apri su udr6.astralspa.it ↗
+          </a>
+          <button type="button" id="remindLineBtn" class="btn-secondary">Imposta promemoria</button>
+        </div>
+      `;
+      box.classList.remove("hidden");
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      renderLeafletEsriLineMap("lineLeafletMap", mapPoints, lineaObj.color);
+
+      const recenterBtn = document.getElementById("recenterMapBtn");
+      if (recenterBtn) {
+        recenterBtn.addEventListener("click", () => {
+          if (activeLineMap && activeMapBounds) {
+            activeLineMap.fitBounds(activeMapBounds);
+          }
+        });
+      }
+
+      const closeBtn = document.getElementById("closeDetailBtn");
+      if (closeBtn) {
+        closeBtn.addEventListener("click", () => {
+          if (activeLineMap) {
+            activeLineMap.remove();
+            activeLineMap = null;
+          }
+          activeMapBounds = null;
+          box.classList.add("hidden");
+        });
+      }
+
+      const remindBtn = document.getElementById("remindLineBtn");
+      if (remindBtn) {
+        remindBtn.addEventListener("click", () => {
+          showToast(`Promemoria impostato per Linea ${lineaObj.badge} (${lineaObj.tratta})`);
+        });
+      }
+    }
+
+    function renderComuniLines() {
+      const q = state.lineQuery.trim().toLowerCase();
+      const lineNum = normalizeLineQuery(q);
+      const isFiveDigitCap = /^\d{5}$/.test(q);
+      const factor = getDayFactor();
+      const host = document.getElementById("comuniLinesContainer");
+      if (!host) return;
+
+      const filtered = activeComuni.map(c => {
+        const cMatch = !q || c.comune.toLowerCase().includes(q) || (isFiveDigitCap && c.cap === q);
+        const lineeMatch = c.linee.filter(l => cMatch || matchesLineTerm(l, q));
+        return { ...c, linee: lineeMatch };
+      }).filter(c => c.linee.length > 0);
+
+      if (q) {
+        filtered.sort((a, b) => {
+          const aName = a.comune.toLowerCase();
+          const bName = b.comune.toLowerCase();
+
+          const aNameRank = aName === q ? 0 : (aName.startsWith(q) ? 1 : (aName.includes(q) ? 2 : 3));
+          const bNameRank = bName === q ? 0 : (bName.startsWith(q) ? 1 : (bName.includes(q) ? 2 : 3));
+          if (aNameRank !== bNameRank) return aNameRank - bNameRank;
+
+          const aExactLine = a.linee.some(l => l.badge.toLowerCase() === lineNum) ? 0 : 1;
+          const bExactLine = b.linee.some(l => l.badge.toLowerCase() === lineNum) ? 0 : 1;
+          if (aExactLine !== bExactLine) return aExactLine - bExactLine;
+
+          return a.comune.localeCompare(b.comune, "it");
+        });
+      }
+
+      host.innerHTML = filtered.map(c => `
+        <div class="comune-group">
+          <div class="comune-header">
+            <span>${escapeHtml(c.comune)}</span>
+            <span style="font-size:0.74rem;opacity:0.8">CAP ${escapeHtml(c.cap)}</span>
+          </div>
+          ${c.linee.map(l => {
+            const corseGiorno = Math.max(1, Math.round(l.corse * factor));
+            const internal = LINE_INTERNAL_DATA[l.id];
+            const variantiCount = Array.isArray(l.percorsi)
+              ? l.percorsi.length
+              : (internal && Array.isArray(internal.percorsi) ? internal.percorsi.length : 1);
+            const kmTxt = l.kmMax ? ` · ${l.kmMax}` : "";
+            const subInfo = variantiCount > 1
+              ? `${corseGiorno} corse · ${variantiCount} percorsi/varianti${kmTxt}`
+              : `${corseGiorno} corse · Percorso A${kmTxt}`;
+            return `
+              <button type="button" class="linea-row" data-line-id="${escapeHtml(l.id)}" data-comune-name="${escapeHtml(c.comune)}">
+                <div class="linea-main">
+                  <span class="line-badge" style="background:${escapeHtml(l.color)}">${escapeHtml(l.badge)}</span>
+                  <div>
+                    <div class="linea-title">${escapeHtml(l.tratta)}</div>
+                    <div class="linea-sub">${escapeHtml(subInfo)}</div>
+                  </div>
+                </div>
+                <span aria-hidden="true" style="font-weight:800;color:var(--muted)">›</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `).join("") || `<div class="card"><p class="card-sub" style="margin:0">Nessun comune o linea corrispondente a "<strong>${escapeHtml(state.lineQuery)}</strong>".</p></div>`;
+    }
+
+    const comuniLinesContainer = document.getElementById("comuniLinesContainer");
+    if (comuniLinesContainer) {
+      comuniLinesContainer.addEventListener("click", e => {
+        const btn = e.target.closest(".linea-row");
+        if (!btn) return;
+        openLineDetail(btn.dataset.lineId, btn.dataset.comuneName);
+      });
+    }
+
+    document.querySelectorAll(".day-mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.dayMode = btn.dataset.day;
+        document.querySelectorAll(".day-mode-btn").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        renderComuniLines();
+        if (state.selectedComune) renderArrivalsForComune(state.selectedComune);
+      });
+    });
+
+    let lineFilterTimer = null;
+    const lineSearchInput = document.getElementById("lineSearchInput");
+    if (lineSearchInput) {
+      lineSearchInput.addEventListener("input", e => {
+        state.lineQuery = e.target.value;
+        clearTimeout(lineFilterTimer);
+        lineFilterTimer = setTimeout(renderComuniLines, 90);
+      });
+    }
+
+    const clearLineSearchBtn = document.getElementById("clearLineSearchBtn");
+    if (clearLineSearchBtn) {
+      clearLineSearchBtn.addEventListener("click", () => {
+        clearTimeout(lineFilterTimer);
+        state.lineQuery = "";
+        if (lineSearchInput) lineSearchInput.value = "";
+        renderComuniLines();
+        showToast("Filtro linee cancellato");
+      });
+    }
+
+    function applyRemoteNotice(avviso) {
+      const box = document.getElementById("remoteNoticeBox");
+      if (!box) return;
+      if (avviso && avviso.attivo && String(avviso.testo || "").trim()) {
+        const titleHtml = avviso.titolo ? `<strong>${escapeHtml(avviso.titolo)}:</strong> ` : "";
+        box.innerHTML = `${titleHtml}${escapeHtml(avviso.testo)}`;
+        box.classList.remove("hidden");
+      } else {
+        box.innerHTML = "";
+        box.classList.add("hidden");
+      }
+    }
+
+    async function loadExternalDataJson() {
+      try {
+        const res = await fetch("./dati-udr6.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== "object") return;
+
+        if (data.avviso) {
+          applyRemoteNotice(data.avviso);
+        }
+        if (typeof data.orarioPeriodo === "string" && data.orarioPeriodo.trim()) {
+          const periodEl = document.getElementById("schedulePeriodText");
+          if (periodEl) {
+            periodEl.textContent = `T Mobility srl · Astral S.p.A. · ${data.orarioPeriodo.trim()}`;
+          }
+        }
+        if (Array.isArray(data.comuni) && data.comuni.length > 0) {
+          activeComuni = data.comuni;
+          rebuildIndexes();
+          renderStopOptions(stopFilterInput ? stopFilterInput.value : "");
+          renderComuniLines();
+          if (state.selectedComune) {
+            renderArrivalsForComune(state.selectedComune);
+          }
+        }
+      } catch (_) {
+        // Fallback silenzioso sui dati integrati
+      }
+    }
+
+    function resetSearchesOnOpen() {
+      clearSelectedStop(false);
+      state.lineQuery = "";
+      clearRouteSearch();
+      if (lineSearchInput) lineSearchInput.value = "";
+      if (activeLineMap) {
+        activeLineMap.remove();
+        activeLineMap = null;
+      }
+      activeMapBounds = null;
+      const detailBox = document.getElementById("lineDetailBox");
+      if (detailBox) detailBox.classList.add("hidden");
+      renderComuniLines();
+      setTab(state.tab);
+    }
+
+    resetSearchesOnOpen();
+    loadExternalDataJson();
+    window.addEventListener("pageshow", e => {
+      if (e.persisted) {
+        resetSearchesOnOpen();
+        loadExternalDataJson();
+      }
+    });
+  </script>
+</body>
+</html>
