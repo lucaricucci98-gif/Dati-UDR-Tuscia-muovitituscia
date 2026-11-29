@@ -322,6 +322,55 @@
       font-size: 0.88rem;
     }
 
+    .kofi-banner {
+      background: var(--surface-warm);
+      border: 1.5px solid #E8C77B;
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+
+    .kofi-text {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .kofi-title {
+      margin: 0 0 3px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--forest);
+    }
+
+    .kofi-sub {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .kofi-btn {
+      background: #FF5E5B;
+      color: #FFFFFF;
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+      transition: opacity 0.15s ease;
+    }
+    .kofi-btn:hover { opacity: 0.92; }
+
     .quick-pills {
       display: flex;
       flex-wrap: wrap;
@@ -796,8 +845,9 @@
     .legal-links {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 10px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .legal-links a {
@@ -805,6 +855,16 @@
       font-weight: 700;
       text-decoration: underline;
       text-underline-offset: 2px;
+    }
+
+    .legal-links a.kofi-footer-link {
+      background: #FF5E5B;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
     }
 
     .toast-banner {
@@ -988,6 +1048,23 @@
         <button type="button" id="searchRouteBtn" class="btn-primary">Calcola percorso</button>
         <div id="routeResults" class="arrivals-list"></div>
       </div>
+
+      <aside id="kofiBanner" class="kofi-banner" aria-label="Sostieni il progetto Muoviti Tuscia">
+        <div class="kofi-text">
+          <h3 class="kofi-title">Ti è utile Muoviti Tuscia?</h3>
+          <p class="kofi-sub">Il progetto è gratuito e indipendente: puoi offrire un caffè per sostenere il dominio e gli aggiornamenti.</p>
+        </div>
+        <a id="kofiBannerBtn" href="https://ko-fi.com/lucaricucci" target="_blank" rel="noopener noreferrer" class="kofi-btn">
+          <svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+            <line x1="6" y1="1" x2="6" y2="4"></line>
+            <line x1="10" y1="1" x2="10" y2="4"></line>
+            <line x1="14" y1="1" x2="14" y2="4"></line>
+          </svg>
+          <span>Sostieni su Ko-fi</span>
+        </a>
+      </aside>
     </section>
 
     <!-- TAB 2: PERCORSI E LINEE -->
@@ -1142,6 +1219,7 @@
       <div class="legal-links">
         <a href="https://udr6.astralspa.it/" target="_blank" rel="noopener noreferrer">Portale Ufficiale UDR 6 (Astral S.p.A.) ↗</a>
         <a href="https://udr.astralspa.it/abbonamenti/" target="_blank" rel="noopener noreferrer">Tariffe e Abbonamenti UDR ↗</a>
+        <a href="https://ko-fi.com/lucaricucci" target="_blank" rel="noopener noreferrer" class="kofi-footer-link">☕ Sostieni su Ko-fi</a>
       </div>
     </footer>
   </main>
@@ -1182,7 +1260,7 @@
 
   <script>
     function escapeHtml(str) {
-      return String(str)
+      return String(str ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -1646,12 +1724,12 @@
       const q = rawQ.trim().toLowerCase();
       const lineNum = normalizeLineQuery(rawQ);
       if (!q) return true;
-      const badgeLow = l.badge.toLowerCase();
-      const idLow = l.id.toLowerCase();
-      const trattaLow = l.tratta.toLowerCase();
+      const badgeLow = String(l.badge || "").toLowerCase();
+      const idLow = String(l.id || "").toLowerCase();
+      const trattaLow = String(l.tratta || "").toLowerCase();
       const internal = LINE_INTERNAL_DATA[l.id];
       const stopHit = internal && Array.isArray(internal.fermate)
-        ? internal.fermate.some(f => f.fermata.toLowerCase().includes(q) || f.comune.toLowerCase().includes(q))
+        ? internal.fermate.some(f => String(f.fermata || "").toLowerCase().includes(q) || String(f.comune || "").toLowerCase().includes(q))
         : false;
       return (
         badgeLow === lineNum ||
@@ -1719,7 +1797,7 @@
       const now = new Date();
       const baseMin = now.getHours() * 60 + now.getMinutes();
 
-      container.innerHTML = obj.linee.map((ln, idx) => {
+      container.innerHTML = (obj.linee || []).map((ln, idx) => {
         const waitMin = ((idx * 9 + (baseMin % 14) + 4) % 28) + 2;
         const arrTotal = baseMin + waitMin;
         const hh = String(Math.floor((arrTotal % 1440) / 60)).padStart(2, "0");
@@ -1727,7 +1805,7 @@
         return `
           <button type="button" class="arrival-item" data-arrival-line="${escapeHtml(ln.id)}" data-arrival-comune="${escapeHtml(obj.comune)}">
             <div class="linea-main">
-              <span class="line-badge" style="background:${escapeHtml(ln.color)}">${escapeHtml(ln.badge)}</span>
+              <span class="line-badge" style="background:${escapeHtml(ln.color || "#183A28")}">${escapeHtml(ln.badge)}</span>
               <div>
                 <div class="linea-title">${escapeHtml(ln.tratta)}</div>
                 <div class="linea-sub">Passaggio stimato alle <strong>${hh}:${mm}</strong> · Tocca per percorsi interni e fermate ›</div>
@@ -1755,7 +1833,7 @@
       if (nome === q) return 0;
       if (nome.startsWith(q)) return 1;
       if (nome.includes(q)) return 2;
-      if (c.linee.some(l => l.badge.toLowerCase() === lineNum)) return 3;
+      if ((c.linee || []).some(l => String(l.badge || "").toLowerCase() === lineNum)) return 3;
       if (c.cap === q) return 4;
       return 5;
     }
@@ -1770,7 +1848,7 @@
           !q ||
           c.comune.toLowerCase().includes(q) ||
           (isFiveDigitCap && c.cap === q) ||
-          c.linee.some(l => matchesLineTerm(l, q))
+          (c.linee || []).some(l => matchesLineTerm(l, q))
         )
         .sort((a, b) => {
           if (!q) return a.comune.localeCompare(b.comune, "it");
@@ -1781,7 +1859,7 @@
       box.innerHTML = matches.map(c => `
         <button type="button" class="dropdown-item" data-pick-comune="${escapeHtml(c.comune)}">
           <span><strong>${escapeHtml(c.comune)}</strong> <span class="dropdown-sub">CAP ${escapeHtml(c.cap)}</span></span>
-          <span class="dropdown-sub">Linee: ${c.linee.map(l => escapeHtml(l.badge)).join(", ")}</span>
+          <span class="dropdown-sub">Linee: ${(c.linee || []).map(l => escapeHtml(l.badge)).join(", ")}</span>
         </button>
       `).join("") || `<div class="dropdown-item"><span class="dropdown-sub">Nessun comune trovato</span></div>`;
     }
@@ -1878,6 +1956,7 @@
             let best = activeComuni[0];
             let bestDist = Infinity;
             for (const c of activeComuni) {
+              if (typeof c.lat !== "number" || typeof c.lng !== "number") continue;
               const d = haversineKm(latitude, longitude, c.lat, c.lng);
               if (d < bestDist) {
                 bestDist = d;
@@ -1942,7 +2021,7 @@
           const priority = mainPlace.startsWith(q) || lg.alias.some(a => a.startsWith(q)) ? 0.5 : 2.5;
           const parentComune = COMUNI_BY_NAME.get(lg.comune.toLowerCase());
           const lineBadges = parentComune
-            ? parentComune.linee.filter(l => lg.lineIds.includes(l.id)).map(l => `Linea ${l.badge}`)
+            ? (parentComune.linee || []).filter(l => lg.lineIds.includes(l.id)).map(l => `Linea ${l.badge}`)
             : [];
           results.push({
             value: lg.label,
@@ -1963,7 +2042,7 @@
           value: combinedLabel,
           title: combinedLabel,
           badgeText: `Indirizzo · ${matchedComune.comune}`,
-          sub: `Linee attive: ${matchedComune.linee.map(l => `Linea ${l.badge} · ${l.tratta}`).join(" | ")}`,
+          sub: `Linee attive: ${(matchedComune.linee || []).map(l => `Linea ${l.badge} · ${l.tratta}`).join(" | ")}`,
           priority: 0.25
         });
       }
@@ -1972,13 +2051,13 @@
         const matchComune =
           c.comune.toLowerCase().includes(q) ||
           (isFiveDigitCap && c.cap === q) ||
-          c.linee.some(l => l.tratta.toLowerCase().includes(q));
+          (c.linee || []).some(l => String(l.tratta || "").toLowerCase().includes(q));
         if (matchComune) {
           results.push({
             value: c.comune,
             title: c.comune,
             badgeText: `CAP ${c.cap}`,
-            sub: c.linee.map(l => `Linea ${l.badge} · ${l.tratta}`).join(" | "),
+            sub: (c.linee || []).map(l => `Linea ${l.badge} · ${l.tratta}`).join(" | "),
             priority: scoreComuneMatch(c, q)
           });
         }
@@ -2249,8 +2328,8 @@
           ? `<div class="linea-sub" style="margin-top:8px;color:var(--forest)">${addressNotes.join("<br/>")}</div>`
           : "";
 
-        let directLines = fromComune.linee.filter(lFrom =>
-          toComune.linee.some(lTo => lTo.id === lFrom.id)
+        let directLines = (fromComune.linee || []).filter(lFrom =>
+          (toComune.linee || []).some(lTo => lTo.id === lFrom.id)
         );
 
         if (fromLoc.preferredLineIds) {
@@ -2280,10 +2359,10 @@
               <div class="route-card">
                 <div class="route-card-head">
                   <div class="linea-main">
-                    <span class="line-badge" style="background:${escapeHtml(ln.color)}">${escapeHtml(ln.badge)}</span>
+                    <span class="line-badge" style="background:${escapeHtml(ln.color || "#183A28")}">${escapeHtml(ln.badge)}</span>
                     <div>
                       <div class="linea-title">${escapeHtml(fromLoc.displayName)} → ${escapeHtml(toLoc.displayName)}</div>
-                      <div class="linea-sub">Linea ${escapeHtml(ln.badge)} (${escapeHtml(ln.tratta)}) · ${ln.corse} corse/giorno</div>
+                      <div class="linea-sub">Linea ${escapeHtml(ln.badge)} (${escapeHtml(ln.tratta)}) · ${escapeHtml(ln.corse)} corse/giorno</div>
                     </div>
                   </div>
                   <span class="eta-pill">Diretto · ~${estMins} min</span>
@@ -2316,8 +2395,8 @@
         } else {
           const transferOptions = [];
           const startLines = fromLoc.preferredLineIds
-            ? fromComune.linee.filter(l => fromLoc.preferredLineIds.includes(l.id))
-            : fromComune.linee;
+            ? (fromComune.linee || []).filter(l => fromLoc.preferredLineIds.includes(l.id))
+            : (fromComune.linee || []);
 
           for (const l1 of startLines) {
             const comuniL1 = getComuniServitiDaLinea(l1.id).map(c => c.comune);
@@ -2325,8 +2404,8 @@
               if (hubName === fromComune.comune || hubName === toComune.comune) continue;
               const hubObj = COMUNI_BY_NAME.get(hubName.toLowerCase());
               if (!hubObj) continue;
-              const l2 = hubObj.linee.find(lx => {
-                const reachesToComune = toComune.linee.some(lt => lt.id === lx.id);
+              const l2 = (hubObj.linee || []).find(lx => {
+                const reachesToComune = (toComune.linee || []).some(lt => lt.id === lx.id);
                 const matchesToPlace = !toLoc.preferredLineIds || toLoc.preferredLineIds.includes(lx.id);
                 return reachesToComune && matchesToPlace;
               });
@@ -2344,9 +2423,9 @@
               <div class="route-card">
                 <div class="route-card-head">
                   <div class="linea-main">
-                    <span class="line-badge" style="background:${escapeHtml(opt.l1.color)}">${escapeHtml(opt.l1.badge)}</span>
+                    <span class="line-badge" style="background:${escapeHtml(opt.l1.color || "#183A28")}">${escapeHtml(opt.l1.badge)}</span>
                     <span style="font-weight:800;color:var(--muted)">→</span>
-                    <span class="line-badge" style="background:${escapeHtml(opt.l2.color)}">${escapeHtml(opt.l2.badge)}</span>
+                    <span class="line-badge" style="background:${escapeHtml(opt.l2.color || "#183A28")}">${escapeHtml(opt.l2.badge)}</span>
                     <div>
                       <div class="linea-title">${escapeHtml(fromLoc.displayName)} → ${escapeHtml(toLoc.displayName)}</div>
                       <div class="linea-sub">Cambio a <strong>${escapeHtml(opt.hub.comune)}</strong></div>
@@ -2383,8 +2462,8 @@
               <div class="notice-box">
                 <strong>Nessun collegamento diretto o con 1 cambio UDR 6 trovato tra ${escapeHtml(fromLoc.displayName)} e ${escapeHtml(toLoc.displayName)}.</strong>
                 <div class="linea-sub" style="margin-top:6px">
-                  Linee da <strong>${escapeHtml(fromComune.comune)}</strong>: ${fromComune.linee.map(l => `Linea ${escapeHtml(l.badge)} (${escapeHtml(l.tratta)})`).join(", ")}.<br/>
-                  Linee per <strong>${escapeHtml(toComune.comune)}</strong>: ${toComune.linee.map(l => `Linea ${escapeHtml(l.badge)} (${escapeHtml(l.tratta)})`).join(", ")}.<br/>
+                  Linee da <strong>${escapeHtml(fromComune.comune)}</strong>: ${(fromComune.linee || []).map(l => `Linea ${escapeHtml(l.badge)} (${escapeHtml(l.tratta)})`).join(", ")}.<br/>
+                  Linee per <strong>${escapeHtml(toComune.comune)}</strong>: ${(toComune.linee || []).map(l => `Linea ${escapeHtml(l.badge)} (${escapeHtml(l.tratta)})`).join(", ")}.<br/>
                   Per tratte interprovinciali lunghe verifica anche l'integrazione regionale Cotral (biglietto UDR-Cotral € 2,10).
                 </div>
                 ${addressNoteHtml}
@@ -2520,7 +2599,8 @@
 
     function getLineStructuredData(lineaObj, comuniObjs) {
       const builtIn = LINE_INTERNAL_DATA[lineaObj.id] || {};
-      const corseDay = Math.max(1, Math.round(lineaObj.corse * getDayFactor()));
+      const corseBase = Number(lineaObj.corse) || 1;
+      const corseDay = Math.max(1, Math.round(corseBase * getDayFactor()));
       const kmInfo = lineaObj.kmMax ? ` · ${lineaObj.kmMax}` : "";
 
       const percorsi = Array.isArray(lineaObj.percorsi) && lineaObj.percorsi.length
@@ -2534,10 +2614,10 @@
                   ? `da ${startCapolinea} a ${startCapolinea} (circolare / locale)`
                   : `da ${startCapolinea} a ${endCapolinea} (e ritorno)`;
                 return [{
-                  gruppo: `${startCapolinea.toUpperCase()} / CAPOLINEA`,
+                  gruppo: `${String(startCapolinea || "").toUpperCase()} / CAPOLINEA`,
                   code: "A",
                   titolo: titleRoute,
-                  note: `Percorso principale · ${lineaObj.corse} corse in totale, ${corseDay} nel giorno${kmInfo}`,
+                  note: `Percorso principale · ${corseBase} corse in totale, ${corseDay} nel giorno${kmInfo}`,
                   principale: true
                 }];
               })());
@@ -2631,8 +2711,8 @@
     }
 
     function openLineDetail(lineId, comuneName) {
-      const comuneObj = activeComuni.find(c => c.comune === comuneName) || activeComuni.find(c => c.linee.some(l => l.id === lineId));
-      const lineaObj = comuneObj ? comuneObj.linee.find(l => l.id === lineId) || comuneObj.linee[0] : null;
+      const comuneObj = activeComuni.find(c => c.comune === comuneName) || activeComuni.find(c => (c.linee || []).some(l => l.id === lineId));
+      const lineaObj = comuneObj ? (comuneObj.linee || []).find(l => l.id === lineId) || (comuneObj.linee || [])[0] : null;
       const box = document.getElementById("lineDetailBox");
       if (!lineaObj || !box) return;
 
@@ -2653,7 +2733,7 @@
       box.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
           <div class="linea-main">
-            <span class="line-badge" style="background:${escapeHtml(lineaObj.color)}">${escapeHtml(lineaObj.badge)}</span>
+            <span class="line-badge" style="background:${escapeHtml(lineaObj.color || "#183A28")}">${escapeHtml(lineaObj.badge)}</span>
             <div>
               <h3 class="card-title" style="margin:0;font-size:1.08rem">${escapeHtml(lineaObj.tratta)}</h3>
               <div class="linea-sub">${comuniCollegati.map(escapeHtml).join(" · ")} · Codice ${escapeHtml(lineaObj.id)}</div>
@@ -2734,7 +2814,7 @@
 
       const filtered = activeComuni.map(c => {
         const cMatch = !q || c.comune.toLowerCase().includes(q) || (isFiveDigitCap && c.cap === q);
-        const lineeMatch = c.linee.filter(l => cMatch || matchesLineTerm(l, q));
+        const lineeMatch = (c.linee || []).filter(l => cMatch || matchesLineTerm(l, q));
         return { ...c, linee: lineeMatch };
       }).filter(c => c.linee.length > 0);
 
@@ -2747,8 +2827,8 @@
           const bNameRank = bName === q ? 0 : (bName.startsWith(q) ? 1 : (bName.includes(q) ? 2 : 3));
           if (aNameRank !== bNameRank) return aNameRank - bNameRank;
 
-          const aExactLine = a.linee.some(l => l.badge.toLowerCase() === lineNum) ? 0 : 1;
-          const bExactLine = b.linee.some(l => l.badge.toLowerCase() === lineNum) ? 0 : 1;
+          const aExactLine = a.linee.some(l => String(l.badge || "").toLowerCase() === lineNum) ? 0 : 1;
+          const bExactLine = b.linee.some(l => String(l.badge || "").toLowerCase() === lineNum) ? 0 : 1;
           if (aExactLine !== bExactLine) return aExactLine - bExactLine;
 
           return a.comune.localeCompare(b.comune, "it");
@@ -2762,7 +2842,7 @@
             <span style="font-size:0.74rem;opacity:0.8">CAP ${escapeHtml(c.cap)}</span>
           </div>
           ${c.linee.map(l => {
-            const corseGiorno = Math.max(1, Math.round(l.corse * factor));
+            const corseGiorno = Math.max(1, Math.round((Number(l.corse) || 1) * factor));
             const internal = LINE_INTERNAL_DATA[l.id];
             const variantiCount = Array.isArray(l.percorsi)
               ? l.percorsi.length
@@ -2774,7 +2854,7 @@
             return `
               <button type="button" class="linea-row" data-line-id="${escapeHtml(l.id)}" data-comune-name="${escapeHtml(c.comune)}">
                 <div class="linea-main">
-                  <span class="line-badge" style="background:${escapeHtml(l.color)}">${escapeHtml(l.badge)}</span>
+                  <span class="line-badge" style="background:${escapeHtml(l.color || "#183A28")}">${escapeHtml(l.badge)}</span>
                   <div>
                     <div class="linea-title">${escapeHtml(l.tratta)}</div>
                     <div class="linea-sub">${escapeHtml(subInfo)}</div>
@@ -2857,12 +2937,17 @@
           }
         }
         if (Array.isArray(data.comuni) && data.comuni.length > 0) {
-          activeComuni = data.comuni;
-          rebuildIndexes();
-          renderStopOptions(stopFilterInput ? stopFilterInput.value : "");
-          renderComuniLines();
-          if (state.selectedComune) {
-            renderArrivalsForComune(state.selectedComune);
+          const validComuni = data.comuni.filter(
+            c => c && typeof c.comune === "string" && c.comune.trim() && Array.isArray(c.linee)
+          );
+          if (validComuni.length > 0) {
+            activeComuni = validComuni;
+            rebuildIndexes();
+            renderStopOptions(stopFilterInput ? stopFilterInput.value : "");
+            renderComuniLines();
+            if (state.selectedComune) {
+              renderArrivalsForComune(state.selectedComune);
+            }
           }
         }
       } catch (_) {
