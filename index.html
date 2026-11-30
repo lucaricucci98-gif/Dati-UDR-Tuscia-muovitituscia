@@ -1038,6 +1038,31 @@
 
     .svg-ico { width: 20px; height: 20px; flex-shrink: 0; display: inline-block; }
   </style>
+  <!-- GoatCounter analytics (senza cookie) per Muoviti Tuscia -->
+  <script>
+    (function() {
+      var gcCode = "muovitituscia";
+      if (!gcCode) return;
+      var s = document.createElement("script");
+      s.async = true;
+      s.dataset.goatcounter = "https://" + gcCode + ".goatcounter.com/count";
+      s.src = "https://gc.zgo.at/count.js";
+      document.head.appendChild(s);
+    })();
+
+    function trackGcEvent(eventPath, eventTitle) {
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === "function") {
+          window.goatcounter.count({
+            path: eventPath,
+            title: eventTitle || eventPath,
+            event: true
+          });
+        }
+      } catch (_) {}
+    }
+  </script>
+
 </head>
 <body>
   <a href="#main-content" class="skip-link">Salta al contenuto principale</a>
@@ -3015,6 +3040,7 @@
         if (!hits.length) { box.classList.add("hidden"); return; }
         box.innerHTML = hits.map(item => `<button type="button" role="option" class="dropdown-item" data-val="${escapeHtml(item.value)}"><span><strong>${escapeHtml(item.title)}</strong> <span class="dropdown-sub">(${escapeHtml(item.badgeText)})</span></span><span class="dropdown-sub">${escapeHtml(item.sub)}</span></button>`).join("");
         box.classList.remove("hidden");
+      trackGcEvent("linea-" + String(lineaObj.id || "dettaglio"), "Linea " + String(lineaObj.badge || lineaObj.id));
       };
       box.addEventListener("pointerdown", e => { const btn = e.target.closest("[data-val]"); if (btn) e.preventDefault(); });
       box.addEventListener("click", e => { const btn = e.target.closest("[data-val]"); if (btn) { input.value = btn.dataset.val; box.classList.add("hidden"); input.dispatchEvent(new Event("change", { bubbles: true })); } });
@@ -3128,6 +3154,7 @@
         if (!resBox) return;
 
         if (!rawFrom || !rawTo) { resBox.innerHTML = `<div class="notice-box">${escapeHtml(t("enterBothStops"))}</div>`; return; }
+        trackGcEvent("percorso-ricerca", "Calcola percorso");
         const fromLoc = resolveLocationLocal(rawFrom), toLoc = resolveLocationLocal(rawTo);
         if (!fromLoc || !toLoc) { resBox.innerHTML = `<div class="notice-box">${escapeHtml(t("unknownStopMsg"))}</div>`; return; }
 
