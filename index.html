@@ -153,13 +153,25 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .top-actions-balanced {
-      flex: 1 1 auto;
+    .topbar-inner {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 8px;
-      flex-wrap: wrap;
+      width: 100%;
+    }
+    .topbar-inner .brand {
+      flex: 0 0 auto;
+      margin-right: 2px;
+    }
+    .top-actions-balanced {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      flex-wrap: nowrap;
     }
     .top-actions-balanced .lang-select {
       min-height: 42px;
@@ -317,10 +329,12 @@
       .container { width: 100%; max-width: 100%; margin: 0; padding: 12px 10px 0; }
       .topbar { width: 100%; padding: 10px 12px; }
       .topbar-inner { gap: 8px; }
-      .top-actions-balanced { justify-content: flex-end; gap: 6px; flex-wrap: nowrap; }
-      .brand-mark { width: 38px; height: 38px; border-radius: 11px; font-size: 0.96rem; }
-      .top-actions-balanced .lang-select { min-height: 40px; padding: 6px 8px; font-size: 0.84rem; }
-      .top-actions-balanced .aa-btn { min-height: 40px; padding: 7px 10px; font-size: 0.84rem; gap: 5px; }
+      .topbar-inner { gap: 6px; flex-wrap: nowrap; }
+      .top-actions-balanced { justify-content: space-between; gap: 4px; flex-wrap: nowrap; min-width: 0; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 10px; font-size: 0.88rem; }
+      .top-actions-balanced .lang-select { min-height: 38px; padding: 5px 5px; font-size: 0.78rem; }
+      .top-actions-balanced .aa-btn { min-height: 38px; padding: 6px 7px; font-size: 0.78rem; gap: 4px; }
+      .top-actions-balanced .svg-ico { width: 15px; height: 15px; }
       .card { padding: 18px 16px; border-radius: 22px; margin-bottom: 14px; }
       .card-title { font-size: 1.32rem; line-height: 1.2; }
       .card-sub { font-size: 0.96rem; line-height: 1.48; }
@@ -509,21 +523,23 @@
       font-family: inherit;
       cursor: pointer;
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px 12px;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
       transition: border-color 0.15s ease, background 0.15s ease;
     }
     .dep-row:hover { border-color: var(--accent); background: var(--accent-soft); }
-    .dep-row.tomorrow-trip { opacity: 0.88; }
-    .dep-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .dep-row.tomorrow-trip { opacity: 0.92; }
+    .dep-left { display: flex; align-items: flex-start; gap: 10px; flex: 1 1 210px; min-width: 0; }
+    .dep-left > div:last-child { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; word-break: normal; }
     .dep-badge-stack { display: flex; flex-direction: column; align-items: center; gap: 3px; flex-shrink: 0; }
     .dep-tech-code { font-size: 0.68rem; font-weight: 800; color: var(--muted); letter-spacing: 0.02em; }
     .dep-dest { font-weight: 800; font-size: 0.96rem; color: var(--text); line-height: 1.25; }
     .dep-sub { font-size: 0.79rem; color: var(--muted); margin-top: 2px; }
     .dep-days { font-size: 0.75rem; font-weight: 700; color: var(--accent-dark); margin-top: 3px; }
-    .dep-right { text-align: right; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .dep-right { text-align: right; flex: 0 0 auto; max-width: 100%; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 
     .dep-time-box {
       display: inline-block;
@@ -2112,7 +2128,8 @@
       const diffTomorrow = 1440 - nowMins + stopMins;
       const h = Math.floor(diffTomorrow / 60), m = diffTomorrow % 60;
       const rel = m > 0 ? `${h}h ${m}m` : `${h}h`;
-      return { isTomorrow: true, sortScore: 10000 + diffTomorrow, etaText: `${t("tomorrowLabel")} · ${t("inMin").replace("{m}", rel)}` };
+      const relFormatted = rel.includes("h") ? `tra ${rel}` : t("inMin").replace("{m}", rel);
+      return { isTomorrow: true, sortScore: 10000 + diffTomorrow, etaText: `${t("tomorrowLabel")} · ${relFormatted}` };
     }
 
     function getTripsForLine(lineId) {
