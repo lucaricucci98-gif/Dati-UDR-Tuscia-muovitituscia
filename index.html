@@ -2013,7 +2013,7 @@
         shareBtn: "Condividi",
         nextDeparturesKicker: "PROSSIME CORSE IN PARTENZA",
         routeNextTripsTitle: "CORSE DISPONIBILI ({from} → {to})",
-        interchangesTitle: "Interscambi (Stazioni · Ospedali · Cotral)",
+        interchangesTitle: "Interscambi lungo la tratta",
         arrivalAtLabel: "arrivo {t}",
         tomorrowLabel: "Domani",
         filterAll: "Tutte le direzioni",
@@ -2147,7 +2147,7 @@
         shareBtn: "Share",
         nextDeparturesKicker: "NEXT DEPARTURES",
         routeNextTripsTitle: "AVAILABLE TRIPS ({from} → {to})",
-        interchangesTitle: "Interchanges (Stations · Hospitals · Cotral)",
+        interchangesTitle: "Interchanges along the route",
         arrivalAtLabel: "arrives {t}",
         tomorrowLabel: "Tomorrow",
         filterAll: "All directions",
@@ -2281,7 +2281,7 @@
         shareBtn: "Partager",
         nextDeparturesKicker: "PROCHAINS DÉPARTS",
         routeNextTripsTitle: "TRAJETS DISPONIBLES ({from} → {to})",
-        interchangesTitle: "Correspondances (Gares · Hôpitaux · Cotral)",
+        interchangesTitle: "Correspondances sur le trajet",
         arrivalAtLabel: "arrivée {t}",
         tomorrowLabel: "Demain",
         filterAll: "Toutes directions",
@@ -2415,7 +2415,7 @@
         shareBtn: "Compartir",
         nextDeparturesKicker: "PRÓXIMAS SALIDAS",
         routeNextTripsTitle: "VIAJES DISPONIBLES ({from} → {to})",
-        interchangesTitle: "Enlaces (Estaciones · Hospitales · Cotral)",
+        interchangesTitle: "Enlaces en el trayecto",
         arrivalAtLabel: "llegada {t}",
         tomorrowLabel: "Mañana",
         filterAll: "Todas direcciones",
@@ -2593,6 +2593,30 @@
         lng: 12.3900,
         alias: ["cesano", "stazione di cesano", "stazione cesano"],
         lineeIds: ["TU230"]
+      },
+      {
+        id: "f3010",
+        fermata: "Ospedale Andosilla",
+        comune: "Civita Castellana",
+        lato: "ingresso presidio ospedaliero",
+        ospedale: "Ospedale Andosilla (ASL Viterbo)",
+        cotralInterscambio: "Fermata Cotral Via Ferretti / Ospedale",
+        lat: 42.2995,
+        lng: 12.4040,
+        alias: ["ospedale andosilla", "ospedale civita", "andosilla"],
+        lineeIds: ["TU270", "TU272", "TU115"]
+      },
+      {
+        id: "f3020",
+        fermata: "Borghetto Stazione FS",
+        comune: "Civita Castellana",
+        lato: "piazzale stazione",
+        interscambioTreno: "Stazione FS Civita Castellana–Magliano (FL1)",
+        cotralInterscambio: "Coincidenze Cotral Via Flaminia",
+        lat: 42.3275,
+        lng: 12.4358,
+        alias: ["borghetto", "borghetto stazione", "borghetto fs"],
+        lineeIds: ["TU115", "TU273", "TU257"]
       }
     ];
 
@@ -4547,61 +4571,49 @@
           if (filtered.length > 0) directLines = filtered;
         }
 
-        // Raccoglie interscambi: stazioni, ospedali e punti/integrazione Cotral
+        // Interscambi mirati: solo sulle tappe effettivamente attraversate tra salita e discesa (zero duplicati)
         const interchanges = [];
-        const seenInt = new Set();
-        const pushInterchange = item => {
-          if (!item || seenInt.has(item)) return;
-          seenInt.add(item);
-          interchanges.push(item);
+        const seenStopKeys = new Set();
+
+        const registerStopInterchange = (stopNameRaw, stopIdRaw = "") => {
+          const cleanName = String(stopNameRaw || "").replace(/^[A-ZÀ-Ù'\s]+\/\s*/, "").trim();
+          const normKey = (stopIdRaw || cleanName).toLowerCase().replace(/[^a-z0-9]/g, "");
+          if (!normKey || seenStopKeys.has(normKey)) return;
+
+          const stopMeta = (stopIdRaw && FERMATE_BY_ID.get(stopIdRaw)) ||
+            activeFermate.find(f => f.fermata.toLowerCase() === cleanName.toLowerCase());
+
+          const tags = [];
+          let icon = "";
+
+          if (stopMeta) {
+            if (stopMeta.ospedale) {
+              icon = "🏥";
+              tags.push(stopMeta.ospedale);
+            }
+            if (stopMeta.interscambioTreno) {
+              if (!icon) icon = "🚆";
+              tags.push(stopMeta.interscambioTreno);
+            }
+            if (stopMeta.cotralInterscambio) {
+              if (!icon) icon = "🚌";
+              tags.push(stopMeta.cotralInterscambio);
+            }
+          } else {
+            const fLow = cleanName.toLowerCase();
+            if (fLow.includes("ospedale") || fLow.includes("andosilla")) {
+              icon = "🏥";
+            } else if (fLow.includes("stazione") || fLow.includes("fs")) {
+              icon = "🚆";
+            }
+          }
+
+          if (!icon) return;
+          seenStopKeys.add(normKey);
+          const displayLabel = stopMeta ? `${stopMeta.fermata} (${stopMeta.comune})` : cleanName;
+          const detailSuffix = tags.length ? ` — ${tags.join(" · ")}` : "";
+          interchanges.push(`${icon} ${displayLabel}${detailSuffix}`);
         };
-
-        [fromLoc, toLoc].forEach(loc => {
-          if (loc && loc.railNote) pushInterchange(`🚆 ${loc.railNote}`);
-          const textCheck = `${loc.displayName} ${loc.nearestStopLabel || ""}`.toLowerCase();
-          if (textCheck.includes("stazione") || textCheck.includes("fs")) {
-            pushInterchange(`🚆 ${loc.nearestStopLabel || loc.displayName}`);
-          }
-          if (textCheck.includes("ospedale") || textCheck.includes("andosilla")) {
-            pushInterchange(`🏥 ${loc.nearestStopLabel || loc.displayName}`);
-          }
-        });
-
-        activeFermate.forEach(fm => {
-          const cHit = fm.comune.toLowerCase() === fromComune.comune.toLowerCase() || fm.comune.toLowerCase() === toComune.comune.toLowerCase();
-          if (!cHit) return;
-          if (fm.interscambioTreno) pushInterchange(`🚆 ${fm.fermata} (${fm.comune}) · ${fm.interscambioTreno}`);
-          if (fm.ospedale) pushInterchange(`🏥 ${fm.ospedale} (${fm.comune})`);
-          if (fm.cotralInterscambio) pushInterchange(`🚌 ${fm.fermata} (${fm.comune}) · ${fm.cotralInterscambio}`);
-        });
-
-        directLines.forEach(ln => {
-          const fullLine = LINES_BY_ID.get(ln.id) || ln;
-          const trips = getTripsForLine(fullLine.id);
-          trips.forEach(tr => {
-            (tr.tappe || []).forEach(tp => {
-              const fLow = String(tp.fermata || "").toLowerCase();
-              if (fLow.includes("stazione") || fLow.includes("fs")) {
-                pushInterchange(`🚆 ${tp.fermata}`);
-              }
-              if (fLow.includes("ospedale") || fLow.includes("andosilla")) {
-                pushInterchange(`🏥 ${tp.fermata}`);
-              }
-            });
-          });
-          if (fullLine.cotralInterscambio) {
-            pushInterchange(`🚌 Cotral: ${fullLine.cotralInterscambio}`);
-          }
-        });
-
-        const interchangesHtml = interchanges.length > 0 ? `
-          <div class="notice-box" style="margin-top:8px">
-            <strong>${escapeHtml(t("interchangesTitle"))}</strong>
-            <ul class="info-bullets">
-              ${interchanges.map(ic => `<li>${escapeHtml(ic)}</li>`).join("")}
-            </ul>
-          </div>
-        ` : "";
 
         if (directLines.length > 0) {
           const now = new Date();
@@ -4615,8 +4627,6 @@
             const trips = getTripsForLine(ln.id);
             trips.forEach(trip => {
               const tappe = Array.isArray(trip.tappe) ? trip.tappe : [];
-
-              // Verifica che la corsa tocchi effettivamente l'arrivo richiesto
               const hasToStop = tappe.some(tp => String(tp.fermata || "").toLowerCase().includes(toClean));
               const idxFrom = tappe.findIndex(tp =>
                 stopMatchesQuery(tp.fermata, fromClean, fromLoc.isSpecificPlace ? "" : fromComune.comune)
@@ -4630,6 +4640,10 @@
                 : -1;
 
               if (idxFrom !== -1 && idxTo !== -1) {
+                tappe.slice(idxFrom, idxTo + 1).forEach(tp => {
+                  registerStopInterchange(tp.fermata, tp.stopId);
+                });
+
                 const depStop = tappe[idxFrom];
                 const arrStop = tappe[idxTo];
                 const depMins = parseTimeToMins(depStop.ora);
@@ -4655,8 +4669,22 @@
             });
           });
 
+          if (!matchingTrips.length) {
+            if (fromLoc.nearestStopLabel) registerStopInterchange(fromLoc.nearestStopLabel);
+            if (toLoc.nearestStopLabel) registerStopInterchange(toLoc.nearestStopLabel);
+          }
+
           matchingTrips.sort((a, b) => a.sortScore - b.sortScore);
           state.currentRouteTrips = matchingTrips;
+
+          const interchangesHtml = interchanges.length > 0 ? `
+            <div class="notice-box" style="margin-top:8px">
+              <strong>${escapeHtml(t("interchangesTitle"))}</strong>
+              <ul class="info-bullets">
+                ${interchanges.map(ic => `<li>${escapeHtml(ic)}</li>`).join("")}
+              </ul>
+            </div>
+          ` : "";
 
           const tripsBoardHtml = matchingTrips.length > 0 ? `
             <div class="departures-panel" style="border-radius:16px;border:1.5px solid var(--border)">
@@ -4695,6 +4723,18 @@
           resBox.innerHTML = routeToolsBar + tripsBoardHtml + addressNoteHtml + interchangesHtml;
         } else {
           state.currentRouteTrips = [];
+          if (fromLoc.nearestStopLabel) registerStopInterchange(fromLoc.nearestStopLabel);
+          if (toLoc.nearestStopLabel) registerStopInterchange(toLoc.nearestStopLabel);
+
+          const interchangesHtml = interchanges.length > 0 ? `
+            <div class="notice-box" style="margin-top:8px">
+              <strong>${escapeHtml(t("interchangesTitle"))}</strong>
+              <ul class="info-bullets">
+                ${interchanges.map(ic => `<li>${escapeHtml(ic)}</li>`).join("")}
+              </ul>
+            </div>
+          ` : "";
+
           const transferOptions = [];
           const startLines = fromLoc.preferredLineIds
             ? (fromComune.linee || []).filter(l => fromLoc.preferredLineIds.includes(l.id))
