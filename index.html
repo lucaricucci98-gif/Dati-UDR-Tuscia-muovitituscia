@@ -141,6 +141,36 @@
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
     }
 
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .top-actions-balanced {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .top-actions-balanced .lang-select {
+      min-height: 42px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+    .top-actions-balanced .aa-btn {
+      min-height: 42px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      gap: 6px;
+    }
+
+    /* base topbar-inner */
     .topbar-inner {
       max-width: 1240px;
       margin: 0 auto;
@@ -971,20 +1001,6 @@
     .nav-btn:hover { background: var(--surface-soft); color: var(--text); }
     .nav-btn[aria-selected="true"] { background: var(--accent); color: #FFFFFF; }
 
-    .js-diag-badge {
-      background: #146C3E;
-      color: #FFFFFF;
-      border-radius: 999px;
-      padding: 4px 9px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-    }
-    .js-diag-badge.err {
-      background: #B83800;
-    }
-
     .svg-ico { width: 20px; height: 20px; flex-shrink: 0; display: inline-block; }
   </style>
 </head>
@@ -999,13 +1015,9 @@
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">MT</div>
-        <div style="min-width:0">
-          <div class="brand-title">Muoviti Tuscia</div>
-          <p id="topbarSubtitle" class="brand-sub">UDR 6 Tuscia · Astral S.p.A. · T Mobility srl</p>
-        </div>
       </div>
 
-      <div class="top-actions">
+      <div class="top-actions top-actions-balanced">
         <select id="langSelect" class="lang-select" aria-label="Seleziona lingua / Select language">
           <option value="it">🇮🇹 IT</option>
           <option value="en">🇬🇧 EN</option>
@@ -1025,7 +1037,6 @@
           <span id="installAppLabel">+ App</span>
         </button>
 
-        <span id="jsDiagBadge" class="js-diag-badge" title="Stato esecuzione script">JS...</span>
         <button type="button" id="aaToggle" class="aa-btn" aria-expanded="false" aria-controls="aaPanel" aria-label="Dimensione testo, tema scuro e alto contrasto">
           <span>Aa</span>
           <svg class="svg-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
@@ -1444,19 +1455,6 @@
   </nav>
 
   <script>
-    const setDiagStatus = (msg, isErr = false) => {
-      const b = document.getElementById("jsDiagBadge");
-      if (!b) return;
-      b.textContent = msg;
-      b.classList.toggle("err", Boolean(isErr));
-      b.title = msg;
-    };
-    window.addEventListener("error", ev => {
-      setDiagStatus("ERR: " + (ev.message || "script"), true);
-    });
-    window.addEventListener("unhandledrejection", ev => {
-      setDiagStatus("ERR: promise", true);
-    });
     const escapeHtml = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
     const STORAGE_KEYS = {
@@ -3740,7 +3738,6 @@
     window.addEventListener("pageshow", e => {
       if (e.persisted) { resetSearchesOnOpen(); loadExternalDataJson(); loadResellersJson(); }
     });
-    setDiagStatus("JS OK", false);
   </script>
 </body>
 </html>
