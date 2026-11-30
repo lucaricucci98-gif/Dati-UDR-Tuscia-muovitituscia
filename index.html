@@ -346,6 +346,20 @@
       .editorial-hero { padding: 8px 4px 12px; }
       .editorial-title { font-size: 2.25rem; line-height: 1.06; }
       .editorial-sub { font-size: 1.02rem; line-height: 1.52; }
+      .dep-row { padding: 13px 14px; border-radius: 18px; }
+      .dep-right {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        padding-top: 8px;
+        margin-top: 2px;
+        border-top: 1px dashed var(--border);
+        text-align: left;
+      }
+      .dep-next { display: inline-block; margin-left: auto; }
+      .stop-quick-actions { gap: 5px; }
     }
 
     /* Layout PC a due colonne: attivo solo su schermi ampi con puntatore fine (mouse/trackpad), così su telefono resta sempre in colonna singola */
@@ -2135,6 +2149,10 @@
     function getTripsForLine(lineId) {
       const lineObj = LINES_BY_ID.get(lineId);
       const builtIn = LINE_INTERNAL_DATA[lineId] || {};
+      const dayKey = state.dayMode || "scolastico";
+      if (lineObj && lineObj.orariPerGiorno && Array.isArray(lineObj.orariPerGiorno[dayKey]) && lineObj.orariPerGiorno[dayKey].length) {
+        return lineObj.orariPerGiorno[dayKey];
+      }
       if (lineObj && Array.isArray(lineObj.corseDettaglio) && lineObj.corseDettaglio.length) return lineObj.corseDettaglio;
       if (Array.isArray(builtIn.corseDettaglio) && builtIn.corseDettaglio.length) return builtIn.corseDettaglio;
 
@@ -3421,7 +3439,12 @@
 
     function getLineStructuredData(lineaObj, comuniObjs) {
       const builtIn = LINE_INTERNAL_DATA[lineaObj.id] || {};
-      const corseDay = Math.max(1, Math.round((Number(lineaObj.corse) || 1) * getDayFactor()));
+      const perDayCount = lineaObj.corsePerGiorno && typeof lineaObj.corsePerGiorno[state.dayMode] === "number"
+        ? lineaObj.corsePerGiorno[state.dayMode]
+        : null;
+      const corseDay = perDayCount !== null
+        ? Math.max(1, perDayCount)
+        : Math.max(1, Math.round((Number(lineaObj.corse) || 1) * getDayFactor()));
       const kmInfo = lineaObj.kmMax ? ` · ${lineaObj.kmMax}` : "";
 
       const percorsi = Array.isArray(lineaObj.percorsi) && lineaObj.percorsi.length ? lineaObj.percorsi
