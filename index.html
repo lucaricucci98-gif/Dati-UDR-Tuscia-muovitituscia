@@ -2428,6 +2428,15 @@
         if (viewEl) viewEl.classList.toggle("hidden", tName !== targetTab);
       });
       document.querySelectorAll(".nav-btn").forEach(btn => btn.setAttribute("aria-selected", String(btn.dataset.tab === targetTab)));
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === "function") {
+          window.goatcounter.count({
+            path: "/" + targetTab,
+            title: "Muoviti Tuscia — " + targetTab,
+            event: false
+          });
+        }
+      } catch (_) {}
       if (targetTab === "linee") {
         renderComuniLines();
         if (activeLineMap) setTimeout(() => { if (activeLineMap) activeLineMap.invalidateSize(); }, 60);
@@ -2623,6 +2632,7 @@
       if (!placeObj || !container) return;
 
       state.selectedPlace = placeObj;
+      trackGcEvent("fermata-" + String(placeObj.id || placeObj.comune || "selezione"), "Fermata/Comune " + String(titleMain || ""));
       if (clearBtn) clearBtn.classList.remove("hidden");
 
       const now = new Date();
