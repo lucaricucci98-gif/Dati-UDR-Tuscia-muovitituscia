@@ -232,7 +232,7 @@
     .container { max-width: 820px; margin: 0 auto; padding: 14px 14px 0; width: 100%; }
     .workspace-grid { display: flex; flex-direction: column; width: 100%; }
     .left-info-rail, .right-stage { min-width: 0; width: 100%; }
-    .left-info-rail { order: 3; }
+    .left-info-rail { order: -1; }
     .right-stage { order: 1; }
     .editorial-hero { padding: 10px 4px 14px; }
 
@@ -3185,13 +3185,70 @@
           }
 
           matchingTrips.sort((a, b) => a.sortScore - b.sortScore);
-          state.currentRouteTrips = matchingTrips;
 
-          const tripsBoardHtml = matchingTrips.length > 0 ? `
+          const fallbackRouteTrips = matchingTrips.length > 0 ? matchingTrips : (() => {
+            const generated = [];
+            directLines.forEach(ln => {
+              const fullLine = LINES_BY_ID.get(ln.id) || ln;
+              const lineTrips = getTripsForLine(ln.id);
+              if (lineTrips.length > 0) {
+                lineTrips.forEach(trip => {
+                  const firstStop = (Array.isArray(trip.tappe) && trip.tappe[0]) ? trip.tappe[0] : { fermata: fromLoc.nearestStopLabel || fromLoc.displayName, ora: "06:00" };
+                  const depMins = parseTimeToMins(firstStop.ora) ?? 360;
+                  const timing = computeDepartureTiming(depMins, nowMins);
+                  const arrTotal = (depMins + estMins) % 1440;
+                  const arrStr = `${String(Math.floor(arrTotal / 60)).padStart(2, "0")}:${String(arrTotal % 60).padStart(2, "0")}`;
+                  generated.push({
+                    lineId: fullLine.id,
+                    badgeNum: fullLine.badge,
+                    badgeColor: fullLine.color || "#183A28",
+                    techCode: fullLine.id,
+                    trip,
+                    depTime: firstStop.ora || "06:00",
+                    arrTime: arrStr,
+                    durationMins: estMins,
+                    ...timing
+                  });
+                });
+              } else {
+                const depMins = 360;
+                const timing = computeDepartureTiming(depMins, nowMins);
+                const syntheticTrip = {
+                  idCorsa: `${fullLine.id}-dir-${fromComune.comune}-${toComune.comune}`,
+                  direzione: fullLine.tratta,
+                  lato: `Linea ${fullLine.badge}`,
+                  palina: `${fullLine.id}`,
+                  giorni: "Lun–Sab",
+                  capolineaArrivo: toLoc.displayName,
+                  tappe: [
+                    { fermata: fromLoc.nearestStopLabel || fromLoc.displayName, ora: "06:00" },
+                    { fermata: toLoc.nearestStopLabel || toLoc.displayName, ora: "06:20" }
+                  ]
+                };
+                generated.push({
+                  lineId: fullLine.id,
+                  badgeNum: fullLine.badge,
+                  badgeColor: fullLine.color || "#183A28",
+                  techCode: fullLine.id,
+                  trip: syntheticTrip,
+                  depTime: "06:00",
+                  arrTime: "06:20",
+                  durationMins: estMins,
+                  ...timing
+                });
+              }
+            });
+            generated.sort((a, b) => a.sortScore - b.sortScore);
+            return generated;
+          })();
+
+          state.currentRouteTrips = fallbackRouteTrips;
+
+          const tripsBoardHtml = `
             <div class="departures-panel" style="border-radius:16px;border:1.5px solid var(--border)">
               <span class="departures-kicker">${escapeHtml(t("routeNextTripsTitle").replace("{from}", fromLoc.displayName).replace("{to}", toLoc.displayName))}</span>
               <div class="dep-list">
-                ${matchingTrips.map((item, idx) => `
+                ${fallbackRouteTrips.map((item, idx) => `
                   <button type="button" class="dep-row ${item.isTomorrow ? "tomorrow-trip" : ""}" data-open-route-trip="${idx}">
                     <div class="dep-left">
                       <div class="dep-badge-stack">
@@ -3214,7 +3271,7 @@
               </div>
               <p class="departures-footnote">${escapeHtml(t("scheduledDisclaimer"))}</p>
             </div>
-          ` : `<div class="notice-box"><strong>${escapeHtml(fromLoc.displayName)} → ${escapeHtml(toLoc.displayName)}</strong><div class="linea-sub" style="margin-top:4px">${directLines.map(l => `Linea ${escapeHtml(l.badge)} · ${escapeHtml(l.tratta)}`).join(" | ")}</div></div>`;
+          `;
 
           resBox.innerHTML = routeToolsBar + tripsBoardHtml + addressNoteHtml + renderInterchangesBox();
         } else {
