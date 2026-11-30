@@ -21,9 +21,6 @@
       --surface-warm: #FFF8EA;
       --forest: #183A28;
       --forest-2: #234E37;
-      --forest-deep: #0E3B25;
-      --forest-card: #164A30;
-      --forest-lime: #B7E887;
       --accent: #E85D1A;
       --accent-dark: #C2470D;
       --accent-soft: #FFF0E8;
@@ -51,9 +48,6 @@
       --surface-warm: #2A2419;
       --forest: #1F4D36;
       --forest-2: #2A6346;
-      --forest-deep: #0B281A;
-      --forest-card: #133926;
-      --forest-lime: #B7E887;
       --accent: #F06A28;
       --accent-dark: #FF874D;
       --accent-soft: #2E231D;
@@ -77,8 +71,6 @@
       --surface-warm: #FFFDE7;
       --forest: #0B1F14;
       --forest-2: #123322;
-      --forest-deep: #061A10;
-      --forest-card: #0F2E1E;
       --accent: #B83800;
       --accent-dark: #8F2A00;
       --text: #000000;
@@ -520,34 +512,40 @@
       background: var(--surface-soft);
     }
 
-    /* SCHEDA FERMATA (Stile MuoviLazio / Stop Board) */
+    /* SCHEDA FERMATA & PARTENZE — Identità visiva Muoviti Tuscia */
     .stop-board-wrap {
       margin-top: 14px;
       border-radius: var(--radius-lg);
       overflow: hidden;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       background: var(--surface);
     }
 
     .stop-board-head {
-      padding: 16px;
+      padding: 15px 16px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .stop-kicker-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
+      gap: 11px;
+      min-width: 0;
     }
 
     .stop-pin-box {
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      background: var(--ok-bg);
-      color: var(--ok);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid rgba(232, 93, 26, 0.28);
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -558,104 +556,78 @@
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--ok);
+      color: var(--accent-dark);
     }
 
     .stop-hero-name {
       margin: 0;
-      font-size: 1.48rem;
-      line-height: 1.12;
+      font-size: 1.32rem;
+      line-height: 1.15;
       font-weight: 900;
-      color: var(--forest);
+      color: var(--text);
       letter-spacing: -0.02em;
     }
 
-    body.dark-mode .stop-hero-name {
-      color: #F2F5F3;
-    }
-
     .stop-meta-line {
-      margin: 5px 0 0;
-      font-size: 0.86rem;
+      margin: 4px 0 0;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
-    .stop-action-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .stop-action-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 9px 8px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
+    .stop-quick-actions {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 4px;
-      min-height: 54px;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .stop-action-btn.primary-action {
-      background: var(--forest-2);
-      color: #FFFFFF;
-      border-color: var(--forest-2);
-    }
-
-    .stop-action-btn.saved-action {
-      background: var(--forest);
-      color: #FFFFFF;
-      border-color: var(--forest);
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .departures-panel {
-      background: var(--forest-deep);
-      color: #FFFFFF;
-      padding: 15px;
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 14px;
     }
 
     .departures-kicker {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: var(--forest-lime);
-      margin-bottom: 10px;
+      color: var(--forest);
+      margin-bottom: 9px;
       display: block;
+    }
+
+    body.dark-mode .departures-kicker {
+      color: #8FD1AE;
     }
 
     .dir-chips-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 12px;
+      gap: 6px;
+      margin-bottom: 11px;
     }
 
     .dir-chip {
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.06);
-      color: #E3F0E8;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
       border-radius: 999px;
       padding: 6px 12px;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .dir-chip:hover {
+      border-color: var(--accent);
     }
 
     .dir-chip[aria-pressed="true"] {
-      background: var(--forest-lime);
-      color: #0B2618;
-      border-color: var(--forest-lime);
+      background: var(--forest);
+      color: #FFFFFF;
+      border-color: var(--forest);
       font-weight: 800;
     }
 
@@ -667,10 +639,10 @@
 
     .dep-row {
       width: 100%;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: var(--forest-card);
-      color: #FFFFFF;
-      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 15px;
       padding: 12px 13px;
       text-align: left;
       font-family: inherit;
@@ -678,13 +650,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      gap: 12px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
     }
 
     .dep-row:hover {
-      border-color: var(--forest-lime);
-      background: #1B593A;
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .dep-left {
@@ -694,71 +667,81 @@
       min-width: 0;
     }
 
-    .dep-code-pill {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #FFFFFF;
-      font-weight: 800;
-      font-size: 0.8rem;
-      padding: 5px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
+    .dep-badge-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
       flex-shrink: 0;
+    }
+
+    .dep-tech-code {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.02em;
     }
 
     .dep-dest {
       font-weight: 800;
       font-size: 0.96rem;
-      color: #FFFFFF;
+      color: var(--text);
       line-height: 1.25;
     }
 
     .dep-sub {
-      font-size: 0.78rem;
-      color: var(--forest-lime);
+      font-size: 0.79rem;
+      color: var(--muted);
       margin-top: 2px;
     }
 
     .dep-days {
-      font-size: 0.74rem;
-      color: #C7DCD0;
-      margin-top: 1px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-top: 3px;
     }
 
     .dep-right {
       text-align: right;
       flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
     }
 
     .dep-time-box {
       display: inline-block;
-      background: #FFFFFF;
-      color: #0E3B25;
+      background: var(--forest);
+      color: #FFFFFF;
       font-weight: 900;
       font-size: 0.96rem;
       font-variant-numeric: tabular-nums;
       padding: 4px 10px;
-      border-radius: 8px;
+      border-radius: 9px;
     }
 
     .dep-eta {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #E3F0E8;
-      margin-top: 4px;
+      display: inline-block;
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
     }
 
     .dep-next {
       display: block;
       font-size: 0.72rem;
-      color: #A7C7B6;
+      color: var(--muted);
     }
 
     .departures-footnote {
       margin: 10px 0 0;
-      font-size: 0.74rem;
-      color: #B4CFC0;
+      font-size: 0.75rem;
+      color: var(--muted);
     }
 
     /* TIMELINE VERTICALE CORSA (Tutte le fermate della corsa) */
@@ -820,9 +803,9 @@
       top: 2px;
       width: 18px;
       height: 18px;
-      background: var(--ok);
-      border: 3px solid var(--ok-bg);
-      box-shadow: 0 0 0 2px var(--ok);
+      background: var(--accent);
+      border: 3px solid var(--accent-soft);
+      box-shadow: 0 0 0 2px var(--accent);
     }
 
     .trip-stop-item.terminal .trip-dot {
@@ -867,9 +850,9 @@
     }
 
     .trip-live-banner {
-      background: var(--ok-bg);
-      color: var(--ok);
-      border: 1px solid rgba(20, 108, 62, 0.3);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid rgba(232, 93, 26, 0.3);
       border-radius: 12px;
       padding: 9px 12px;
       font-size: 0.84rem;
@@ -1142,27 +1125,6 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 9px 12px;
-    }
-
-    .arrival-item {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      background: var(--surface);
-      color: var(--text);
-      text-align: left;
-      font-family: inherit;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .arrival-item:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
     }
 
     .route-card {
@@ -1965,7 +1927,7 @@
     </div>
   </main>
 
-  <!-- MODALE TUTTE LE FERMATE DELLA CORSA (Dettaglio orario per fermata) -->
+  <!-- MODALE TUTTE LE FERMATE DELLA CORSA -->
   <div id="tripModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tripModalTitle">
     <div class="modal-dialog">
       <div class="modal-head">
@@ -2117,15 +2079,16 @@
         saveShortBtn: "Salva",
         savedShortBtn: "Salvata",
         shareBtn: "Condividi",
-        nextDeparturesKicker: "PROSSIME CORSE DA QUI",
-        filterAll: "Tutti",
-        scheduledDisclaimer: "Orari programmati: non tengono conto del traffico o dei ritardi.",
+        nextDeparturesKicker: "PROSSIME CORSE IN PARTENZA",
+        routeNextTripsTitle: "CORSE DISPONIBILI ({from} → {to})",
+        arrivalAtLabel: "arrivo {t}",
+        filterAll: "Tutte le direzioni",
+        scheduledDisclaimer: "Orari programmati UDR 6: possono subire variazioni per traffico.",
         tripModalTitle: "Tutte le fermate della corsa",
         arrivalTerminalLabel: "arrivo al capolinea",
         nextStopLiveTpl: "Prossima fermata {s} alle {t}",
         openLineFromTripText: "Apri mappa e varianti linea ›",
         linkCopied: "Link copiato negli appunti!",
-        estPassage: "Passaggio stimato alle",
         tapForStops: "Tocca per tutte le fermate",
         inMin: "tra {m} min",
         thenAt: "poi {t}",
@@ -2134,7 +2097,7 @@
         changeAt: "Cambio a",
         viaStops: "Passa per:",
         runsPerDay: "corse/giorno",
-        openLineDetailBtn: "Orari e mappa Linea",
+        openLineDetailBtn: "Scheda Linea",
         enterBothStops: "Inserisci sia la Partenza (Da) sia l'Arrivo (A).",
         unknownStopMsg: "Località non riconosciuta. Prova con Via + Comune (es. Via Roma Nepi) o un Comune UDR 6.",
         sameStopMsg: "Partenza e arrivo coincidono. Usa la sezione in alto per le corse locali.",
@@ -2248,15 +2211,16 @@
         saveShortBtn: "Save",
         savedShortBtn: "Saved",
         shareBtn: "Share",
-        nextDeparturesKicker: "NEXT DEPARTURES FROM HERE",
-        filterAll: "All",
-        scheduledDisclaimer: "Scheduled times: do not account for traffic or delays.",
+        nextDeparturesKicker: "NEXT DEPARTURES",
+        routeNextTripsTitle: "AVAILABLE TRIPS ({from} → {to})",
+        arrivalAtLabel: "arrives {t}",
+        filterAll: "All directions",
+        scheduledDisclaimer: "Scheduled UDR 6 times: subject to traffic conditions.",
         tripModalTitle: "All stops on this trip",
         arrivalTerminalLabel: "arrives at terminal",
         nextStopLiveTpl: "Next stop {s} at {t}",
         openLineFromTripText: "Open line map & variants ›",
         linkCopied: "Link copied to clipboard!",
-        estPassage: "Estimated departure at",
         tapForStops: "Tap for all stops",
         inMin: "in {m} min",
         thenAt: "then {t}",
@@ -2265,7 +2229,7 @@
         changeAt: "Transfer at",
         viaStops: "Via:",
         runsPerDay: "runs/day",
-        openLineDetailBtn: "Timetable & Map Line",
+        openLineDetailBtn: "Line Details",
         enterBothStops: "Enter both Departure (From) and Arrival (To).",
         unknownStopMsg: "Location not recognized. Try Street + Town (e.g. Via Roma Nepi) or a UDR 6 town.",
         sameStopMsg: "Departure and arrival are the same. Use the section above for local departures.",
@@ -2379,15 +2343,16 @@
         saveShortBtn: "Sauvegarder",
         savedShortBtn: "Enregistré",
         shareBtn: "Partager",
-        nextDeparturesKicker: "PROCHAINS DÉPARTS D'ICI",
-        filterAll: "Tous",
-        scheduledDisclaimer: "Horaires théoriques : ne tiennent pas compte du trafic ou des retards.",
+        nextDeparturesKicker: "PROCHAINS DÉPARTS",
+        routeNextTripsTitle: "TRAJETS DISPONIBLES ({from} → {to})",
+        arrivalAtLabel: "arrivée {t}",
+        filterAll: "Toutes directions",
+        scheduledDisclaimer: "Horaires théoriques UDR 6 : soumis aux conditions de circulation.",
         tripModalTitle: "Tous les arrêts de la course",
         arrivalTerminalLabel: "arrivée au terminus",
         nextStopLiveTpl: "Prochain arrêt {s} à {t}",
         openLineFromTripText: "Ouvrir carte et variantes ligne ›",
         linkCopied: "Lien copié dans le presse-papiers !",
-        estPassage: "Passage estimé à",
         tapForStops: "Touchez pour tous les arrêts",
         inMin: "dans {m} min",
         thenAt: "puis {t}",
@@ -2396,7 +2361,7 @@
         changeAt: "Correspondance à",
         viaStops: "Via :",
         runsPerDay: "trajets/jour",
-        openLineDetailBtn: "Horaires et carte Ligne",
+        openLineDetailBtn: "Fiche Ligne",
         enterBothStops: "Saisissez le Départ (De) et l'Arrivée (À).",
         unknownStopMsg: "Lieu non reconnu. Essayez Rue + Commune (ex. Via Roma Nepi) ou une commune UDR 6.",
         sameStopMsg: "Départ et arrivée identiques. Utilisez la section ci-dessus pour les départs locaux.",
@@ -2510,15 +2475,16 @@
         saveShortBtn: "Guardar",
         savedShortBtn: "Guardada",
         shareBtn: "Compartir",
-        nextDeparturesKicker: "PRÓXIMAS SALIDAS DESDE AQUÍ",
-        filterAll: "Todos",
-        scheduledDisclaimer: "Horarios programados: no tienen en cuenta el tráfico ni retrasos.",
+        nextDeparturesKicker: "PRÓXIMAS SALIDAS",
+        routeNextTripsTitle: "VIAJES DISPONIBLES ({from} → {to})",
+        arrivalAtLabel: "llegada {t}",
+        filterAll: "Todas direcciones",
+        scheduledDisclaimer: "Horarios programados UDR 6: sujetos al tráfico.",
         tripModalTitle: "Todas las paradas del trayecto",
         arrivalTerminalLabel: "llegada a cabecera",
         nextStopLiveTpl: "Próxima parada {s} a las {t}",
         openLineFromTripText: "Abrir mapa y variantes de línea ›",
         linkCopied: "¡Enlace copiado al portapapeles!",
-        estPassage: "Paso estimado a las",
         tapForStops: "Toca para todas las paradas",
         inMin: "en {m} min",
         thenAt: "luego {t}",
@@ -2527,7 +2493,7 @@
         changeAt: "Transbordo en",
         viaStops: "Pasa por:",
         runsPerDay: "servicios/día",
-        openLineDetailBtn: "Horarios y mapa Línea",
+        openLineDetailBtn: "Ficha Línea",
         enterBothStops: "Introduce tanto la Salida (Desde) como la Llegada (Hasta).",
         unknownStopMsg: "Ubicación no reconocida. Prueba con Calle + Municipio (ej. Via Roma Nepi) o un municipio UDR 6.",
         sameStopMsg: "Salida y llegada coinciden. Usa la sección superior para salidas locales.",
@@ -2945,9 +2911,9 @@
         corseDettaglio: [
           {
             idCorsa: "TU230-1140",
-            direzione: "verso NEPI / Piazza Bottata",
-            lato: "lato verso NEPI / Piazza Bottata",
-            palina: "NEPI | Via Roma Via Menghini # f2064",
+            direzione: "Nepi · Piazza Bottata (Circolare)",
+            lato: "Direzione centro / Piazza Bottata",
+            palina: "Palina #f2064 · Piazza Bottata",
             giorni: "Lun–Sab",
             capolineaArrivo: "NEPI / Piazza Bottata",
             tappe: [
@@ -2968,9 +2934,9 @@
           },
           {
             idCorsa: "TU230-1250",
-            direzione: "verso NEPI / Liceo",
-            lato: "lato verso NEPI / Piazza Bottata",
-            palina: "NEPI | Via Roma Via Menghini # f2080",
+            direzione: "Nepi · Liceo / Scuole",
+            lato: "Direzione istituti scolastici",
+            palina: "Palina #f2080 · Liceo",
             giorni: "Lun–Sab",
             capolineaArrivo: "NEPI / Liceo",
             tappe: [
@@ -2983,9 +2949,9 @@
           },
           {
             idCorsa: "TU230-0540",
-            direzione: "verso ROMA / Stazione di Cesano",
-            lato: "direzione Roma Cesano",
-            palina: "NEPI | Via Roma Via Menghini # f2064",
+            direzione: "Roma · Stazione di Cesano FS",
+            lato: "Direzione Monterosi / Cesano FS",
+            palina: "Palina #f2064 · Roma Cesano",
             giorni: "Lun–Sab",
             capolineaArrivo: "ROMA / Stazione di Cesano",
             tappe: [
@@ -3084,14 +3050,15 @@
     const state = {
       tab: "percorsi",
       lang: "it",
-      selectedPlace: null, // { type: 'stop' | 'comune', id: string, label: string, comune: string }
+      selectedPlace: null,
       activeDirFilter: "ALL",
       dayMode: todayHolidayLabel ? "festivo" : "scolastico",
       lineQuery: "",
       isIframe: window.self !== window.top,
       favStops: readJsonStorage(STORAGE_KEYS.favStops, []),
       favRoutes: readJsonStorage(STORAGE_KEYS.favRoutes, []),
-      currentTripsRendered: []
+      currentTripsRendered: [],
+      currentRouteTrips: []
     };
 
     function t(key) {
@@ -3123,7 +3090,6 @@
         return builtIn.corseDettaglio;
       }
 
-      // Costruzione automatica delle corse partendo da fermate + colonneOrari se corseDettaglio non è ancora compilato nel JSON
       const fermate = (lineObj && Array.isArray(lineObj.fermate) && lineObj.fermate.length)
         ? lineObj.fermate
         : (Array.isArray(builtIn.fermate) ? builtIn.fermate : []);
@@ -3144,8 +3110,8 @@
           const lastStop = tappe[tappe.length - 1].fermata;
           generated.push({
             idCorsa: `${lineId}-auto-${colIdx + 1}`,
-            direzione: `verso ${lastStop}`,
-            lato: `direzione ${lastStop}`,
+            direzione: lastStop,
+            lato: `Direzione ${lastStop}`,
             palina: `${lineObj ? lineObj.badge : lineId} · Corsa ${colIdx + 1}`,
             giorni: "Lun–Sab",
             capolineaArrivo: lastStop,
@@ -3641,7 +3607,7 @@
       clearSelectedStopBtn.addEventListener("click", () => clearSelectedStop(true));
     }
 
-    // SCHEDA FERMATA / COMUNE (Stile MuoviLazio con filtri direzione e prossime corse cliccabili)
+    // SCHEDA FERMATA / COMUNE — Design distintivo Muoviti Tuscia
     function renderPlaceBoard(placeObj, distKm = null) {
       const container = document.getElementById("arrivalsContainer");
       const label = document.getElementById("stopSelectorLabel");
@@ -3679,13 +3645,14 @@
         label.textContent = distKm !== null ? `${titleMain} · ~${distKm.toFixed(1)} km` : titleMain;
       }
 
-      // Costruiamo l'elenco delle partenze reali dai dati dettagliati (o sintetici di fallback)
       const departures = [];
       const stopNameLower = titleMain.toLowerCase();
 
       lineIdsToCheck.forEach(lineId => {
         const lineObj = LINES_BY_ID.get(lineId);
-        const badgeLabel = lineObj ? lineObj.id : lineId;
+        const badgeNum = lineObj ? lineObj.badge : lineId;
+        const badgeColor = lineObj ? lineObj.color : "#183A28";
+        const techCode = lineObj ? lineObj.id : lineId;
         const trips = getTripsForLine(lineId);
 
         trips.forEach(trip => {
@@ -3708,7 +3675,9 @@
               const diff = stopMins >= nowMins ? (stopMins - nowMins) : (1440 - nowMins + stopMins);
               departures.push({
                 lineId,
-                badgeLabel,
+                badgeNum,
+                badgeColor,
+                techCode,
                 trip,
                 passTime: matchedStop.ora,
                 passMins: stopMins,
@@ -3719,7 +3688,6 @@
         });
       });
 
-      // Fallback se una linea non ha ancora orari per singola corsa nel JSON
       if (!departures.length && placeObj.type === "comune") {
         const cObj = COMUNI_BY_NAME.get(placeObj.comune.toLowerCase());
         (cObj ? cObj.linee || [] : []).forEach((ln, idx) => {
@@ -3729,19 +3697,21 @@
           const mm = String(arrTotal % 60).padStart(2, "0");
           const syntheticTrip = {
             idCorsa: `${ln.id}-est-${idx}`,
-            direzione: `verso ${ln.tratta}`,
-            lato: ln.tratta,
-            palina: `${ln.id} · Linea ${ln.badge}`,
+            direzione: ln.tratta,
+            lato: `Linea ${ln.badge}`,
+            palina: `${ln.id}`,
             giorni: "Lun–Sab",
             capolineaArrivo: ln.tratta,
             tappe: getTripsForLine(ln.id)[0]?.tappe || [
-              { fermata: `${cObj.comune} (Partenza)`, ora: `${hh}:${mm}` },
+              { fermata: `${cObj.comune}`, ora: `${hh}:${mm}` },
               { fermata: ln.tratta, ora: "" }
             ]
           };
           departures.push({
             lineId: ln.id,
-            badgeLabel: ln.id,
+            badgeNum: ln.badge,
+            badgeColor: ln.color || "#183A28",
+            techCode: ln.id,
             trip: syntheticTrip,
             passTime: `${hh}:${mm}`,
             passMins: arrTotal % 1440,
@@ -3752,11 +3722,9 @@
 
       departures.sort((a, b) => a.waitMins - b.waitMins);
 
-      // Raggruppa corse uguali per direzione+palina così da mostrare anche "poi HH:MM"
       const filterTags = new Set();
       departures.forEach(d => {
         if (d.trip.direzione) filterTags.add(d.trip.direzione);
-        if (d.trip.palina) filterTags.add(d.trip.palina);
       });
       const filterList = ["ALL", ...Array.from(filterTags)];
       if (!filterList.includes(state.activeDirFilter)) {
@@ -3765,7 +3733,7 @@
 
       const filteredDeps = state.activeDirFilter === "ALL"
         ? departures
-        : departures.filter(d => d.trip.direzione === state.activeDirFilter || d.trip.palina === state.activeDirFilter);
+        : departures.filter(d => d.trip.direzione === state.activeDirFilter);
 
       state.currentTripsRendered = filteredDeps;
       const isSaved = state.favStops.some(p => getFavPlaceKey(p) === getFavPlaceKey(placeObj));
@@ -3784,7 +3752,10 @@
         return `
           <button type="button" class="dep-row" data-open-trip-idx="${idx}">
             <div class="dep-left">
-              <span class="dep-code-pill">${escapeHtml(dep.badgeLabel)}</span>
+              <div class="dep-badge-stack">
+                <span class="line-badge" style="background:${escapeHtml(dep.badgeColor)}">${escapeHtml(dep.badgeNum)}</span>
+                <span class="dep-tech-code">${escapeHtml(dep.techCode)}</span>
+              </div>
               <div style="min-width:0">
                 <div class="dep-dest">${escapeHtml(dep.trip.direzione)}</div>
                 ${dep.trip.lato ? `<div class="dep-sub">${escapeHtml(dep.trip.lato)}</div>` : ""}
@@ -3813,22 +3784,19 @@
               <div>
                 <div class="stop-kicker">${escapeHtml(kickerText)}</div>
                 <h3 class="stop-hero-name">${escapeHtml(titleMain)}</h3>
+                <p class="stop-meta-line">${escapeHtml(metaText)}</p>
               </div>
             </div>
-            <p class="stop-meta-line">${escapeHtml(metaText)}</p>
 
-            <div class="stop-action-bar">
-              <button type="button" class="stop-action-btn primary-action" data-board-report="${escapeHtml(titleMain)}">
-                <span>⚠</span>
-                <span>${escapeHtml(t("openReportLabel"))}</span>
+            <div class="stop-quick-actions">
+              <button type="button" class="btn-fav ${isSaved ? "saved" : ""}" data-board-save="1">
+                <span>${isSaved ? "★" : "☆"} ${escapeHtml(isSaved ? t("savedShortBtn") : t("saveShortBtn"))}</span>
               </button>
-              <button type="button" class="stop-action-btn" data-board-share="${escapeHtml(titleMain)}">
-                <span>↗</span>
-                <span>${escapeHtml(t("shareBtn"))}</span>
+              <button type="button" class="btn-secondary" style="padding:7px 11px;min-height:40px" data-board-share="${escapeHtml(titleMain)}">
+                <span>${escapeHtml(t("shareBtn"))} ↗</span>
               </button>
-              <button type="button" class="stop-action-btn ${isSaved ? "saved-action" : ""}" data-board-save="1">
-                <span>${isSaved ? "★" : "☆"}</span>
-                <span>${escapeHtml(isSaved ? t("savedShortBtn") : t("saveShortBtn"))}</span>
+              <button type="button" class="btn-ghost-clear" style="min-height:40px" data-board-report="${escapeHtml(titleMain)}">
+                <span>⚠ ${escapeHtml(t("openReportLabel"))}</span>
               </button>
             </div>
           </div>
@@ -3860,14 +3828,13 @@
       currentModalComune = state.selectedPlace ? state.selectedPlace.comune : "";
 
       if (subtitleEl) {
-        subtitleEl.textContent = `${depItem.badgeLabel} → ${trip.direzione.replace(/^verso\s+/i, "")}`;
+        subtitleEl.textContent = `Linea ${depItem.badgeNum || depItem.lineId} (${depItem.techCode || depItem.lineId}) → ${trip.direzione}`;
       }
 
       const tappe = Array.isArray(trip.tappe) ? trip.tappe : [];
       const now = new Date();
       const nowMins = now.getHours() * 60 + now.getMinutes();
 
-      // Determina la fermata corrente/prossima lungo la corsa
       let nextIdx = tappe.findIndex(tp => {
         const m = parseTimeToMins(tp.ora);
         return m !== null && m >= nowMins;
@@ -3999,7 +3966,6 @@
 
       const items = [];
 
-      // 1. Fermate specifiche (es. Via Roma Via Menghini)
       activeFermate.forEach(fm => {
         const hit = !q ||
           fm.fermata.toLowerCase().includes(q) ||
@@ -4022,7 +3988,6 @@
         }
       });
 
-      // 2. Comuni della rete
       activeComuni
         .filter(c =>
           !q ||
@@ -4145,7 +4110,6 @@
             if (gpsNotice) gpsNotice.classList.add("hidden");
             const { latitude, longitude } = pos.coords;
 
-            // Cerca prima la fermata specifica più vicina entro 1.5 km, altrimenti il Comune più vicino
             let bestStop = null;
             let bestStopDist = Infinity;
             for (const fm of activeFermate) {
@@ -4403,6 +4367,7 @@
       if (fs) fs.classList.add("hidden");
       if (ts) ts.classList.add("hidden");
       if (rr) rr.innerHTML = "";
+      state.currentRouteTrips = [];
     }
 
     const clearRouteBtn = document.getElementById("clearRouteBtn");
@@ -4526,6 +4491,12 @@
           shareOrCopy(`${f} → ${tVal}`, `UDR 6 · ${f} → ${tVal}`, { da: f, a: tVal });
           return;
         }
+        const tripBtn = e.target.closest("[data-open-route-trip]");
+        if (tripBtn) {
+          const depItem = state.currentRouteTrips[Number(tripBtn.dataset.openRouteTrip)];
+          if (depItem) openTripModal(depItem);
+          return;
+        }
         const btn = e.target.closest("[data-open-linea]");
         if (!btn) return;
         setTab("linee");
@@ -4614,8 +4585,86 @@
         }
 
         if (directLines.length > 0) {
-          resBox.innerHTML = routeToolsBar + directLines.map(ln => {
-            const comuniToccati = getComuniServitiDaLinea(ln.id).map(c => c.comune);
+          const now = new Date();
+          const nowMins = now.getHours() * 60 + now.getMinutes();
+          const fromClean = (fromLoc.nearestStopLabel || fromLoc.displayName).replace(/\(.*?\)/g, "").trim().toLowerCase();
+          const toClean = (toLoc.nearestStopLabel || toLoc.displayName).replace(/\(.*?\)/g, "").trim().toLowerCase();
+          const matchingTrips = [];
+
+          directLines.forEach(ln => {
+            const fullLine = LINES_BY_ID.get(ln.id) || ln;
+            const trips = getTripsForLine(ln.id);
+            trips.forEach(trip => {
+              const tappe = Array.isArray(trip.tappe) ? trip.tappe : [];
+              const idxFrom = tappe.findIndex(tp =>
+                String(tp.fermata || "").toLowerCase().includes(fromClean) ||
+                String(tp.fermata || "").toLowerCase().includes(fromComune.comune.toLowerCase())
+              );
+              const idxTo = idxFrom !== -1
+                ? tappe.findIndex((tp, i) => i > idxFrom && (
+                    String(tp.fermata || "").toLowerCase().includes(toClean) ||
+                    String(tp.fermata || "").toLowerCase().includes(toComune.comune.toLowerCase())
+                  ))
+                : -1;
+
+              if (idxFrom !== -1 && idxTo !== -1) {
+                const depStop = tappe[idxFrom];
+                const arrStop = tappe[idxTo];
+                const depMins = parseTimeToMins(depStop.ora);
+                const arrMins = parseTimeToMins(arrStop.ora);
+                if (depMins !== null) {
+                  const waitMins = depMins >= nowMins ? (depMins - nowMins) : (1440 - nowMins + depMins);
+                  const durationMins = arrMins !== null && arrMins >= depMins ? (arrMins - depMins) : estMins;
+                  matchingTrips.push({
+                    lineId: fullLine.id,
+                    badgeNum: fullLine.badge,
+                    badgeColor: fullLine.color || "#183A28",
+                    techCode: fullLine.id,
+                    trip,
+                    depTime: depStop.ora,
+                    arrTime: arrStop.ora || "",
+                    waitMins,
+                    durationMins
+                  });
+                }
+              }
+            });
+          });
+
+          matchingTrips.sort((a, b) => a.waitMins - b.waitMins);
+          state.currentRouteTrips = matchingTrips;
+
+          const tripsBoardHtml = matchingTrips.length > 0 ? `
+            <div class="departures-panel" style="border-radius:16px;border:1.5px solid var(--border)">
+              <span class="departures-kicker">${escapeHtml(t("routeNextTripsTitle").replace("{from}", fromLoc.displayName).replace("{to}", toLoc.displayName))}</span>
+              <div class="dep-list">
+                ${matchingTrips.map((item, idx) => `
+                  <button type="button" class="dep-row" data-open-route-trip="${idx}">
+                    <div class="dep-left">
+                      <div class="dep-badge-stack">
+                        <span class="line-badge" style="background:${escapeHtml(item.badgeColor)}">${escapeHtml(item.badgeNum)}</span>
+                        <span class="dep-tech-code">${escapeHtml(item.techCode)}</span>
+                      </div>
+                      <div style="min-width:0">
+                        <div class="dep-dest">${escapeHtml(item.trip.direzione)}</div>
+                        <div class="dep-sub">${escapeHtml(fromLoc.nearestStopLabel || fromLoc.displayName)} → ${escapeHtml(toLoc.nearestStopLabel || toLoc.displayName)}</div>
+                        <div class="dep-days">${escapeHtml(item.trip.giorni || "Lun–Sab")} · ~${item.durationMins} min · ${escapeHtml(t("tapForStops"))} ›</div>
+                      </div>
+                    </div>
+                    <div class="dep-right">
+                      <span class="dep-time-box">${escapeHtml(item.depTime)}</span>
+                      <span class="dep-eta">${escapeHtml(formatWaitEta(item.waitMins))}</span>
+                      ${item.arrTime ? `<span class="dep-next">${escapeHtml(t("arrivalAtLabel").replace("{t}", item.arrTime))}</span>` : ""}
+                    </div>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          ` : "";
+
+          resBox.innerHTML = routeToolsBar + tripsBoardHtml + directLines.map(ln => {
+            const fullLine = LINES_BY_ID.get(ln.id) || ln;
+            const comuniToccati = getComuniServitiDaLinea(fullLine.id).map(c => c.comune);
             const idxStart = comuniToccati.indexOf(fromComune.comune);
             const idxEnd = comuniToccati.indexOf(toComune.comune);
             let tappe = [];
@@ -4631,10 +4680,10 @@
               <div class="route-card">
                 <div class="route-card-head">
                   <div class="linea-main">
-                    <span class="line-badge" style="background:${escapeHtml(ln.color || "#183A28")}">${escapeHtml(ln.badge)}</span>
+                    <span class="line-badge" style="background:${escapeHtml(fullLine.color || "#183A28")}">${escapeHtml(fullLine.badge)}</span>
                     <div>
                       <div class="linea-title">${escapeHtml(fromLoc.displayName)} → ${escapeHtml(toLoc.displayName)}</div>
-                      <div class="linea-sub">${escapeHtml(ln.badge)} · ${escapeHtml(ln.tratta)} · ${escapeHtml(ln.corse)} ${escapeHtml(t("runsPerDay"))}</div>
+                      <div class="linea-sub">Linea ${escapeHtml(fullLine.badge)} (${escapeHtml(fullLine.id)}) · ${escapeHtml(fullLine.tratta)} · ${escapeHtml(fullLine.corse)} ${escapeHtml(t("runsPerDay"))}</div>
                     </div>
                   </div>
                   <span class="eta-pill">✓ ${escapeHtml(t("directBadge"))} · ~${estMins} min</span>
@@ -4643,7 +4692,7 @@
                 <div class="route-steps">
                   <div class="route-step">
                     <strong>${escapeHtml(fromLoc.displayName)}</strong> (${escapeHtml(fromComune.cap)})
-                    <div class="linea-sub">${escapeHtml(fromLoc.nearestStopLabel || fromComune.comune)} · ${escapeHtml(ln.badge)}</div>
+                    <div class="linea-sub">${escapeHtml(fromLoc.nearestStopLabel || fromComune.comune)}</div>
                   </div>
                   ${tappe.length > 2 ? `
                     <div class="route-step transfer">
@@ -4659,12 +4708,13 @@
                 ${addressNoteHtml}
 
                 <div style="margin-top:12px;display:flex;justify-content:flex-end">
-                  <button type="button" class="btn-secondary" data-open-linea="${escapeHtml(ln.id)}" data-open-comune="${escapeHtml(fromComune.comune)}">${escapeHtml(t("openLineDetailBtn"))} ${escapeHtml(ln.badge)} ›</button>
+                  <button type="button" class="btn-secondary" data-open-linea="${escapeHtml(fullLine.id)}" data-open-comune="${escapeHtml(fromComune.comune)}">${escapeHtml(t("openLineDetailBtn"))} ${escapeHtml(fullLine.badge)} ›</button>
                 </div>
               </div>
             `;
           }).join("");
         } else {
+          state.currentRouteTrips = [];
           const transferOptions = [];
           const startLines = fromLoc.preferredLineIds
             ? (fromComune.linee || []).filter(l => fromLoc.preferredLineIds.includes(l.id))
@@ -4708,15 +4758,15 @@
 
                 <div class="route-steps">
                   <div class="route-step">
-                    <strong>${escapeHtml(fromLoc.displayName)}</strong> · <strong>${escapeHtml(opt.l1.badge)}</strong>
+                    <strong>${escapeHtml(fromLoc.displayName)}</strong> · <strong>Linea ${escapeHtml(opt.l1.badge)}</strong>
                     <div class="linea-sub">${escapeHtml(fromLoc.nearestStopLabel || fromComune.comune)} · ${escapeHtml(opt.l1.tratta)}</div>
                   </div>
                   <div class="route-step transfer">
                     <strong>${escapeHtml(t("changeAt"))} ${escapeHtml(opt.hub.comune)}</strong> (${escapeHtml(opt.hub.cap)})
-                    <div class="linea-sub">${escapeHtml(opt.l1.badge)} → ${escapeHtml(opt.l2.badge)}</div>
+                    <div class="linea-sub">Linea ${escapeHtml(opt.l1.badge)} → Linea ${escapeHtml(opt.l2.badge)}</div>
                   </div>
                   <div class="route-step">
-                    <strong>${escapeHtml(toLoc.displayName)}</strong> · <strong>${escapeHtml(opt.l2.badge)}</strong>
+                    <strong>${escapeHtml(toLoc.displayName)}</strong> · <strong>Linea ${escapeHtml(opt.l2.badge)}</strong>
                     <div class="linea-sub">${escapeHtml(toLoc.nearestStopLabel || toComune.comune)} · ${escapeHtml(opt.l2.tratta)}</div>
                   </div>
                 </div>
@@ -5028,7 +5078,7 @@
         <div class="map-box">
           <div class="map-box-header">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-              <span>${escapeHtml(lineaObj.badge)}</span>
+              <span>Linea ${escapeHtml(lineaObj.badge)}</span>
               <span id="mapStatusTag" class="map-status-tag">…</span>
             </div>
             <div class="map-toolbar">
@@ -5276,7 +5326,6 @@
       }
     }
 
-    // Merge non distruttivo: unisce i Comuni e le Fermate di dati-udr6.json con i 54 Comuni integrati
     async function loadExternalDataJson() {
       try {
         const res = await fetch("./dati-udr6.json", { cache: "no-store" });
