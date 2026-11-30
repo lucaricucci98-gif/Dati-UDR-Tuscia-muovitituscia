@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#183A28" />
   <title>Muoviti Tuscia — UDR 6 · Astral S.p.A. &amp; T Mobility srl</title>
-  <meta name="description" content="Webapp accessibile per la mobilità della UDR 6 Tuscia (Astral S.p.A. / T Mobility srl): percorsi, 54 comuni e linee, biglietti e abbonamenti Metrebus Plus." />
+  <meta name="description" content="Webapp accessibile per la mobilità della UDR 6 Tuscia (Astral S.p.A. / T Mobility srl): percorsi, comuni e linee, biglietti e abbonamenti Metrebus Plus." />
   <meta property="og:title" content="Muoviti Tuscia — UDR 6 Tuscia" />
-  <meta property="og:description" content="Percorsi, 54 comuni e linee ufficiali, biglietti e abbonamenti Metrebus Plus per la rete UDR 6 Tuscia." />
+  <meta property="og:description" content="Percorsi, comuni e linee ufficiali, biglietti e abbonamenti Metrebus Plus per la rete UDR 6 Tuscia." />
   <meta property="og:type" content="website" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E85D1A'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23FFFFFF' font-family='system-ui,sans-serif' font-size='26' font-weight='800'%3EMT%3C/text%3E%3C/svg%3E" />
@@ -220,7 +220,7 @@
       border-radius: 11px;
       padding: 8px 11px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -300,73 +300,105 @@
       order: 1;
     }
 
-    .info-card-title {
-      margin: 6px 0 6px;
-      font-size: 1.28rem;
+    .editorial-hero {
+      padding: 8px 4px 14px;
+    }
+
+    .editorial-kicker {
+      display: block;
+      font-size: 0.74rem;
       font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--forest-2);
+      margin-bottom: 10px;
+    }
+
+    body.dark-mode .editorial-kicker {
+      color: #8FD1AE;
+    }
+
+    .editorial-title {
+      margin: 0 0 12px;
+      font-size: 2.15rem;
+      line-height: 1.06;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--forest);
+    }
+
+    body.dark-mode .editorial-title {
+      color: #F2F5F3;
+    }
+
+    .editorial-sub {
+      margin: 0 0 14px;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .editorial-meta {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .editorial-tags {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .bottom-legal-footer {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.79rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .bottom-legal-footer strong {
       color: var(--text);
     }
 
-    .info-card-sub {
-      margin: 0 0 12px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .network-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 12px 0;
-    }
-
-    .stat-pill {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 8px;
-      text-align: center;
-    }
-
-    .stat-num {
-      display: block;
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--accent-dark);
-    }
-
-    .stat-lbl {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .info-links-stack {
+    .bottom-legal-links {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 12px;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .bottom-legal-links a {
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
     @media (min-width: 960px) {
       .container {
         max-width: 1240px;
-        padding: 20px 24px 0;
+        padding: 22px 24px 0;
       }
 
       .workspace-grid {
         display: grid;
-        grid-template-columns: minmax(320px, 35%) minmax(0, 65%);
-        gap: 22px;
+        grid-template-columns: minmax(300px, 34%) minmax(0, 66%);
+        gap: 24px;
         align-items: start;
       }
 
       .left-info-rail {
         order: 1;
         position: sticky;
-        top: 80px;
+        top: 82px;
       }
 
       .right-stage {
@@ -1101,13 +1133,44 @@
       color: var(--accent-dark);
     }
 
-    .legal-box {
-      font-size: 0.79rem;
-      color: var(--muted);
-      line-height: 1.5;
+    .report-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 31, 20, 0.65);
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
 
-    .legal-box strong { color: var(--text); }
+    .report-modal {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.28);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .report-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .report-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
 
     .toast-banner {
       position: fixed;
@@ -1206,6 +1269,14 @@
           <option value="es">🇪🇸 ES</option>
         </select>
 
+        <button type="button" id="openReportBtn" class="aa-btn" aria-haspopup="dialog" aria-controls="reportModalBackdrop">
+          <svg class="svg-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+            <line x1="4" y1="22" x2="4" y2="15"></line>
+          </svg>
+          <span id="openReportLabel">Segnala</span>
+        </button>
+
         <button type="button" id="installAppBtn" class="aa-btn hidden" title="Installa app sulla schermata Home">
           <span id="installAppLabel">+ App</span>
         </button>
@@ -1249,41 +1320,14 @@
     <div id="remoteNoticeBox" class="notice-box hidden" style="margin-top:0;margin-bottom:14px" role="status"></div>
 
     <div class="workspace-grid">
-      <!-- COLONNA SINISTRA: Identità app e informazioni istituzionali -->
-      <aside id="leftInfoRail" class="left-info-rail" aria-label="Informazioni sul portale Muoviti Tuscia">
-        <div class="card">
-          <span class="udr-meta-chip">UDR 6 TUSCIA</span>
-          <h1 class="info-card-title">Muoviti Tuscia</h1>
-          <p id="infoRailSub" class="info-card-sub">Astral S.p.A. · T Mobility srl — Portale indipendente per la consultazione rapida di percorsi, comuni, linee e titoli Metrebus Plus.</p>
-
-          <div class="network-stats">
-            <div class="stat-pill">
-              <span id="statComuniCount" class="stat-num">54</span>
-              <span id="statComuniLbl" class="stat-lbl">Comuni</span>
-            </div>
-            <div class="stat-pill">
-              <span class="stat-num">UDR 6</span>
-              <span id="statReteLbl" class="stat-lbl">Tuscia</span>
-            </div>
-            <div class="stat-pill">
-              <span class="stat-num">€ 1,10</span>
-              <span id="statTariffaLbl" class="stat-lbl">Biglietto 100'</span>
-            </div>
-          </div>
-
-          <div class="legal-box">
-            <strong id="infoDisclaimerTitle">Avviso informativo:</strong>
-            <span id="infoDisclaimerBody"> Non è il sito ufficiale e non sostituisce le comunicazioni degli enti gestori. Per orari ufficiali, variazioni e acquisto titoli consulta i canali ufficiali Astral S.p.A. e T Mobility srl.</span>
-          </div>
-
-          <div class="info-links-stack">
-            <a href="https://udr6.astralspa.it/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-              <span id="officialPortalLinkText">Portale Ufficiale UDR 6 (Astral) ↗</span>
-            </a>
-            <a href="https://udr.astralspa.it/abbonamenti/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-              <span id="officialTicketsLinkText">Tariffe e Abbonamenti UDR ↗</span>
-            </a>
-          </div>
+      <!-- COLONNA SINISTRA: Solo identità editoriale pulita -->
+      <aside id="leftInfoRail" class="left-info-rail" aria-label="Muoviti Tuscia">
+        <div class="editorial-hero">
+          <span id="editorialKicker" class="editorial-kicker">TRASPORTO PUBBLICO · UDR 6 TUSCIA</span>
+          <h1 class="editorial-title">Muoviti Tuscia.</h1>
+          <p id="infoRailSub" class="editorial-sub">Portale indipendente per la consultazione rapida di percorsi, comuni, linee e titoli Metrebus Plus.</p>
+          <div id="editorialMeta" class="editorial-meta"><span id="statComuniCount">54</span> comuni · Astral S.p.A. · T Mobility srl</div>
+          <div id="editorialTags" class="editorial-tags">LINEE BUS · UNITÀ DI RETE · METREBUS PLUS</div>
         </div>
       </aside>
 
@@ -1539,13 +1583,66 @@
             </div>
           </div>
         </section>
+
+        <footer class="bottom-legal-footer" role="contentinfo">
+          <strong id="infoDisclaimerTitle">Avviso informativo:</strong>
+          <span id="infoDisclaimerBody"> Non è il sito ufficiale e non sostituisce le comunicazioni degli enti gestori. Per orari ufficiali, variazioni e acquisto titoli consulta i canali ufficiali Astral S.p.A. e T Mobility srl.</span>
+          <div class="bottom-legal-links">
+            <a href="https://udr6.astralspa.it/" target="_blank" rel="noopener noreferrer">
+              <span id="officialPortalLinkText">Portale Ufficiale UDR 6 (Astral) ↗</span>
+            </a>
+            <a href="https://udr.astralspa.it/abbonamenti/" target="_blank" rel="noopener noreferrer">
+              <span id="officialTicketsLinkText">Tariffe e Abbonamenti UDR ↗</span>
+            </a>
+          </div>
+        </footer>
       </div>
     </div>
   </main>
 
+  <!-- MODALE SEGNALAZIONI (muovitituscia@gmail.com) -->
+  <div id="reportModalBackdrop" class="report-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="report-modal">
+      <div class="report-modal-head">
+        <h2 id="reportModalTitle" class="card-title" style="margin:0;font-size:1.12rem">Segnala un aggiornamento</h2>
+        <button type="button" id="closeReportBtn" class="btn-ghost-clear" aria-label="Chiudi">✕</button>
+      </div>
+      <p id="reportModalSub" class="card-sub" style="margin-bottom:12px">Aiutaci a mantenere orari e fermate UDR 6 sempre aggiornati.</p>
+
+      <div style="margin-bottom:10px">
+        <label for="reportTypeSelect" id="reportTypeLabel" class="field-label">Tipo di segnalazione</label>
+        <select id="reportTypeSelect" class="input-box">
+          <option value="Orario errato o mancante" id="repOpt1">Orario errato o mancante</option>
+          <option value="Fermata o percorso da aggiornare" id="repOpt2">Fermata o percorso da aggiornare</option>
+          <option value="Nuova linea o variazione" id="repOpt3">Nuova linea o variazione</option>
+          <option value="Altro" id="repOpt4">Altro</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:10px">
+        <label for="reportContextInput" id="reportContextLabel" class="field-label">Comune e/o Linea</label>
+        <input type="text" id="reportContextInput" class="input-box" placeholder="Es. Nepi · Linea 30" />
+      </div>
+
+      <div style="margin-bottom:10px">
+        <label for="reportNoteInput" id="reportNoteLabel" class="field-label">Dettagli da correggere</label>
+        <textarea id="reportNoteInput" class="input-box" rows="3" style="resize:vertical;min-height:84px" placeholder="Scrivi qui l'orario o la fermata da aggiornare…"></textarea>
+      </div>
+
+      <div class="report-actions">
+        <button type="button" id="sendReportEmailBtn" class="btn-primary">
+          <span id="sendReportEmailText">Invia via Email (muovitituscia@gmail.com)</span>
+        </button>
+        <button type="button" id="copyReportBtn" class="btn-secondary">
+          <span id="copyReportText">Copia testo ed email per Gmail web</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast-banner hidden" role="status" aria-live="polite"></div>
 
-  <!-- Barra di navigazione sempre fissa in basso (mobile + PC) -->
+  <!-- Barra di navigazione sempre fissa in basso -->
   <nav class="bottom-nav" aria-label="Navigazione principale">
     <div class="bottom-nav-inner" role="tablist">
       <button type="button" id="tab-percorsi" class="nav-btn" role="tab" aria-selected="true" data-tab="percorsi">
@@ -1607,10 +1704,12 @@
         aaThemeLabel: "Tema scuro",
         aaContrastLabel: "Alto contrasto",
         installApp: "+ App",
+        openReportLabel: "Segnala",
         offlineBanner: "Modalità offline attiva: stai consultando gli orari salvati sul dispositivo.",
-        infoRailSub: "Astral S.p.A. · T Mobility srl — Portale indipendente per la consultazione rapida di percorsi, comuni, linee e titoli Metrebus Plus.",
-        statComuniLbl: "Comuni",
-        statTariffaLbl: "Biglietto 100'",
+        editorialKicker: "TRASPORTO PUBBLICO · UDR 6 TUSCIA",
+        infoRailSub: "Portale indipendente per la consultazione rapida di percorsi, comuni, linee e titoli Metrebus Plus.",
+        editorialMetaSuffix: "comuni · Astral S.p.A. · T Mobility srl",
+        editorialTags: "LINEE BUS · UNITÀ DI RETE · METREBUS PLUS",
         infoDisclaimerTitle: "Avviso informativo:",
         infoDisclaimerBody: " Non è il sito ufficiale e non sostituisce le comunicazioni degli enti gestori. Per orari ufficiali, variazioni e acquisto titoli consulta i canali ufficiali Astral S.p.A. e T Mobility srl.",
         officialPortalLink: "Portale Ufficiale UDR 6 (Astral) ↗",
@@ -1702,7 +1801,20 @@
         rem1: "Verifica sempre che il punto vendita Lottomatica sia abilitato all'emissione dei titoli del trasporto pubblico regionale/UdR.",
         rem2: "Se hai già un abbonamento Metrebus Lazio, controlla la tariffa ridotta dedicata agli abbonamenti Metrebus Plus.",
         rem3: "Per aggiornamenti su rivendite o nuove modalità di acquisto consulta il comunicato ufficiale Astral:",
-        astralReleaseText: "Comunicato ufficiale Astral rete Lottomatica ↗"
+        astralReleaseText: "Comunicato ufficiale Astral rete Lottomatica ↗",
+        reportModalTitle: "Segnala un aggiornamento",
+        reportModalSub: "Aiutaci a mantenere orari e fermate UDR 6 sempre aggiornati.",
+        reportTypeLabel: "Tipo di segnalazione",
+        repOpt1: "Orario errato o mancante",
+        repOpt2: "Fermata o percorso da aggiornare",
+        repOpt3: "Nuova linea o variazione",
+        repOpt4: "Altro",
+        reportContextLabel: "Comune e/o Linea",
+        reportNoteLabel: "Dettagli da correggere",
+        sendReportEmailText: "Invia via Email (muovitituscia@gmail.com)",
+        copyReportText: "Copia testo ed email per Gmail web",
+        reportCopiedMsg: "Testo e indirizzo muovitituscia@gmail.com copiati!",
+        reportEmptyMsg: "Inserisci almeno una breve descrizione prima di inviare."
       },
       en: {
         navPercorsi: "Routes",
@@ -1713,10 +1825,12 @@
         aaThemeLabel: "Dark mode",
         aaContrastLabel: "High contrast",
         installApp: "+ App",
+        openReportLabel: "Report",
         offlineBanner: "Offline mode active: viewing schedules saved on your device.",
-        infoRailSub: "Astral S.p.A. · T Mobility srl — Independent portal for quick consultation of routes, towns, bus lines and Metrebus Plus passes.",
-        statComuniLbl: "Towns",
-        statTariffaLbl: "100' Ticket",
+        editorialKicker: "PUBLIC TRANSPORT · UDR 6 TUSCIA",
+        infoRailSub: "Independent portal for quick consultation of routes, towns, bus lines and Metrebus Plus passes.",
+        editorialMetaSuffix: "towns · Astral S.p.A. · T Mobility srl",
+        editorialTags: "BUS LINES · NETWORK UNIT · METREBUS PLUS",
         infoDisclaimerTitle: "Information notice:",
         infoDisclaimerBody: " This is not an official website and does not replace operator notices. For official timetables, disruptions and ticket sales check Astral S.p.A. and T Mobility srl.",
         officialPortalLink: "Official UDR 6 Portal (Astral) ↗",
@@ -1808,7 +1922,20 @@
         rem1: "Always verify that the Lottomatica outlet is enabled for regional/UdR transit tickets.",
         rem2: "If you already hold a Metrebus Lazio pass, check the reduced Metrebus Plus fare.",
         rem3: "For sales updates or new purchase options check the official Astral notice:",
-        astralReleaseText: "Official Astral Lottomatica network notice ↗"
+        astralReleaseText: "Official Astral Lottomatica network notice ↗",
+        reportModalTitle: "Report an update",
+        reportModalSub: "Help keep UDR 6 timetables and stops accurate.",
+        reportTypeLabel: "Issue type",
+        repOpt1: "Wrong or missing timetable",
+        repOpt2: "Stop or route update",
+        repOpt3: "New line or service change",
+        repOpt4: "Other",
+        reportContextLabel: "Town and/or Line",
+        reportNoteLabel: "Details to update",
+        sendReportEmailText: "Send via Email (muovitituscia@gmail.com)",
+        copyReportText: "Copy text & email for Gmail web",
+        reportCopiedMsg: "Text and muovitituscia@gmail.com copied!",
+        reportEmptyMsg: "Please enter a brief description before sending."
       },
       fr: {
         navPercorsi: "Trajets",
@@ -1819,10 +1946,12 @@
         aaThemeLabel: "Mode sombre",
         aaContrastLabel: "Contraste élevé",
         installApp: "+ App",
+        openReportLabel: "Signaler",
         offlineBanner: "Mode hors ligne actif : consultation des horaires enregistrés sur l'appareil.",
-        infoRailSub: "Astral S.p.A. · T Mobility srl — Portail indépendant pour consulter rapidement trajets, communes, lignes et abonnements Metrebus Plus.",
-        statComuniLbl: "Communes",
-        statTariffaLbl: "Billet 100'",
+        editorialKicker: "TRANSPORTS PUBLICS · UDR 6 TUSCIA",
+        infoRailSub: "Portail indépendant pour consulter rapidement trajets, communes, lignes et abonnements Metrebus Plus.",
+        editorialMetaSuffix: "communes · Astral S.p.A. · T Mobility srl",
+        editorialTags: "LIGNES BUS · UNITÉ DE RÉSEAU · METREBUS PLUS",
         infoDisclaimerTitle: "Avis d'information :",
         infoDisclaimerBody: " Ce site n'est pas officiel et ne remplace pas les avis des exploitants. Pour les horaires officiels et l'achat des titres, consultez Astral S.p.A. et T Mobility srl.",
         officialPortalLink: "Portail Officiel UDR 6 (Astral) ↗",
@@ -1914,7 +2043,20 @@
         rem1: "Vérifiez que le point de vente Lottomatica est habilité pour les titres régionaux/UdR.",
         rem2: "Si vous avez déjà un abonnement Metrebus Lazio, vérifiez le tarif réduit Metrebus Plus.",
         rem3: "Pour les mises à jour de vente, consultez le communiqué officiel Astral :",
-        astralReleaseText: "Communiqué officiel Astral réseau Lottomatica ↗"
+        astralReleaseText: "Communiqué officiel Astral réseau Lottomatica ↗",
+        reportModalTitle: "Signaler une mise à jour",
+        reportModalSub: "Aidez-nous à garder les horaires et arrêts UDR 6 à jour.",
+        reportTypeLabel: "Type de signalement",
+        repOpt1: "Horaire erroné ou manquant",
+        repOpt2: "Arrêt ou itinéraire à mettre à jour",
+        repOpt3: "Nouvelle ligne ou modification",
+        repOpt4: "Autre",
+        reportContextLabel: "Commune et/ou Ligne",
+        reportNoteLabel: "Détails à corriger",
+        sendReportEmailText: "Envoyer par Email (muovitituscia@gmail.com)",
+        copyReportText: "Copier le texte et l'adresse Gmail",
+        reportCopiedMsg: "Texte et adresse muovitituscia@gmail.com copiés !",
+        reportEmptyMsg: "Veuillez saisir une brève description avant d'envoyer."
       },
       es: {
         navPercorsi: "Rutas",
@@ -1925,10 +2067,12 @@
         aaThemeLabel: "Modo oscuro",
         aaContrastLabel: "Alto contraste",
         installApp: "+ App",
+        openReportLabel: "Reportar",
         offlineBanner: "Modo sin conexión activo: consultando horarios guardados en el dispositivo.",
-        infoRailSub: "Astral S.p.A. · T Mobility srl — Portal independiente para consultar rutas, municipios, líneas y abonos Metrebus Plus.",
-        statComuniLbl: "Municipios",
-        statTariffaLbl: "Billete 100'",
+        editorialKicker: "TRANSPORTE PÚBLICO · UDR 6 TUSCIA",
+        infoRailSub: "Portal independiente para consultar rutas, municipios, líneas y abonos Metrebus Plus.",
+        editorialMetaSuffix: "municipios · Astral S.p.A. · T Mobility srl",
+        editorialTags: "LÍNEAS BUS · UNIDAD DE RED · METREBUS PLUS",
         infoDisclaimerTitle: "Aviso informativo:",
         infoDisclaimerBody: " No es un sitio oficial ni sustituye los avisos de los operadores. Para horarios oficiales y compra de billetes consulta Astral S.p.A. y T Mobility srl.",
         officialPortalLink: "Portal Oficial UDR 6 (Astral) ↗",
@@ -2020,7 +2164,20 @@
         rem1: "Comprueba siempre que el punto de venta Lottomatica esté habilitado para billetes regionales/UdR.",
         rem2: "Si ya tienes un abono Metrebus Lazio, revisa la tarifa reducida Metrebus Plus.",
         rem3: "Para novedades de venta consulta el comunicado oficial de Astral:",
-        astralReleaseText: "Comunicado oficial Astral red Lottomatica ↗"
+        astralReleaseText: "Comunicado oficial Astral red Lottomatica ↗",
+        reportModalTitle: "Reportar una actualización",
+        reportModalSub: "Ayúdanos a mantener los horarios y paradas UDR 6 al día.",
+        reportTypeLabel: "Tipo de aviso",
+        repOpt1: "Horario erróneo o faltante",
+        repOpt2: "Parada o recorrido a actualizar",
+        repOpt3: "Nueva línea o variación",
+        repOpt4: "Otro",
+        reportContextLabel: "Municipio y/o Línea",
+        reportNoteLabel: "Detalles a corregir",
+        sendReportEmailText: "Enviar por Email (muovitituscia@gmail.com)",
+        copyReportText: "Copiar texto y correo para Gmail web",
+        reportCopiedMsg: "¡Texto y correo muovitituscia@gmail.com copiados!",
+        reportEmptyMsg: "Escribe una breve descripción antes de enviar."
       }
     };
 
@@ -2467,10 +2624,12 @@
       setText("aaThemeLabel", t("aaThemeLabel"));
       setText("aaContrastLabel", t("aaContrastLabel"));
       setText("installAppLabel", t("installApp"));
+      setText("openReportLabel", t("openReportLabel"));
       setText("offlineBannerText", t("offlineBanner"));
+      setText("editorialKicker", t("editorialKicker"));
       setText("infoRailSub", t("infoRailSub"));
-      setText("statComuniLbl", t("statComuniLbl"));
-      setText("statTariffaLbl", t("statTariffaLbl"));
+      setHtml("editorialMeta", `<span id="statComuniCount">${escapeHtml(activeComuni.length)}</span> ${escapeHtml(t("editorialMetaSuffix"))}`);
+      setText("editorialTags", t("editorialTags"));
       setText("infoDisclaimerTitle", t("infoDisclaimerTitle"));
       setText("infoDisclaimerBody", t("infoDisclaimerBody"));
       setText("officialPortalLinkText", t("officialPortalLink"));
@@ -2537,6 +2696,18 @@
       setText("rem2", t("rem2"));
       setText("rem3", t("rem3"));
       setText("astralReleaseText", t("astralReleaseText"));
+
+      setText("reportModalTitle", t("reportModalTitle"));
+      setText("reportModalSub", t("reportModalSub"));
+      setText("reportTypeLabel", t("reportTypeLabel"));
+      setText("repOpt1", t("repOpt1"));
+      setText("repOpt2", t("repOpt2"));
+      setText("repOpt3", t("repOpt3"));
+      setText("repOpt4", t("repOpt4"));
+      setText("reportContextLabel", t("reportContextLabel"));
+      setText("reportNoteLabel", t("reportNoteLabel"));
+      setText("sendReportEmailText", t("sendReportEmailText"));
+      setText("copyReportText", t("copyReportText"));
 
       syncDayModeUI();
       if (state.selectedComune) renderArrivalsForComune(state.selectedComune);
@@ -2619,9 +2790,9 @@
       const targetTab = VALID_TABS.includes(tabName) ? tabName : "percorsi";
       state.tab = targetTab;
 
-      VALID_TABS.forEach(t => {
-        const viewEl = document.getElementById("view-" + t);
-        const isCurrent = t === targetTab;
+      VALID_TABS.forEach(tName => {
+        const viewEl = document.getElementById("view-" + tName);
+        const isCurrent = tName === targetTab;
         if (viewEl) viewEl.classList.toggle("hidden", !isCurrent);
       });
 
@@ -2785,11 +2956,11 @@
           if (!item) return;
           setTab("percorsi");
           const f = document.getElementById("fromInput");
-          const t = document.getElementById("toInput");
+          const tInput = document.getElementById("toInput");
           const btn = document.getElementById("searchRouteBtn");
-          if (f && t && btn) {
+          if (f && tInput && btn) {
             f.value = item.from;
-            t.value = item.to;
+            tInput.value = item.to;
             btn.click();
           }
           return;
@@ -3277,6 +3448,7 @@
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
         closeAllDropdowns();
+        closeReportModal();
       }
     });
 
@@ -3284,12 +3456,12 @@
     if (swapBtn) {
       swapBtn.addEventListener("click", () => {
         const f = document.getElementById("fromInput");
-        const t = document.getElementById("toInput");
-        if (!f || !t) return;
+        const tInput = document.getElementById("toInput");
+        if (!f || !tInput) return;
         const tmp = f.value;
-        f.value = t.value;
-        t.value = tmp;
-        if (resolveLocationLocal(f.value) && resolveLocationLocal(t.value)) {
+        f.value = tInput.value;
+        tInput.value = tmp;
+        if (resolveLocationLocal(f.value) && resolveLocationLocal(tInput.value)) {
           const srBtn = document.getElementById("searchRouteBtn");
           if (srBtn) srBtn.click();
         }
@@ -3298,12 +3470,12 @@
 
     function clearRouteSearch() {
       const f = document.getElementById("fromInput");
-      const t = document.getElementById("toInput");
+      const tInput = document.getElementById("toInput");
       const fs = document.getElementById("fromSuggest");
       const ts = document.getElementById("toSuggest");
       const rr = document.getElementById("routeResults");
       if (f) f.value = "";
-      if (t) t.value = "";
+      if (tInput) tInput.value = "";
       if (fs) fs.classList.add("hidden");
       if (ts) ts.classList.add("hidden");
       if (rr) rr.innerHTML = "";
@@ -3424,8 +3596,8 @@
         const shareBtn = e.target.closest("[data-share-route-from]");
         if (shareBtn) {
           const f = shareBtn.dataset.shareRouteFrom;
-          const t = shareBtn.dataset.shareRouteTo;
-          shareOrCopy(`${f} → ${t}`, `UDR 6 · ${f} → ${t}`, { da: f, a: t });
+          const tVal = shareBtn.dataset.shareRouteTo;
+          shareOrCopy(`${f} → ${tVal}`, `UDR 6 · ${f} → ${tVal}`, { da: f, a: tVal });
           return;
         }
         const btn = e.target.closest("[data-open-linea]");
@@ -4083,6 +4255,87 @@
       });
     }
 
+    // Gestione Modale Segnalazioni -> muovitituscia@gmail.com
+    const reportBackdrop = document.getElementById("reportModalBackdrop");
+    const openReportBtn = document.getElementById("openReportBtn");
+    const closeReportBtn = document.getElementById("closeReportBtn");
+    const sendReportEmailBtn = document.getElementById("sendReportEmailBtn");
+    const copyReportBtn = document.getElementById("copyReportBtn");
+
+    function openReportModal() {
+      if (!reportBackdrop) return;
+      const ctxInput = document.getElementById("reportContextInput");
+      if (ctxInput && !ctxInput.value.trim()) {
+        const parts = [];
+        if (state.selectedComune) parts.push(state.selectedComune);
+        if (state.lineQuery) parts.push(state.lineQuery);
+        ctxInput.value = parts.join(" · ");
+      }
+      reportBackdrop.classList.remove("hidden");
+      const typeSel = document.getElementById("reportTypeSelect");
+      if (typeSel) typeSel.focus();
+    }
+
+    function closeReportModal() {
+      if (reportBackdrop) reportBackdrop.classList.add("hidden");
+    }
+
+    function buildReportPayload() {
+      const typeEl = document.getElementById("reportTypeSelect");
+      const ctxEl = document.getElementById("reportContextInput");
+      const noteEl = document.getElementById("reportNoteInput");
+      const tipo = typeEl ? typeEl.value : "Segnalazione";
+      const contesto = ctxEl && ctxEl.value.trim() ? ctxEl.value.trim() : "Rete UDR 6";
+      const note = noteEl ? noteEl.value.trim() : "";
+      const subject = `[Muoviti Tuscia] ${tipo} - ${contesto}`;
+      const body = [
+        `Tipo: ${tipo}`,
+        `Comune / Linea: ${contesto}`,
+        `Giornata visualizzata: ${state.dayMode}`,
+        `Dettagli:`,
+        note
+      ].join("\n");
+      return { note, subject, body };
+    }
+
+    if (openReportBtn) openReportBtn.addEventListener("click", openReportModal);
+    if (closeReportBtn) closeReportBtn.addEventListener("click", closeReportModal);
+    if (reportBackdrop) {
+      reportBackdrop.addEventListener("click", e => {
+        if (e.target === reportBackdrop) closeReportModal();
+      });
+    }
+
+    if (sendReportEmailBtn) {
+      sendReportEmailBtn.addEventListener("click", () => {
+        const { note, subject, body } = buildReportPayload();
+        if (!note) {
+          showToast(t("reportEmptyMsg"));
+          return;
+        }
+        window.location.href = `mailto:muovitituscia@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        closeReportModal();
+      });
+    }
+
+    if (copyReportBtn) {
+      copyReportBtn.addEventListener("click", async () => {
+        const { note, subject, body } = buildReportPayload();
+        if (!note) {
+          showToast(t("reportEmptyMsg"));
+          return;
+        }
+        const fullText = `A: muovitituscia@gmail.com\nOggetto: ${subject}\n\n${body}`;
+        try {
+          await navigator.clipboard.writeText(fullText);
+          showToast(t("reportCopiedMsg"));
+          closeReportModal();
+        } catch (_) {
+          showToast("muovitituscia@gmail.com");
+        }
+      });
+    }
+
     function applyRemoteNotice(avviso) {
       const box = document.getElementById("remoteNoticeBox");
       if (!box) return;
@@ -4119,6 +4372,7 @@
           if (validComuni.length > 0) {
             activeComuni = validComuni;
             rebuildIndexes();
+            applyLanguage(state.lang);
             renderFavComuni();
             renderStopOptions(stopFilterInput ? stopFilterInput.value : "");
             renderComuniLines();
@@ -4151,11 +4405,11 @@
         if (paramDa && paramA) {
           setTab("percorsi");
           const f = document.getElementById("fromInput");
-          const t = document.getElementById("toInput");
+          const tInput = document.getElementById("toInput");
           const btn = document.getElementById("searchRouteBtn");
-          if (f && t && btn) {
+          if (f && tInput && btn) {
             f.value = paramDa;
-            t.value = paramA;
+            tInput.value = paramA;
             btn.click();
           }
         }
