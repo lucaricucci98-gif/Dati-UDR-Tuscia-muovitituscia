@@ -13,8 +13,15 @@
       "lato": "fermata su 4 lati",
       "lat": 42.2458,
       "lng": 12.3512,
-      "alias": ["via roma", "via menghini", "via roma via menghini", "nepi via roma"],
-      "lineeIds": ["TU230"]
+      "alias": [
+        "via roma",
+        "via menghini",
+        "via roma via menghini",
+        "nepi via roma"
+      ],
+      "lineeIds": [
+        "TU230"
+      ]
     },
     {
       "id": "f2080",
@@ -23,8 +30,13 @@
       "lato": "direzione Piazza Bottata",
       "lat": 42.2449,
       "lng": 12.3485,
-      "alias": ["via cesaroni", "via roma via cesaroni"],
-      "lineeIds": ["TU230"]
+      "alias": [
+        "via cesaroni",
+        "via roma via cesaroni"
+      ],
+      "lineeIds": [
+        "TU230"
+      ]
     },
     {
       "id": "f2001",
@@ -34,8 +46,14 @@
       "cotralInterscambio": "Coincidenze Cotral direttrice Civita Castellana / Viterbo",
       "lat": 42.2439,
       "lng": 12.3458,
-      "alias": ["piazza bottata", "bottata", "nepi centro"],
-      "lineeIds": ["TU230"]
+      "alias": [
+        "piazza bottata",
+        "bottata",
+        "nepi centro"
+      ],
+      "lineeIds": [
+        "TU230"
+      ]
     },
     {
       "id": "f2012",
@@ -44,8 +62,14 @@
       "lato": "fermata su 2 lati",
       "lat": 42.2402,
       "lng": 12.3385,
-      "alias": ["via nepesina", "via sutrina", "nepesina sutrina"],
-      "lineeIds": ["TU230"]
+      "alias": [
+        "via nepesina",
+        "via sutrina",
+        "nepesina sutrina"
+      ],
+      "lineeIds": [
+        "TU230"
+      ]
     },
     {
       "id": "f2035",
@@ -55,8 +79,14 @@
       "cotralInterscambio": "Nodo Via Cassia · Coincidenze Cotral Roma Saxa Rubra / Viterbo",
       "lat": 42.1931,
       "lng": 12.3097,
-      "alias": ["piazzale varisco", "varisco", "monterosi"],
-      "lineeIds": ["TU230"]
+      "alias": [
+        "piazzale varisco",
+        "varisco",
+        "monterosi"
+      ],
+      "lineeIds": [
+        "TU230"
+      ]
     },
     {
       "id": "f2099",
@@ -65,10 +95,16 @@
       "lato": "piazzale stazione FS",
       "interscambioTreno": "Treno FL3 Roma–Viterbo",
       "cotralInterscambio": "Capolinea Cotral / ATAC Stazione di Cesano",
-      "lat": 42.0650,
-      "lng": 12.3900,
-      "alias": ["cesano", "stazione di cesano", "stazione cesano"],
-      "lineeIds": ["TU230"]
+      "lat": 42.065,
+      "lng": 12.39,
+      "alias": [
+        "cesano",
+        "stazione di cesano",
+        "stazione cesano"
+      ],
+      "lineeIds": [
+        "TU230"
+      ]
     },
     {
       "id": "f3010",
@@ -78,9 +114,17 @@
       "ospedale": "Ospedale Andosilla (ASL Viterbo)",
       "cotralInterscambio": "Fermata Cotral Via Ferretti / Ospedale",
       "lat": 42.2995,
-      "lng": 12.4040,
-      "alias": ["ospedale andosilla", "ospedale civita", "andosilla"],
-      "lineeIds": ["TU270", "TU272", "TU115"]
+      "lng": 12.404,
+      "alias": [
+        "ospedale andosilla",
+        "ospedale civita",
+        "andosilla"
+      ],
+      "lineeIds": [
+        "TU270",
+        "TU272",
+        "TU115"
+      ]
     },
     {
       "id": "f3020",
@@ -91,8 +135,16 @@
       "cotralInterscambio": "Coincidenze Cotral Via Flaminia",
       "lat": 42.3275,
       "lng": 12.4358,
-      "alias": ["borghetto", "borghetto stazione", "borghetto fs"],
-      "lineeIds": ["TU115", "TU273", "TU257"]
+      "alias": [
+        "borghetto",
+        "borghetto stazione",
+        "borghetto fs"
+      ],
+      "lineeIds": [
+        "TU115",
+        "TU273",
+        "TU257"
+      ]
     }
   ],
   "comuni": [
@@ -110,21 +162,155 @@
           "corse": 25,
           "kmMax": "58,7 km",
           "cotralInterscambio": "Piazzale Varisco (Monterosi), Settevene Via Cassia e Stazione di Cesano FS (biglietto integrato UDR–Cotral € 2,10)",
-          "colonneOrari": ["Corsa 1", "Corsa 2", "Corsa 3"],
+          "colonneOrari": [
+            "Corsa 1",
+            "Corsa 2",
+            "Corsa 3"
+          ],
           "fermate": [
-            { "fermata": "Piazza Bottata", "comune": "Nepi", "lat": 42.2439, "lng": 12.3458, "orari": ["05:40", "11:40", "12:30"] },
-            { "fermata": "Via Umiltà Via del Concio", "comune": "Nepi", "lat": 42.2422, "lng": 12.3420, "orari": ["05:42", "11:42", "12:32"] },
-            { "fermata": "Via Umiltà Via S. Marcello", "comune": "Nepi", "lat": 42.2418, "lng": 12.3412, "orari": ["05:45", "11:45", "12:35"] },
-            { "fermata": "Via Umiltà", "comune": "Nepi", "lat": 42.2410, "lng": 12.3401, "orari": ["05:48", "11:50", "12:38"] },
-            { "fermata": "Piazzale Varisco", "comune": "Monterosi", "lat": 42.1931, "lng": 12.3097, "orari": ["05:52", "11:52", "12:42"] },
-            { "fermata": "Gabelletta", "comune": "Nepi", "lat": 42.2260, "lng": 12.3360, "orari": ["05:55", "11:55", "12:45"] },
-            { "fermata": "Belvedere Lidia", "comune": "Nepi", "lat": 42.2310, "lng": 12.3372, "orari": ["05:57", "11:57", "12:47"] },
-            { "fermata": "Via Nepesina Via Cimina", "comune": "Nepi", "lat": 42.2355, "lng": 12.3380, "orari": ["05:58", "11:57", "12:48"] },
-            { "fermata": "Colle Farnese", "comune": "Nepi", "lat": 42.2382, "lng": 12.3383, "orari": ["05:59", "11:58", "12:49"] },
-            { "fermata": "Via Nepesina Via Sutrina", "comune": "Nepi", "lat": 42.2402, "lng": 12.3385, "orari": ["06:00", "12:00", "12:50"] },
-            { "fermata": "Via Roma Via Menghini", "comune": "Nepi", "lat": 42.2458, "lng": 12.3512, "orari": ["06:03", "12:03", "12:53"] },
-            { "fermata": "Via Roma Via Cesaroni", "comune": "Nepi", "lat": 42.2449, "lng": 12.3485, "orari": ["06:04", "12:04", "12:54"] },
-            { "fermata": "Piazza Bottata", "comune": "Nepi", "lat": 42.2439, "lng": 12.3458, "orari": ["06:05", "12:05", "12:55"] }
+            {
+              "fermata": "Piazza Bottata",
+              "comune": "Nepi",
+              "lat": 42.2439,
+              "lng": 12.3458,
+              "orari": [
+                "05:40",
+                "11:40",
+                "12:30"
+              ]
+            },
+            {
+              "fermata": "Via Umiltà Via del Concio",
+              "comune": "Nepi",
+              "lat": 42.2422,
+              "lng": 12.342,
+              "orari": [
+                "05:42",
+                "11:42",
+                "12:32"
+              ]
+            },
+            {
+              "fermata": "Via Umiltà Via S. Marcello",
+              "comune": "Nepi",
+              "lat": 42.2418,
+              "lng": 12.3412,
+              "orari": [
+                "05:45",
+                "11:45",
+                "12:35"
+              ]
+            },
+            {
+              "fermata": "Via Umiltà",
+              "comune": "Nepi",
+              "lat": 42.241,
+              "lng": 12.3401,
+              "orari": [
+                "05:48",
+                "11:50",
+                "12:38"
+              ]
+            },
+            {
+              "fermata": "Piazzale Varisco",
+              "comune": "Monterosi",
+              "lat": 42.1931,
+              "lng": 12.3097,
+              "orari": [
+                "05:52",
+                "11:52",
+                "12:42"
+              ]
+            },
+            {
+              "fermata": "Gabelletta",
+              "comune": "Nepi",
+              "lat": 42.226,
+              "lng": 12.336,
+              "orari": [
+                "05:55",
+                "11:55",
+                "12:45"
+              ]
+            },
+            {
+              "fermata": "Belvedere Lidia",
+              "comune": "Nepi",
+              "lat": 42.231,
+              "lng": 12.3372,
+              "orari": [
+                "05:57",
+                "11:57",
+                "12:47"
+              ]
+            },
+            {
+              "fermata": "Via Nepesina Via Cimina",
+              "comune": "Nepi",
+              "lat": 42.2355,
+              "lng": 12.338,
+              "orari": [
+                "05:58",
+                "11:57",
+                "12:48"
+              ]
+            },
+            {
+              "fermata": "Colle Farnese",
+              "comune": "Nepi",
+              "lat": 42.2382,
+              "lng": 12.3383,
+              "orari": [
+                "05:59",
+                "11:58",
+                "12:49"
+              ]
+            },
+            {
+              "fermata": "Via Nepesina Via Sutrina",
+              "comune": "Nepi",
+              "lat": 42.2402,
+              "lng": 12.3385,
+              "orari": [
+                "06:00",
+                "12:00",
+                "12:50"
+              ]
+            },
+            {
+              "fermata": "Via Roma Via Menghini",
+              "comune": "Nepi",
+              "lat": 42.2458,
+              "lng": 12.3512,
+              "orari": [
+                "06:03",
+                "12:03",
+                "12:53"
+              ]
+            },
+            {
+              "fermata": "Via Roma Via Cesaroni",
+              "comune": "Nepi",
+              "lat": 42.2449,
+              "lng": 12.3485,
+              "orari": [
+                "06:04",
+                "12:04",
+                "12:54"
+              ]
+            },
+            {
+              "fermata": "Piazza Bottata",
+              "comune": "Nepi",
+              "lat": 42.2439,
+              "lng": 12.3458,
+              "orari": [
+                "06:05",
+                "12:05",
+                "12:55"
+              ]
+            }
           ],
           "corseDettaglio": [
             {
@@ -135,19 +321,64 @@
               "giorni": "Lun–Sab",
               "capolineaArrivo": "NEPI / Piazza Bottata",
               "tappe": [
-                { "fermata": "NEPI / Piazza Bottata", "ora": "11:40", "stopId": "f2001" },
-                { "fermata": "NEPI / Via Umiltà Via del Concio", "ora": "11:42" },
-                { "fermata": "NEPI / Via Umiltà Via S. Marcello", "ora": "11:45" },
-                { "fermata": "NEPI / Via Umiltà", "ora": "11:50" },
-                { "fermata": "MONTEROSI / Piazzale Varisco", "ora": "11:52", "stopId": "f2035" },
-                { "fermata": "NEPI / Gabelletta", "ora": "11:55" },
-                { "fermata": "NEPI / Belvedere Lidia", "ora": "11:57" },
-                { "fermata": "NEPI / Via Nepesina Via Cimina", "ora": "11:57" },
-                { "fermata": "NEPI / Colle Farnese", "ora": "11:58" },
-                { "fermata": "NEPI / Via Nepesina Via Sutrina", "ora": "12:00", "stopId": "f2012" },
-                { "fermata": "NEPI / Via Roma Via Menghini", "ora": "12:03", "stopId": "f2064" },
-                { "fermata": "NEPI / Via Roma Via Cesaroni", "ora": "12:04", "stopId": "f2080" },
-                { "fermata": "NEPI / Piazza Bottata", "ora": "12:05", "stopId": "f2001" }
+                {
+                  "fermata": "NEPI / Piazza Bottata",
+                  "ora": "11:40",
+                  "stopId": "f2001"
+                },
+                {
+                  "fermata": "NEPI / Via Umiltà Via del Concio",
+                  "ora": "11:42"
+                },
+                {
+                  "fermata": "NEPI / Via Umiltà Via S. Marcello",
+                  "ora": "11:45"
+                },
+                {
+                  "fermata": "NEPI / Via Umiltà",
+                  "ora": "11:50"
+                },
+                {
+                  "fermata": "MONTEROSI / Piazzale Varisco",
+                  "ora": "11:52",
+                  "stopId": "f2035"
+                },
+                {
+                  "fermata": "NEPI / Gabelletta",
+                  "ora": "11:55"
+                },
+                {
+                  "fermata": "NEPI / Belvedere Lidia",
+                  "ora": "11:57"
+                },
+                {
+                  "fermata": "NEPI / Via Nepesina Via Cimina",
+                  "ora": "11:57"
+                },
+                {
+                  "fermata": "NEPI / Colle Farnese",
+                  "ora": "11:58"
+                },
+                {
+                  "fermata": "NEPI / Via Nepesina Via Sutrina",
+                  "ora": "12:00",
+                  "stopId": "f2012"
+                },
+                {
+                  "fermata": "NEPI / Via Roma Via Menghini",
+                  "ora": "12:03",
+                  "stopId": "f2064"
+                },
+                {
+                  "fermata": "NEPI / Via Roma Via Cesaroni",
+                  "ora": "12:04",
+                  "stopId": "f2080"
+                },
+                {
+                  "fermata": "NEPI / Piazza Bottata",
+                  "ora": "12:05",
+                  "stopId": "f2001"
+                }
               ]
             },
             {
@@ -158,11 +389,30 @@
               "giorni": "Lun–Sab",
               "capolineaArrivo": "NEPI / Liceo",
               "tappe": [
-                { "fermata": "NEPI / Piazza Bottata", "ora": "12:50", "stopId": "f2001" },
-                { "fermata": "NEPI / Via Nepesina Via Sutrina", "ora": "12:58", "stopId": "f2012" },
-                { "fermata": "NEPI / Via Roma Via Menghini", "ora": "13:13", "stopId": "f2064" },
-                { "fermata": "NEPI / Via Roma Via Cesaroni", "ora": "13:15", "stopId": "f2080" },
-                { "fermata": "NEPI / Liceo", "ora": "13:20" }
+                {
+                  "fermata": "NEPI / Piazza Bottata",
+                  "ora": "12:50",
+                  "stopId": "f2001"
+                },
+                {
+                  "fermata": "NEPI / Via Nepesina Via Sutrina",
+                  "ora": "12:58",
+                  "stopId": "f2012"
+                },
+                {
+                  "fermata": "NEPI / Via Roma Via Menghini",
+                  "ora": "13:13",
+                  "stopId": "f2064"
+                },
+                {
+                  "fermata": "NEPI / Via Roma Via Cesaroni",
+                  "ora": "13:15",
+                  "stopId": "f2080"
+                },
+                {
+                  "fermata": "NEPI / Liceo",
+                  "ora": "13:20"
+                }
               ]
             },
             {
@@ -173,11 +423,31 @@
               "giorni": "Lun–Sab",
               "capolineaArrivo": "ROMA / Stazione di Cesano",
               "tappe": [
-                { "fermata": "NEPI / Piazza Bottata", "ora": "05:40", "stopId": "f2001" },
-                { "fermata": "NEPI / Via Roma Via Menghini", "ora": "05:44", "stopId": "f2064" },
-                { "fermata": "NEPI / Via Nepesina Via Sutrina", "ora": "05:48", "stopId": "f2012" },
-                { "fermata": "MONTEROSI / Piazzale Varisco", "ora": "05:55", "stopId": "f2035" },
-                { "fermata": "ROMA / Stazione di Cesano", "ora": "06:17", "stopId": "f2099" }
+                {
+                  "fermata": "NEPI / Piazza Bottata",
+                  "ora": "05:40",
+                  "stopId": "f2001"
+                },
+                {
+                  "fermata": "NEPI / Via Roma Via Menghini",
+                  "ora": "05:44",
+                  "stopId": "f2064"
+                },
+                {
+                  "fermata": "NEPI / Via Nepesina Via Sutrina",
+                  "ora": "05:48",
+                  "stopId": "f2012"
+                },
+                {
+                  "fermata": "MONTEROSI / Piazzale Varisco",
+                  "ora": "05:55",
+                  "stopId": "f2035"
+                },
+                {
+                  "fermata": "ROMA / Stazione di Cesano",
+                  "ora": "06:17",
+                  "stopId": "f2099"
+                }
               ]
             }
           ]
@@ -221,8 +491,8 @@
     {
       "comune": "Roma",
       "cap": "00100",
-      "lat": 42.0650,
-      "lng": 12.3900,
+      "lat": 42.065,
+      "lng": 12.39,
       "linee": [
         {
           "id": "TU230",
