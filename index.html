@@ -512,7 +512,6 @@
       background: var(--surface-soft);
     }
 
-    /* SCHEDA FERMATA & PARTENZE — Identità visiva Muoviti Tuscia */
     .stop-board-wrap {
       margin-top: 14px;
       border-radius: var(--radius-lg);
@@ -652,12 +651,16 @@
       justify-content: space-between;
       gap: 12px;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .dep-row:hover {
       border-color: var(--accent);
       background: var(--accent-soft);
+    }
+
+    .dep-row.tomorrow-trip {
+      opacity: 0.88;
     }
 
     .dep-left {
@@ -732,6 +735,11 @@
       border-radius: 999px;
     }
 
+    .dep-eta.tomorrow {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
     .dep-next {
       display: block;
       font-size: 0.72rem;
@@ -744,7 +752,6 @@
       color: var(--muted);
     }
 
-    /* TIMELINE VERTICALE CORSA (Tutte le fermate della corsa) */
     .trip-timeline {
       margin: 14px 0 4px;
       padding: 0;
@@ -1127,51 +1134,6 @@
       padding: 9px 12px;
     }
 
-    .route-card {
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      background: var(--surface);
-    }
-
-    .route-card-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .route-steps {
-      border-left: 3px solid var(--forest);
-      margin-left: 8px;
-      padding-left: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .route-step {
-      position: relative;
-      font-size: 0.88rem;
-    }
-
-    .route-step::before {
-      content: "";
-      position: absolute;
-      left: -20px;
-      top: 5px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .route-step.transfer::before {
-      background: var(--forest);
-    }
-
     .line-badge {
       display: inline-flex;
       align-items: center;
@@ -1200,28 +1162,6 @@
       font-weight: 800;
       font-size: 0.85rem;
       flex-shrink: 0;
-    }
-
-    .eta-pill {
-      background: var(--ok-bg);
-      color: var(--ok);
-      border: 1px solid rgba(20, 108, 62, 0.35);
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 5px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .transfer-pill {
-      background: var(--warn-bg);
-      color: var(--warn);
-      border: 1px solid #E8C77B;
-      font-weight: 800;
-      font-size: 0.8rem;
-      padding: 5px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
     }
 
     .rail-pill {
@@ -1303,7 +1243,7 @@
       margin: 8px 0 0;
       padding-left: 18px;
       font-size: 0.84rem;
-      color: var(--muted);
+      color: var(--text);
     }
     .info-bullets li { margin-bottom: 5px; }
     .info-bullets li:last-child { margin-bottom: 0; }
@@ -1647,7 +1587,6 @@
     <div id="remoteNoticeBox" class="notice-box hidden" style="margin-top:0;margin-bottom:14px" role="status"></div>
 
     <div class="workspace-grid">
-      <!-- COLONNA SINISTRA: Solo identità editoriale pulita -->
       <aside id="leftInfoRail" class="left-info-rail" aria-label="Muoviti Tuscia">
         <div class="editorial-hero">
           <span id="editorialKicker" class="editorial-kicker">TRASPORTO PUBBLICO · UDR 6 TUSCIA</span>
@@ -1658,9 +1597,7 @@
         </div>
       </aside>
 
-      <!-- COLONNA DESTRA: Area operativa principale -->
       <div class="right-stage">
-        <!-- TAB 1: PERCORSI -->
         <section id="view-percorsi" role="tabpanel" aria-labelledby="tab-percorsi">
           <div class="card">
             <h2 id="whereTitle" class="card-title">Dove sei? Muoviti nella Tuscia!</h2>
@@ -1764,7 +1701,6 @@
           </aside>
         </section>
 
-        <!-- TAB 2: PERCORSI E LINEE -->
         <section id="view-linee" class="hidden" role="tabpanel" aria-labelledby="tab-linee">
           <div class="card">
             <span class="udr-meta-chip">RETE BUS UDR 6</span>
@@ -1801,7 +1737,6 @@
           <div id="comuniLinesContainer" aria-live="polite"></div>
         </section>
 
-        <!-- TAB 3: BIGLIETTI -->
         <section id="view-biglietti" class="hidden" role="tabpanel" aria-labelledby="tab-biglietti">
           <div class="card">
             <span class="udr-meta-chip">METREBUS · UDR 6 TUSCIA</span>
@@ -1927,7 +1862,6 @@
     </div>
   </main>
 
-  <!-- MODALE TUTTE LE FERMATE DELLA CORSA -->
   <div id="tripModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tripModalTitle">
     <div class="modal-dialog">
       <div class="modal-head">
@@ -1949,7 +1883,6 @@
     </div>
   </div>
 
-  <!-- MODALE SEGNALAZIONI (muovitituscia@gmail.com) -->
   <div id="reportModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
     <div class="modal-dialog">
       <div class="modal-head">
@@ -1991,7 +1924,6 @@
 
   <div id="toast" class="toast-banner hidden" role="status" aria-live="polite"></div>
 
-  <!-- Barra di navigazione sempre fissa in basso -->
   <nav class="bottom-nav" aria-label="Navigazione principale">
     <div class="bottom-nav-inner" role="tablist">
       <button type="button" id="tab-percorsi" class="nav-btn" role="tab" aria-selected="true" data-tab="percorsi">
@@ -2081,7 +2013,9 @@
         shareBtn: "Condividi",
         nextDeparturesKicker: "PROSSIME CORSE IN PARTENZA",
         routeNextTripsTitle: "CORSE DISPONIBILI ({from} → {to})",
+        interchangesTitle: "Interscambi (Stazioni · Ospedali · Cotral)",
         arrivalAtLabel: "arrivo {t}",
+        tomorrowLabel: "Domani",
         filterAll: "Tutte le direzioni",
         scheduledDisclaimer: "Orari programmati UDR 6: possono subire variazioni per traffico.",
         tripModalTitle: "Tutte le fermate della corsa",
@@ -2213,7 +2147,9 @@
         shareBtn: "Share",
         nextDeparturesKicker: "NEXT DEPARTURES",
         routeNextTripsTitle: "AVAILABLE TRIPS ({from} → {to})",
+        interchangesTitle: "Interchanges (Stations · Hospitals · Cotral)",
         arrivalAtLabel: "arrives {t}",
+        tomorrowLabel: "Tomorrow",
         filterAll: "All directions",
         scheduledDisclaimer: "Scheduled UDR 6 times: subject to traffic conditions.",
         tripModalTitle: "All stops on this trip",
@@ -2345,7 +2281,9 @@
         shareBtn: "Partager",
         nextDeparturesKicker: "PROCHAINS DÉPARTS",
         routeNextTripsTitle: "TRAJETS DISPONIBLES ({from} → {to})",
+        interchangesTitle: "Correspondances (Gares · Hôpitaux · Cotral)",
         arrivalAtLabel: "arrivée {t}",
+        tomorrowLabel: "Demain",
         filterAll: "Toutes directions",
         scheduledDisclaimer: "Horaires théoriques UDR 6 : soumis aux conditions de circulation.",
         tripModalTitle: "Tous les arrêts de la course",
@@ -2477,7 +2415,9 @@
         shareBtn: "Compartir",
         nextDeparturesKicker: "PRÓXIMAS SALIDAS",
         routeNextTripsTitle: "VIAJES DISPONIBLES ({from} → {to})",
+        interchangesTitle: "Enlaces (Estaciones · Hospitales · Cotral)",
         arrivalAtLabel: "llegada {t}",
+        tomorrowLabel: "Mañana",
         filterAll: "Todas direcciones",
         scheduledDisclaimer: "Horarios programados UDR 6: sujetos al tráfico.",
         tripModalTitle: "Todas las paradas del trayecto",
@@ -2615,6 +2555,7 @@
         fermata: "Piazza Bottata",
         comune: "Nepi",
         lato: "capolinea",
+        cotralInterscambio: "Coincidenze Cotral direttrice Civita Castellana / Viterbo",
         lat: 42.2439,
         lng: 12.3458,
         alias: ["piazza bottata", "bottata", "nepi centro"],
@@ -2635,6 +2576,7 @@
         fermata: "Piazzale Varisco",
         comune: "Monterosi",
         lato: "fermata centrale",
+        cotralInterscambio: "Nodo Via Cassia · Coincidenze Cotral Roma Saxa Rubra / Viterbo",
         lat: 42.1931,
         lng: 12.3097,
         alias: ["piazzale varisco", "varisco", "monterosi"],
@@ -2645,7 +2587,8 @@
         fermata: "Stazione di Cesano",
         comune: "Roma",
         lato: "piazzale stazione FS",
-        interscambioTreno: "FL3 Roma–Viterbo",
+        interscambioTreno: "Treno FL3 Roma–Viterbo",
+        cotralInterscambio: "Capolinea Cotral / ATAC Stazione di Cesano",
         lat: 42.0650,
         lng: 12.3900,
         alias: ["cesano", "stazione di cesano", "stazione cesano"],
@@ -3072,12 +3015,24 @@
       return Number(m[1]) * 60 + Number(m[2]);
     }
 
-    function formatWaitEta(diffMins) {
-      if (diffMins <= 0) return "in arrivo";
-      if (diffMins < 60) return t("inMin").replace("{m}", diffMins);
-      const h = Math.floor(diffMins / 60);
-      const m = diffMins % 60;
-      return m > 0 ? `tra ${h}h ${m}m` : `tra ${h}h`;
+    function computeDepartureTiming(stopMins, nowMins) {
+      if (stopMins >= nowMins) {
+        const diff = stopMins - nowMins;
+        return {
+          isTomorrow: false,
+          sortScore: diff,
+          etaText: diff === 0 ? "in arrivo" : t("inMin").replace("{m}", diff)
+        };
+      }
+      const diffTomorrow = 1440 - nowMins + stopMins;
+      const h = Math.floor(diffTomorrow / 60);
+      const m = diffTomorrow % 60;
+      const rel = m > 0 ? `${h}h ${m}m` : `${h}h`;
+      return {
+        isTomorrow: true,
+        sortScore: 10000 + diffTomorrow,
+        etaText: `${t("tomorrowLabel")} · ${t("inMin").replace("{m}", rel)}`
+      };
     }
 
     function getTripsForLine(lineId) {
@@ -3402,7 +3357,6 @@
       btn.addEventListener("click", () => applyContrastMode(btn.dataset.contrast));
     });
 
-    // Preferiti Fermate / Comuni
     function getFavPlaceKey(place) {
       return `${place.type}:${place.id}`;
     }
@@ -3607,7 +3561,6 @@
       clearSelectedStopBtn.addEventListener("click", () => clearSelectedStop(true));
     }
 
-    // SCHEDA FERMATA / COMUNE — Design distintivo Muoviti Tuscia
     function renderPlaceBoard(placeObj, distKm = null) {
       const container = document.getElementById("arrivalsContainer");
       const label = document.getElementById("stopSelectorLabel");
@@ -3672,7 +3625,7 @@
           if (matchedStop && matchedStop.ora) {
             const stopMins = parseTimeToMins(matchedStop.ora);
             if (stopMins !== null) {
-              const diff = stopMins >= nowMins ? (stopMins - nowMins) : (1440 - nowMins + stopMins);
+              const timing = computeDepartureTiming(stopMins, nowMins);
               departures.push({
                 lineId,
                 badgeNum,
@@ -3681,7 +3634,9 @@
                 trip,
                 passTime: matchedStop.ora,
                 passMins: stopMins,
-                waitMins: diff
+                isTomorrow: timing.isTomorrow,
+                sortScore: timing.sortScore,
+                etaText: timing.etaText
               });
             }
           }
@@ -3715,12 +3670,14 @@
             trip: syntheticTrip,
             passTime: `${hh}:${mm}`,
             passMins: arrTotal % 1440,
-            waitMins: waitMin
+            isTomorrow: false,
+            sortScore: waitMin,
+            etaText: t("inMin").replace("{m}", waitMin)
           });
         });
       }
 
-      departures.sort((a, b) => a.waitMins - b.waitMins);
+      departures.sort((a, b) => a.sortScore - b.sortScore);
 
       const filterTags = new Set();
       departures.forEach(d => {
@@ -3747,10 +3704,10 @@
       const rowsHtml = filteredDeps.map((dep, idx) => {
         const nextSameDir = filteredDeps.slice(idx + 1).find(x => x.trip.direzione === dep.trip.direzione);
         const nextHtml = nextSameDir
-          ? `<span class="dep-next">${escapeHtml(t("thenAt").replace("{t}", nextSameDir.passTime))}</span>`
+          ? `<span class="dep-next">${escapeHtml(t("thenAt").replace("{t}", nextSameDir.passTime))}${nextSameDir.isTomorrow ? ` (${escapeHtml(t("tomorrowLabel").toLowerCase())})` : ""}</span>`
           : "";
         return `
-          <button type="button" class="dep-row" data-open-trip-idx="${idx}">
+          <button type="button" class="dep-row ${dep.isTomorrow ? "tomorrow-trip" : ""}" data-open-trip-idx="${idx}">
             <div class="dep-left">
               <div class="dep-badge-stack">
                 <span class="line-badge" style="background:${escapeHtml(dep.badgeColor)}">${escapeHtml(dep.badgeNum)}</span>
@@ -3764,7 +3721,7 @@
             </div>
             <div class="dep-right">
               <span class="dep-time-box">${escapeHtml(dep.passTime)}</span>
-              <span class="dep-eta">${escapeHtml(formatWaitEta(dep.waitMins))}</span>
+              <span class="dep-eta ${dep.isTomorrow ? "tomorrow" : ""}">${escapeHtml(dep.etaText)}</span>
               ${nextHtml}
             </div>
           </button>
@@ -3811,7 +3768,6 @@
       `;
     }
 
-    // MODALE "TUTTE LE FERMATE DELLA CORSA"
     const tripModalBackdrop = document.getElementById("tripModalBackdrop");
     const closeTripModalBtn = document.getElementById("closeTripModalBtn");
     let currentModalLineId = "";
@@ -3835,10 +3791,12 @@
       const now = new Date();
       const nowMins = now.getHours() * 60 + now.getMinutes();
 
-      let nextIdx = tappe.findIndex(tp => {
-        const m = parseTimeToMins(tp.ora);
-        return m !== null && m >= nowMins;
-      });
+      let nextIdx = depItem.isTomorrow
+        ? 0
+        : tappe.findIndex(tp => {
+            const m = parseTimeToMins(tp.ora);
+            return m !== null && m >= nowMins;
+          });
       if (nextIdx === -1 && tappe.length > 0) {
         nextIdx = Math.max(0, tappe.length - 2);
       }
@@ -3846,7 +3804,8 @@
       if (liveBannerEl) {
         const nextStop = tappe[nextIdx];
         if (nextStop && nextStop.ora) {
-          liveBannerEl.textContent = t("nextStopLiveTpl")
+          const dayPrefix = depItem.isTomorrow ? `${t("tomorrowLabel")} · ` : "";
+          liveBannerEl.textContent = dayPrefix + t("nextStopLiveTpl")
             .replace("{s}", nextStop.fermata)
             .replace("{t}", nextStop.ora);
           liveBannerEl.classList.remove("hidden");
@@ -3859,7 +3818,7 @@
         timelineEl.innerHTML = tappe.map((tp, i) => {
           const isLast = i === tappe.length - 1;
           const isCurrent = i === nextIdx;
-          const isPassed = i < nextIdx;
+          const isPassed = !depItem.isTomorrow && i < nextIdx;
           const cls = [
             "trip-stop-item",
             isPassed ? "passed" : "",
@@ -4504,6 +4463,13 @@
       });
     }
 
+    function stopMatchesQuery(fermataText, queryClean, comuneFallback) {
+      const fLow = String(fermataText || "").toLowerCase();
+      if (queryClean && fLow.includes(queryClean)) return true;
+      if (comuneFallback && fLow.includes(comuneFallback.toLowerCase())) return true;
+      return false;
+    }
+
     const searchRouteBtn = document.getElementById("searchRouteBtn");
     if (searchRouteBtn) {
       searchRouteBtn.addEventListener("click", () => {
@@ -4564,9 +4530,6 @@
         if (toLoc.isFreeAddress && toLoc.nearestStopLabel) {
           addressNotes.push(`<strong>${escapeHtml(toLoc.displayName)}</strong> → ${escapeHtml(t("stopKicker"))}: <strong>${escapeHtml(toLoc.nearestStopLabel)}</strong>`);
         }
-        if (fromLoc.railNote) addressNotes.push(`🚆 ${escapeHtml(fromLoc.railNote)}`);
-        if (toLoc.railNote) addressNotes.push(`🚆 ${escapeHtml(toLoc.railNote)}`);
-
         const addressNoteHtml = addressNotes.length
           ? `<div class="linea-sub" style="margin-top:8px;color:var(--text)">${addressNotes.join("<br/>")}</div>`
           : "";
@@ -4584,6 +4547,62 @@
           if (filtered.length > 0) directLines = filtered;
         }
 
+        // Raccoglie interscambi: stazioni, ospedali e punti/integrazione Cotral
+        const interchanges = [];
+        const seenInt = new Set();
+        const pushInterchange = item => {
+          if (!item || seenInt.has(item)) return;
+          seenInt.add(item);
+          interchanges.push(item);
+        };
+
+        [fromLoc, toLoc].forEach(loc => {
+          if (loc && loc.railNote) pushInterchange(`🚆 ${loc.railNote}`);
+          const textCheck = `${loc.displayName} ${loc.nearestStopLabel || ""}`.toLowerCase();
+          if (textCheck.includes("stazione") || textCheck.includes("fs")) {
+            pushInterchange(`🚆 ${loc.nearestStopLabel || loc.displayName}`);
+          }
+          if (textCheck.includes("ospedale") || textCheck.includes("andosilla")) {
+            pushInterchange(`🏥 ${loc.nearestStopLabel || loc.displayName}`);
+          }
+        });
+
+        activeFermate.forEach(fm => {
+          const cHit = fm.comune.toLowerCase() === fromComune.comune.toLowerCase() || fm.comune.toLowerCase() === toComune.comune.toLowerCase();
+          if (!cHit) return;
+          if (fm.interscambioTreno) pushInterchange(`🚆 ${fm.fermata} (${fm.comune}) · ${fm.interscambioTreno}`);
+          if (fm.ospedale) pushInterchange(`🏥 ${fm.ospedale} (${fm.comune})`);
+          if (fm.cotralInterscambio) pushInterchange(`🚌 ${fm.fermata} (${fm.comune}) · ${fm.cotralInterscambio}`);
+        });
+
+        directLines.forEach(ln => {
+          const fullLine = LINES_BY_ID.get(ln.id) || ln;
+          const trips = getTripsForLine(fullLine.id);
+          trips.forEach(tr => {
+            (tr.tappe || []).forEach(tp => {
+              const fLow = String(tp.fermata || "").toLowerCase();
+              if (fLow.includes("stazione") || fLow.includes("fs")) {
+                pushInterchange(`🚆 ${tp.fermata}`);
+              }
+              if (fLow.includes("ospedale") || fLow.includes("andosilla")) {
+                pushInterchange(`🏥 ${tp.fermata}`);
+              }
+            });
+          });
+          if (fullLine.cotralInterscambio) {
+            pushInterchange(`🚌 Cotral: ${fullLine.cotralInterscambio}`);
+          }
+        });
+
+        const interchangesHtml = interchanges.length > 0 ? `
+          <div class="notice-box" style="margin-top:8px">
+            <strong>${escapeHtml(t("interchangesTitle"))}</strong>
+            <ul class="info-bullets">
+              ${interchanges.map(ic => `<li>${escapeHtml(ic)}</li>`).join("")}
+            </ul>
+          </div>
+        ` : "";
+
         if (directLines.length > 0) {
           const now = new Date();
           const nowMins = now.getHours() * 60 + now.getMinutes();
@@ -4596,14 +4615,17 @@
             const trips = getTripsForLine(ln.id);
             trips.forEach(trip => {
               const tappe = Array.isArray(trip.tappe) ? trip.tappe : [];
+
+              // Verifica che la corsa tocchi effettivamente l'arrivo richiesto
+              const hasToStop = tappe.some(tp => String(tp.fermata || "").toLowerCase().includes(toClean));
               const idxFrom = tappe.findIndex(tp =>
-                String(tp.fermata || "").toLowerCase().includes(fromClean) ||
-                String(tp.fermata || "").toLowerCase().includes(fromComune.comune.toLowerCase())
+                stopMatchesQuery(tp.fermata, fromClean, fromLoc.isSpecificPlace ? "" : fromComune.comune)
               );
               const idxTo = idxFrom !== -1
                 ? tappe.findIndex((tp, i) => i > idxFrom && (
-                    String(tp.fermata || "").toLowerCase().includes(toClean) ||
-                    String(tp.fermata || "").toLowerCase().includes(toComune.comune.toLowerCase())
+                    hasToStop
+                      ? String(tp.fermata || "").toLowerCase().includes(toClean)
+                      : (!toLoc.isSpecificPlace && String(tp.fermata || "").toLowerCase().includes(toComune.comune.toLowerCase()))
                   ))
                 : -1;
 
@@ -4613,7 +4635,7 @@
                 const depMins = parseTimeToMins(depStop.ora);
                 const arrMins = parseTimeToMins(arrStop.ora);
                 if (depMins !== null) {
-                  const waitMins = depMins >= nowMins ? (depMins - nowMins) : (1440 - nowMins + depMins);
+                  const timing = computeDepartureTiming(depMins, nowMins);
                   const durationMins = arrMins !== null && arrMins >= depMins ? (arrMins - depMins) : estMins;
                   matchingTrips.push({
                     lineId: fullLine.id,
@@ -4623,7 +4645,9 @@
                     trip,
                     depTime: depStop.ora,
                     arrTime: arrStop.ora || "",
-                    waitMins,
+                    isTomorrow: timing.isTomorrow,
+                    sortScore: timing.sortScore,
+                    etaText: timing.etaText,
                     durationMins
                   });
                 }
@@ -4631,7 +4655,7 @@
             });
           });
 
-          matchingTrips.sort((a, b) => a.waitMins - b.waitMins);
+          matchingTrips.sort((a, b) => a.sortScore - b.sortScore);
           state.currentRouteTrips = matchingTrips;
 
           const tripsBoardHtml = matchingTrips.length > 0 ? `
@@ -4639,7 +4663,7 @@
               <span class="departures-kicker">${escapeHtml(t("routeNextTripsTitle").replace("{from}", fromLoc.displayName).replace("{to}", toLoc.displayName))}</span>
               <div class="dep-list">
                 ${matchingTrips.map((item, idx) => `
-                  <button type="button" class="dep-row" data-open-route-trip="${idx}">
+                  <button type="button" class="dep-row ${item.isTomorrow ? "tomorrow-trip" : ""}" data-open-route-trip="${idx}">
                     <div class="dep-left">
                       <div class="dep-badge-stack">
                         <span class="line-badge" style="background:${escapeHtml(item.badgeColor)}">${escapeHtml(item.badgeNum)}</span>
@@ -4653,66 +4677,22 @@
                     </div>
                     <div class="dep-right">
                       <span class="dep-time-box">${escapeHtml(item.depTime)}</span>
-                      <span class="dep-eta">${escapeHtml(formatWaitEta(item.waitMins))}</span>
+                      <span class="dep-eta ${item.isTomorrow ? "tomorrow" : ""}">${escapeHtml(item.etaText)}</span>
                       ${item.arrTime ? `<span class="dep-next">${escapeHtml(t("arrivalAtLabel").replace("{t}", item.arrTime))}</span>` : ""}
                     </div>
                   </button>
                 `).join("")}
               </div>
+              <p class="departures-footnote">${escapeHtml(t("scheduledDisclaimer"))}</p>
             </div>
-          ` : "";
+          ` : `
+            <div class="notice-box">
+              <strong>${escapeHtml(fromLoc.displayName)} → ${escapeHtml(toLoc.displayName)}</strong>
+              <div class="linea-sub" style="margin-top:4px">${directLines.map(l => `Linea ${escapeHtml(l.badge)} · ${escapeHtml(l.tratta)}`).join(" | ")}</div>
+            </div>
+          `;
 
-          resBox.innerHTML = routeToolsBar + tripsBoardHtml + directLines.map(ln => {
-            const fullLine = LINES_BY_ID.get(ln.id) || ln;
-            const comuniToccati = getComuniServitiDaLinea(fullLine.id).map(c => c.comune);
-            const idxStart = comuniToccati.indexOf(fromComune.comune);
-            const idxEnd = comuniToccati.indexOf(toComune.comune);
-            let tappe = [];
-            if (idxStart !== -1 && idxEnd !== -1 && fromComune.comune !== toComune.comune) {
-              tappe = idxStart <= idxEnd
-                ? comuniToccati.slice(idxStart, idxEnd + 1)
-                : comuniToccati.slice(idxEnd, idxStart + 1).reverse();
-            } else {
-              tappe = [fromLoc.displayName, toLoc.displayName];
-            }
-
-            return `
-              <div class="route-card">
-                <div class="route-card-head">
-                  <div class="linea-main">
-                    <span class="line-badge" style="background:${escapeHtml(fullLine.color || "#183A28")}">${escapeHtml(fullLine.badge)}</span>
-                    <div>
-                      <div class="linea-title">${escapeHtml(fromLoc.displayName)} → ${escapeHtml(toLoc.displayName)}</div>
-                      <div class="linea-sub">Linea ${escapeHtml(fullLine.badge)} (${escapeHtml(fullLine.id)}) · ${escapeHtml(fullLine.tratta)} · ${escapeHtml(fullLine.corse)} ${escapeHtml(t("runsPerDay"))}</div>
-                    </div>
-                  </div>
-                  <span class="eta-pill">✓ ${escapeHtml(t("directBadge"))} · ~${estMins} min</span>
-                </div>
-
-                <div class="route-steps">
-                  <div class="route-step">
-                    <strong>${escapeHtml(fromLoc.displayName)}</strong> (${escapeHtml(fromComune.cap)})
-                    <div class="linea-sub">${escapeHtml(fromLoc.nearestStopLabel || fromComune.comune)}</div>
-                  </div>
-                  ${tappe.length > 2 ? `
-                    <div class="route-step transfer">
-                      <span class="linea-sub">${escapeHtml(t("viaStops"))} <strong>${tappe.slice(1, -1).map(escapeHtml).join(" → ")}</strong></span>
-                    </div>
-                  ` : ""}
-                  <div class="route-step">
-                    <strong>${escapeHtml(toLoc.displayName)}</strong> (${escapeHtml(toComune.cap)})
-                    <div class="linea-sub">${escapeHtml(toLoc.nearestStopLabel || toComune.comune)} · ~${distKm.toFixed(1)} km</div>
-                  </div>
-                </div>
-
-                ${addressNoteHtml}
-
-                <div style="margin-top:12px;display:flex;justify-content:flex-end">
-                  <button type="button" class="btn-secondary" data-open-linea="${escapeHtml(fullLine.id)}" data-open-comune="${escapeHtml(fromComune.comune)}">${escapeHtml(t("openLineDetailBtn"))} ${escapeHtml(fullLine.badge)} ›</button>
-                </div>
-              </div>
-            `;
-          }).join("");
+          resBox.innerHTML = routeToolsBar + tripsBoardHtml + addressNoteHtml + interchangesHtml;
         } else {
           state.currentRouteTrips = [];
           const transferOptions = [];
@@ -4778,7 +4758,7 @@
                   <button type="button" class="btn-secondary" data-open-linea="${escapeHtml(opt.l2.id)}" data-open-comune="${escapeHtml(opt.hub.comune)}">${escapeHtml(t("openLineDetailBtn"))} ${escapeHtml(opt.l2.badge)} ›</button>
                 </div>
               </div>
-            `).join("");
+            `).join("") + interchangesHtml;
           } else {
             resBox.innerHTML = routeToolsBar + `
               <div class="notice-box">
@@ -4789,7 +4769,7 @@
                 </div>
                 ${addressNoteHtml}
               </div>
-            `;
+            ` + interchangesHtml;
           }
         }
       });
@@ -5232,7 +5212,6 @@
       });
     }
 
-    // Gestione Modale Segnalazioni -> muovitituscia@gmail.com
     const reportBackdrop = document.getElementById("reportModalBackdrop");
     const openReportBtn = document.getElementById("openReportBtn");
     const closeReportBtn = document.getElementById("closeReportBtn");
