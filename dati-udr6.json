@@ -31,6 +31,7 @@
       "fermata": "Piazza Bottata",
       "comune": "Nepi",
       "lato": "capolinea",
+      "cotralInterscambio": "Coincidenze Cotral direttrice Civita Castellana / Viterbo",
       "lat": 42.2439,
       "lng": 12.3458,
       "alias": ["piazza bottata", "bottata", "nepi centro"],
@@ -51,6 +52,7 @@
       "fermata": "Piazzale Varisco",
       "comune": "Monterosi",
       "lato": "fermata centrale",
+      "cotralInterscambio": "Nodo Via Cassia · Coincidenze Cotral Roma Saxa Rubra / Viterbo",
       "lat": 42.1931,
       "lng": 12.3097,
       "alias": ["piazzale varisco", "varisco", "monterosi"],
@@ -61,11 +63,36 @@
       "fermata": "Stazione di Cesano",
       "comune": "Roma",
       "lato": "piazzale stazione FS",
-      "interscambioTreno": "FL3 Roma–Viterbo",
+      "interscambioTreno": "Treno FL3 Roma–Viterbo",
+      "cotralInterscambio": "Capolinea Cotral / ATAC Stazione di Cesano",
       "lat": 42.0650,
       "lng": 12.3900,
       "alias": ["cesano", "stazione di cesano", "stazione cesano"],
       "lineeIds": ["TU230"]
+    },
+    {
+      "id": "f3010",
+      "fermata": "Ospedale Andosilla",
+      "comune": "Civita Castellana",
+      "lato": "ingresso presidio ospedaliero",
+      "ospedale": "Ospedale Andosilla (ASL Viterbo)",
+      "cotralInterscambio": "Fermata Cotral Via Ferretti / Ospedale",
+      "lat": 42.2995,
+      "lng": 12.4040,
+      "alias": ["ospedale andosilla", "ospedale civita", "andosilla"],
+      "lineeIds": ["TU270", "TU272", "TU115"]
+    },
+    {
+      "id": "f3020",
+      "fermata": "Borghetto Stazione FS",
+      "comune": "Civita Castellana",
+      "lato": "piazzale stazione",
+      "interscambioTreno": "Stazione FS Civita Castellana–Magliano (FL1)",
+      "cotralInterscambio": "Coincidenze Cotral Via Flaminia",
+      "lat": 42.3275,
+      "lng": 12.4358,
+      "alias": ["borghetto", "borghetto stazione", "borghetto fs"],
+      "lineeIds": ["TU115", "TU273", "TU257"]
     }
   ],
   "comuni": [
@@ -82,6 +109,7 @@
           "tratta": "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano",
           "corse": 25,
           "kmMax": "58,7 km",
+          "cotralInterscambio": "Piazzale Varisco (Monterosi), Settevene Via Cassia e Stazione di Cesano FS (biglietto integrato UDR–Cotral € 2,10)",
           "colonneOrari": ["Corsa 1", "Corsa 2", "Corsa 3"],
           "fermate": [
             { "fermata": "Piazza Bottata", "comune": "Nepi", "lat": 42.2439, "lng": 12.3458, "orari": ["05:40", "11:40", "12:30"] },
@@ -101,9 +129,9 @@
           "corseDettaglio": [
             {
               "idCorsa": "TU230-1140",
-              "direzione": "verso NEPI / Piazza Bottata",
-              "lato": "lato verso NEPI / Piazza Bottata",
-              "palina": "NEPI | Via Roma Via Menghini # f2064",
+              "direzione": "Nepi · Piazza Bottata (Circolare)",
+              "lato": "Direzione centro / Piazza Bottata",
+              "palina": "Palina #f2064 · Piazza Bottata",
               "giorni": "Lun–Sab",
               "capolineaArrivo": "NEPI / Piazza Bottata",
               "tappe": [
@@ -124,9 +152,9 @@
             },
             {
               "idCorsa": "TU230-1250",
-              "direzione": "verso NEPI / Liceo",
-              "lato": "lato verso NEPI / Piazza Bottata",
-              "palina": "NEPI | Via Roma Via Menghini # f2080",
+              "direzione": "Nepi · Liceo / Scuole",
+              "lato": "Direzione istituti scolastici",
+              "palina": "Palina #f2080 · Liceo",
               "giorni": "Lun–Sab",
               "capolineaArrivo": "NEPI / Liceo",
               "tappe": [
@@ -139,9 +167,9 @@
             },
             {
               "idCorsa": "TU230-0540",
-              "direzione": "verso ROMA / Stazione di Cesano",
-              "lato": "direzione Roma Cesano",
-              "palina": "NEPI | Via Roma Via Menghini # f2064",
+              "direzione": "Roma · Stazione di Cesano FS",
+              "lato": "Direzione Monterosi / Cesano FS",
+              "palina": "Palina #f2064 · Roma Cesano",
               "giorni": "Lun–Sab",
               "capolineaArrivo": "ROMA / Stazione di Cesano",
               "tappe": [
@@ -162,7 +190,15 @@
       "lat": 42.2539,
       "lng": 12.3711,
       "linee": [
-        { "id": "TU230", "badge": "30", "color": "#1F66AD", "tratta": "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano", "corse": 25, "kmMax": "58,7 km" }
+        {
+          "id": "TU230",
+          "badge": "30",
+          "color": "#1F66AD",
+          "tratta": "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano",
+          "corse": 25,
+          "kmMax": "58,7 km",
+          "cotralInterscambio": "Piazzale Varisco (Monterosi) e Stazione di Cesano FS"
+        }
       ]
     },
     {
@@ -171,7 +207,15 @@
       "lat": 42.1931,
       "lng": 12.3097,
       "linee": [
-        { "id": "TU230", "badge": "30", "color": "#1F66AD", "tratta": "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano", "corse": 25, "kmMax": "58,7 km" }
+        {
+          "id": "TU230",
+          "badge": "30",
+          "color": "#1F66AD",
+          "tratta": "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano",
+          "corse": 25,
+          "kmMax": "58,7 km",
+          "cotralInterscambio": "Piazzale Varisco (Via Cassia) · Coincidenze Cotral Roma / Viterbo"
+        }
       ]
     },
     {
@@ -180,7 +224,15 @@
       "lat": 42.0650,
       "lng": 12.3900,
       "linee": [
-        { "id": "TU230", "badge": "30", "color": "#1F66AD", "tratta": "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano", "corse": 25, "kmMax": "58,7 km" }
+        {
+          "id": "TU230",
+          "badge": "30",
+          "color": "#1F66AD",
+          "tratta": "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano",
+          "corse": 25,
+          "kmMax": "58,7 km",
+          "cotralInterscambio": "Stazione FS di Cesano (Treno FL3 + capolinea Cotral)"
+        }
       ]
     }
   ]
