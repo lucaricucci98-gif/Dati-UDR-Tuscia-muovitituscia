@@ -970,6 +970,21 @@
     }
     .nav-btn:hover { background: var(--surface-soft); color: var(--text); }
     .nav-btn[aria-selected="true"] { background: var(--accent); color: #FFFFFF; }
+
+    .js-diag-badge {
+      background: #146C3E;
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .js-diag-badge.err {
+      background: #B83800;
+    }
+
     .svg-ico { width: 20px; height: 20px; flex-shrink: 0; display: inline-block; }
   </style>
 </head>
@@ -1010,6 +1025,7 @@
           <span id="installAppLabel">+ App</span>
         </button>
 
+        <span id="jsDiagBadge" class="js-diag-badge" title="Stato esecuzione script">JS...</span>
         <button type="button" id="aaToggle" class="aa-btn" aria-expanded="false" aria-controls="aaPanel" aria-label="Dimensione testo, tema scuro e alto contrasto">
           <span>Aa</span>
           <svg class="svg-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
@@ -1428,6 +1444,19 @@
   </nav>
 
   <script>
+    const setDiagStatus = (msg, isErr = false) => {
+      const b = document.getElementById("jsDiagBadge");
+      if (!b) return;
+      b.textContent = msg;
+      b.classList.toggle("err", Boolean(isErr));
+      b.title = msg;
+    };
+    window.addEventListener("error", ev => {
+      setDiagStatus("ERR: " + (ev.message || "script"), true);
+    });
+    window.addEventListener("unhandledrejection", ev => {
+      setDiagStatus("ERR: promise", true);
+    });
     const escapeHtml = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
     const STORAGE_KEYS = {
@@ -2268,7 +2297,7 @@
       });
 
       const metaEl = document.getElementById("editorialMeta");
-      if (metaEl) metaEl.innerHTML = `<span id="statComuniCount">${escapeHtml(activeComuni.length)}</span> ${escapeHtml(t("editorialMetaSuffix"))}`;
+      if (metaEl) metaEl.innerHTML = `<span class="stat-comuni-count">${escapeHtml(activeComuni.length)}</span> ${escapeHtml(t("editorialMetaSuffix"))}`;
       if (!state.selectedPlace) {
         const stopLbl = document.getElementById("stopSelectorLabel");
         if (stopLbl) stopLbl.textContent = t("stopPlaceholder");
@@ -3499,8 +3528,7 @@
       const contesto = document.getElementById("reportContextInput")?.value.trim() || "Rete UDR 6";
       const note = document.getElementById("reportNoteInput")?.value.trim() || "";
       const subject = `[Muoviti Tuscia] ${tipo} - ${contesto}`;
-      const body = [`Tipo: ${tipo}`, `Fermata / Comune / Linea: ${contesto}`, `Giornata visualizzata: ${state.dayMode}`, "Dettagli:", note].join("
-");
+      const body = [`Tipo: ${tipo}`, `Fermata / Comune / Linea: ${contesto}`, `Giornata visualizzata: ${state.dayMode}`, "Dettagli:", note].join("\n");
       return { note, subject, body };
     }
 
@@ -3521,10 +3549,7 @@
       copyReportBtn.addEventListener("click", async () => {
         const { note, subject, body } = buildReportPayload();
         if (!note) { showToast(t("reportEmptyMsg")); return; }
-        try { await navigator.clipboard.writeText(`A: muovitituscia@gmail.com
-Oggetto: ${subject}
-
-${body}`); showToast(t("reportCopiedMsg")); closeReportModal(); } catch (_) { showToast("muovitituscia@gmail.com"); }
+        try { await navigator.clipboard.writeText(`A: muovitituscia@gmail.com\nOggetto: ${subject}\n\n${body}`); showToast(t("reportCopiedMsg")); closeReportModal(); } catch (_) { showToast("muovitituscia@gmail.com"); }
       });
     }
 
@@ -3658,6 +3683,7 @@ ${body}`); showToast(t("reportCopiedMsg")); closeReportModal(); } catch (_) { sh
     window.addEventListener("pageshow", e => {
       if (e.persisted) { resetSearchesOnOpen(); loadExternalDataJson(); loadResellersJson(); }
     });
+    setDiagStatus("JS OK", false);
   </script>
 </body>
 </html>
