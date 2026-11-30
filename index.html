@@ -228,12 +228,13 @@
     }
     .seg-btn[aria-pressed="true"] { background: var(--forest); color: #FFFFFF; }
 
-    .container { max-width: 820px; margin: 0 auto; padding: 14px 14px 0; }
-    .workspace-grid { display: flex; flex-direction: column; }
-    .left-info-rail, .right-stage { min-width: 0; }
+    /* Layout mobile di default: sempre a colonna singola e leggibile sui telefoni */
+    .container { max-width: 820px; margin: 0 auto; padding: 14px 14px 0; width: 100%; }
+    .workspace-grid { display: flex; flex-direction: column; width: 100%; }
+    .left-info-rail, .right-stage { min-width: 0; width: 100%; }
     .left-info-rail { order: 3; }
     .right-stage { order: 1; }
-    .editorial-hero { padding: 8px 4px 14px; }
+    .editorial-hero { padding: 10px 4px 14px; }
 
     .editorial-kicker {
       display: block;
@@ -242,21 +243,21 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--forest-2);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     body.dark-mode .editorial-kicker { color: #8FD1AE; }
 
     .editorial-title {
-      margin: 0 0 12px;
-      font-size: 2.15rem;
-      line-height: 1.06;
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      line-height: 1.08;
       font-weight: 900;
       letter-spacing: -0.03em;
       color: var(--forest);
     }
     body.dark-mode .editorial-title { color: #F2F5F3; }
 
-    .editorial-sub { margin: 0 0 14px; font-size: 0.98rem; line-height: 1.5; color: var(--muted); }
+    .editorial-sub { margin: 0 0 12px; font-size: 0.95rem; line-height: 1.5; color: var(--muted); }
     .editorial-meta { font-size: 0.85rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
     .editorial-tags { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
 
@@ -274,7 +275,24 @@
     .bottom-legal-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
     .bottom-legal-links a { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 
-    @media (min-width: 960px) {
+    /* Rifiniture su schermi stretti (telefoni): evita sovraffollamento nella topbar e migliora la leggibilità */
+    @media (max-width: 520px) {
+      .topbar { padding: 10px 12px; }
+      .topbar-inner { gap: 6px; }
+      .brand { gap: 8px; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 10px; font-size: 0.9rem; }
+      .brand-title { font-size: 0.98rem; }
+      .brand-sub { font-size: 0.68rem; }
+      .top-actions { gap: 5px; }
+      .lang-select { padding: 6px 6px; font-size: 0.78rem; min-height: 36px; border-radius: 9px; }
+      .aa-btn { padding: 6px 8px; font-size: 0.8rem; min-height: 36px; border-radius: 9px; gap: 4px; }
+      .card { padding: 14px; border-radius: 16px; }
+      .card-title { font-size: 1.12rem; }
+      .btn-primary { padding: 13px 14px; font-size: 0.95rem; }
+    }
+
+    /* Layout PC a due colonne: attivo solo su schermi ampi con puntatore fine (mouse/trackpad), così su telefono resta sempre in colonna singola */
+    @media (min-width: 960px) and (hover: hover) and (pointer: fine) {
       .container { max-width: 1240px; padding: 22px 24px 0; }
       .workspace-grid {
         display: grid;
@@ -284,6 +302,8 @@
       }
       .left-info-rail { order: 1; position: sticky; top: 82px; }
       .right-stage { order: 2; }
+      .editorial-title { font-size: 2.15rem; margin-bottom: 12px; }
+      .editorial-sub { font-size: 0.98rem; margin-bottom: 14px; }
       .leaflet-map-canvas { height: 330px; }
     }
 
@@ -829,7 +849,7 @@
 
     .map-toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .map-status-tag { font-size: 0.74rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
-    .leaflet-map-canvas { width: 100%; height: 250px; background: #1C2420; z-index: 1; }
+    .leaflet-map-canvas { width: 100%; height: 240px; background: #1C2420; z-index: 1; }
 
     .variants-section { margin: 14px 0; }
     .variants-section-title { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text); margin: 14px 0 8px; }
@@ -1266,7 +1286,7 @@
 
             <div class="reseller-box" role="region" aria-label="Punti vendita abilitati provincia di Viterbo">
               <div class="field-label-row">
-                <label for="resellerSearchInput" id="resellerSearchLabel" class="field-label">Punti vendita abilitati · Provincia di Viterbo (210)</label>
+                <label for="resellerSearchInput" id="resellerSearchLabel" class="field-label">Punti vendita abilitati · Provincia di Viterbo</label>
                 <button type="button" id="clearResellerSearchBtn" class="btn-ghost-clear">Cancella</button>
               </div>
               <input type="search" id="resellerSearchInput" class="input-box" placeholder="Cerca comune, via o tabaccheria (es. Nepi, Viterbo, Via Roma)…" />
@@ -2890,7 +2910,7 @@
       const hasStreetWord = STREET_PREFIXES.some(p => q.startsWith(p) || q.includes(" " + p));
       const matchedComune = detectComuneInText(q);
       if (hasStreetWord && matchedComune) {
-        const streetPart = removeComuneToken(q, matchedComune.comune).replace(/\b\w/g, ch => ch.toUpperCase());
+        const streetPart = removeComuneToken(q, matchedComune.comune).replace(/\w/g, ch => ch.toUpperCase());
         const nearestStop = findNearestStopInComune(matchedComune.comune, streetPart);
         const combinedLabel = streetPart ? `${streetPart} (${matchedComune.comune})` : matchedComune.comune;
         results.push({
@@ -2985,7 +3005,7 @@
       if (embeddedComune) {
         const streetOnly = removeComuneToken(fullClean, embeddedComune.comune);
         const nearestStop = findNearestStopInComune(embeddedComune.comune, streetOnly);
-        const formattedStreet = streetOnly ? `${streetOnly.replace(/\b\w/g, ch => ch.toUpperCase())} (${embeddedComune.comune})` : embeddedComune.comune;
+        const formattedStreet = streetOnly ? `${streetOnly.replace(/\w/g, ch => ch.toUpperCase())} (${embeddedComune.comune})` : embeddedComune.comune;
         return {
           displayName: formattedStreet, comuneObj: embeddedComune, isSpecificPlace: Boolean(streetOnly), isFreeAddress: Boolean(streetOnly),
           nearestStopLabel: nearestStop ? `${nearestStop.fermata} (${nearestStop.comune})` : (streetOnly ? embeddedComune.comune : null),
@@ -3467,7 +3487,8 @@
       const contesto = document.getElementById("reportContextInput")?.value.trim() || "Rete UDR 6";
       const note = document.getElementById("reportNoteInput")?.value.trim() || "";
       const subject = `[Muoviti Tuscia] ${tipo} - ${contesto}`;
-      const body = [`Tipo: ${tipo}`, `Fermata / Comune / Linea: ${contesto}`, `Giornata visualizzata: ${state.dayMode}`, "Dettagli:", note].join("\n");
+      const body = [`Tipo: ${tipo}`, `Fermata / Comune / Linea: ${contesto}`, `Giornata visualizzata: ${state.dayMode}`, "Dettagli:", note].join("
+");
       return { note, subject, body };
     }
 
@@ -3488,7 +3509,10 @@
       copyReportBtn.addEventListener("click", async () => {
         const { note, subject, body } = buildReportPayload();
         if (!note) { showToast(t("reportEmptyMsg")); return; }
-        try { await navigator.clipboard.writeText(`A: muovitituscia@gmail.com\nOggetto: ${subject}\n\n${body}`); showToast(t("reportCopiedMsg")); closeReportModal(); } catch (_) { showToast("muovitituscia@gmail.com"); }
+        try { await navigator.clipboard.writeText(`A: muovitituscia@gmail.com
+Oggetto: ${subject}
+
+${body}`); showToast(t("reportCopiedMsg")); closeReportModal(); } catch (_) { showToast("muovitituscia@gmail.com"); }
       });
     }
 
