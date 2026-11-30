@@ -64,7 +64,7 @@
 
     body {
       margin: 0;
-      padding: 0 0 100px;
+      padding: 0 0 104px;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -116,7 +116,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
     }
 
     .brand {
@@ -155,15 +155,24 @@
       text-overflow: ellipsis;
     }
 
-    .desktop-nav {
-      display: none;
-    }
-
     .top-actions {
       display: flex;
       align-items: center;
       gap: 7px;
       flex-shrink: 0;
+    }
+
+    .lang-select {
+      background: var(--forest-2);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 11px;
+      padding: 8px 9px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      font-family: inherit;
+      cursor: pointer;
+      min-height: 40px;
     }
 
     .aa-btn {
@@ -240,63 +249,40 @@
       flex-direction: column;
     }
 
-    .left-rail,
+    .left-info-rail,
     .right-stage {
       min-width: 0;
     }
 
-    .kofi-desktop-slot {
-      display: none;
+    .left-info-rail {
+      order: 3;
     }
 
-    .kofi-mobile-slot {
-      display: block;
+    .right-stage {
+      order: 1;
+    }
+
+    .info-card-title {
+      margin: 6px 0 6px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--forest);
+    }
+
+    .info-card-sub {
+      margin: 0 0 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .info-links-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
     }
 
     @media (min-width: 960px) {
-      body {
-        padding-bottom: 36px;
-      }
-
-      .bottom-nav {
-        display: none !important;
-      }
-
-      .desktop-nav {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        background: rgba(255, 255, 255, 0.08);
-        padding: 4px;
-        border-radius: 14px;
-        border: 1px solid rgba(255, 255, 255, 0.16);
-      }
-
-      .desktop-nav-btn {
-        border: 0;
-        background: transparent;
-        color: #E2EFE8;
-        border-radius: 10px;
-        padding: 8px 15px;
-        font-weight: 700;
-        font-size: 0.9rem;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        transition: background 0.15s ease, color 0.15s ease;
-      }
-
-      .desktop-nav-btn:hover {
-        background: rgba(255, 255, 255, 0.12);
-        color: #FFFFFF;
-      }
-
-      .desktop-nav-btn[aria-selected="true"] {
-        background: var(--accent);
-        color: #FFFFFF;
-      }
-
       .container {
         max-width: 1240px;
         padding: 20px 24px 0;
@@ -304,26 +290,23 @@
 
       .workspace-grid {
         display: grid;
-        grid-template-columns: minmax(340px, 38%) minmax(0, 62%);
+        grid-template-columns: minmax(310px, 35%) minmax(0, 65%);
         gap: 22px;
         align-items: start;
       }
 
-      .left-rail {
+      .left-info-rail {
+        order: 1;
         position: sticky;
         top: 80px;
       }
 
-      .kofi-desktop-slot {
-        display: block;
-      }
-
-      .kofi-mobile-slot {
-        display: none;
+      .right-stage {
+        order: 2;
       }
 
       .leaflet-map-canvas {
-        height: 340px;
+        height: 330px;
       }
     }
 
@@ -537,20 +520,20 @@
     }
 
     .kofi-text {
-      flex: 1 1 200px;
+      flex: 1 1 220px;
       min-width: 0;
     }
 
     .kofi-title {
       margin: 0 0 3px;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: var(--forest);
     }
 
     .kofi-sub {
       margin: 0;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--muted);
     }
 
@@ -559,15 +542,15 @@
       color: #FFFFFF;
       border: 0;
       border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 0.86rem;
+      padding: 11px 15px;
+      font-size: 0.88rem;
       font-weight: 800;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 7px;
       flex-shrink: 0;
-      min-height: 42px;
+      min-height: 44px;
       transition: opacity 0.15s ease;
     }
     .kofi-btn:hover { opacity: 0.92; }
@@ -1050,18 +1033,13 @@
       color: var(--accent-dark);
     }
 
-    .legal-footer {
-      margin: 18px 0 6px;
-      padding: 14px 16px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      font-size: 0.78rem;
+    .legal-box {
+      font-size: 0.79rem;
       color: var(--muted);
       line-height: 1.5;
     }
 
-    .legal-footer strong { color: var(--forest); }
+    .legal-box strong { color: var(--forest); }
 
     .legal-links {
       display: flex;
@@ -1091,7 +1069,7 @@
     .toast-banner {
       position: fixed;
       left: 50%;
-      bottom: 84px;
+      bottom: 88px;
       transform: translateX(-50%);
       background: var(--forest);
       color: #FFFFFF;
@@ -1114,10 +1092,11 @@
       border-top: 1px solid var(--border);
       padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
       z-index: 80;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
     }
 
     .bottom-nav-inner {
-      max-width: 820px;
+      max-width: 760px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1157,7 +1136,7 @@
   <a href="#main-content" class="skip-link">Salta al contenuto principale</a>
 
   <div id="offlineBanner" class="offline-bar hidden" role="status">
-    Modalità offline attiva: stai consultando gli orari salvati sul dispositivo.
+    <span id="offlineBannerText">Modalità offline attiva: stai consultando gli orari salvati sul dispositivo.</span>
   </div>
 
   <header class="topbar">
@@ -1165,27 +1144,23 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">MT</div>
         <div style="min-width:0">
-          <h1 class="brand-title">Muoviti Tuscia</h1>
-          <p class="brand-sub">UDR 6 Tuscia · Astral S.p.A. · T Mobility srl</p>
+          <div class="brand-title">Muoviti Tuscia</div>
+          <p id="topbarSubtitle" class="brand-sub">UDR 6 Tuscia · Astral S.p.A. · T Mobility srl</p>
         </div>
       </div>
 
-      <nav class="desktop-nav" aria-label="Navigazione principale desktop">
-        <button type="button" class="desktop-nav-btn nav-tab-trigger" aria-selected="true" data-tab="percorsi">
-          <span>Percorsi</span>
-        </button>
-        <button type="button" class="desktop-nav-btn nav-tab-trigger" aria-selected="false" data-tab="linee">
-          <span>Linee</span>
-        </button>
-        <button type="button" class="desktop-nav-btn nav-tab-trigger" aria-selected="false" data-tab="biglietti">
-          <span>Biglietti</span>
-        </button>
-      </nav>
-
       <div class="top-actions">
+        <select id="langSelect" class="lang-select" aria-label="Seleziona lingua / Select language">
+          <option value="it">🇮🇹 IT</option>
+          <option value="en">🇬🇧 EN</option>
+          <option value="fr">🇫🇷 FR</option>
+          <option value="es">🇪🇸 ES</option>
+        </select>
+
         <button type="button" id="installAppBtn" class="aa-btn hidden" title="Installa app sulla schermata Home">
-          <span>+ App</span>
+          <span id="installAppLabel">+ App</span>
         </button>
+
         <button type="button" id="aaToggle" class="aa-btn" aria-expanded="false" aria-controls="aaPanel" aria-label="Dimensione testo e alto contrasto">
           <span>Aa</span>
           <svg class="svg-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
@@ -1197,7 +1172,7 @@
 
     <div id="aaPanel" class="aa-panel hidden" role="region" aria-label="Impostazioni di accessibilità">
       <div class="aa-row">
-        <span class="aa-label">Dimensione testo</span>
+        <span id="aaScaleLabel" class="aa-label">Dimensione testo</span>
         <div class="seg-group" role="group" aria-label="Dimensione testo">
           <button type="button" class="seg-btn" data-scale="1" aria-pressed="true">100%</button>
           <button type="button" class="seg-btn" data-scale="1.12" aria-pressed="false">112%</button>
@@ -1205,7 +1180,7 @@
         </div>
       </div>
       <div class="aa-row">
-        <span class="aa-label">Alto contrasto</span>
+        <span id="aaContrastLabel" class="aa-label">Alto contrasto</span>
         <div class="seg-group" role="group" aria-label="Alto contrasto">
           <button type="button" class="seg-btn" data-contrast="off" aria-pressed="true">Off</button>
           <button type="button" class="seg-btn" data-contrast="on" aria-pressed="false">On</button>
@@ -1218,86 +1193,87 @@
     <div id="remoteNoticeBox" class="notice-box hidden" style="margin-top:0;margin-bottom:14px" role="status"></div>
 
     <div class="workspace-grid">
-      <!-- COLONNA SINISTRA (Fissa su PC, prima card su Mobile) -->
-      <aside id="leftLocationRail" class="left-rail" aria-label="Posizione attuale e fermate vicine">
+      <!-- COLONNA SINISTRA: Identità app e informazioni istituzionali -->
+      <aside id="leftInfoRail" class="left-info-rail" aria-label="Informazioni sul portale Muoviti Tuscia">
         <div class="card">
-          <h2 class="card-title">Dove sei? Muoviti nella Tuscia!</h2>
-          <p class="card-sub">Attiva il GPS oppure scegli un comune/fermata della rete UDR 6. Tocca una linea per vederne percorsi interni, fermate e mappa.</p>
+          <span class="udr-meta-chip">UDR 6 TUSCIA</span>
+          <h1 class="info-card-title">Muoviti Tuscia</h1>
+          <p id="infoRailSub" class="info-card-sub">Astral S.p.A. · T Mobility srl — Portale indipendente per la consultazione rapida di percorsi, comuni, linee e titoli Metrebus Plus.</p>
 
-          <button type="button" id="gpsBtn" class="btn-primary">
-            <svg class="svg-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"></circle>
-              <line x1="12" y1="2" x2="12" y2="6"></line>
-              <line x1="12" y1="18" x2="12" y2="22"></line>
-              <line x1="2" y1="12" x2="6" y2="12"></line>
-              <line x1="18" y1="12" x2="22" y2="12"></line>
-            </svg>
-            <span id="gpsBtnText">Usa la mia posizione (GPS)</span>
-          </button>
-
-          <div id="gpsNotice" class="notice-box hidden"></div>
-
-          <div class="selector-row">
-            <button type="button" id="stopSelectorTrigger" class="select-trigger" aria-expanded="false" aria-controls="stopDropdown">
-              <span id="stopSelectorLabel">Seleziona un comune o fermata…</span>
-              <svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-            <button type="button" id="clearSelectedStopBtn" class="clear-stop-btn hidden" title="Cancella comune selezionato" aria-label="Cancella comune selezionato">
-              <span>✕ Cancella</span>
-            </button>
+          <div class="legal-box">
+            <strong id="infoDisclaimerTitle">Avviso informativo:</strong>
+            <span id="infoDisclaimerBody"> Non è il sito ufficiale e non sostituisce le comunicazioni degli enti gestori. Per orari ufficiali, variazioni e acquisto titoli consulta i canali ufficiali Astral S.p.A. e T Mobility srl.</span>
           </div>
 
-          <div id="stopDropdown" class="dropdown-list hidden">
-            <div style="padding:8px;position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--border);display:flex;gap:6px;align-items:center">
-              <input type="search" id="stopFilterInput" class="input-box" placeholder="Filtra per comune, CAP o linea…" aria-label="Filtra per comune, CAP o linea" />
-              <button type="button" id="clearStopFilterBtn" class="btn-ghost-clear" title="Cancella filtro">Cancella</button>
-            </div>
-            <div id="stopOptionsContainer" role="listbox" aria-label="Elenco comuni"></div>
-          </div>
-
-          <div id="favComuniWrap" class="fav-strip hidden">
-            <span class="fav-strip-label">★ Comuni preferiti salvati</span>
-            <div id="favComuniList" class="fav-chips"></div>
-          </div>
-
-          <div id="arrivalsContainer" class="arrivals-list" aria-live="polite"></div>
-        </div>
-
-        <div class="kofi-desktop-slot">
-          <aside class="kofi-banner" aria-label="Sostieni il progetto Muoviti Tuscia">
-            <div class="kofi-text">
-              <h3 class="kofi-title">Ti è utile Muoviti Tuscia?</h3>
-              <p class="kofi-sub">Progetto gratuito e indipendente: puoi offrire un caffè per sostenere il dominio e gli aggiornamenti.</p>
-            </div>
-            <a href="https://ko-fi.com/lucaricucci" target="_blank" rel="noopener noreferrer" class="kofi-btn">
-              <svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
-                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
-                <line x1="6" y1="1" x2="6" y2="4"></line>
-                <line x1="10" y1="1" x2="10" y2="4"></line>
-                <line x1="14" y1="1" x2="14" y2="4"></line>
-              </svg>
-              <span>Sostieni su Ko-fi</span>
+          <div class="info-links-stack">
+            <a href="https://udr6.astralspa.it/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              <span id="officialPortalLinkText">Portale Ufficiale UDR 6 (Astral) ↗</span>
             </a>
-          </aside>
+            <a href="https://udr.astralspa.it/abbonamenti/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              <span id="officialTicketsLinkText">Tariffe e Abbonamenti UDR ↗</span>
+            </a>
+          </div>
         </div>
       </aside>
 
-      <!-- COLONNA DESTRA (Area operativa principale) -->
+      <!-- COLONNA DESTRA: Area operativa principale -->
       <div class="right-stage">
         <!-- TAB 1: PERCORSI -->
         <section id="view-percorsi" role="tabpanel" aria-labelledby="tab-percorsi">
           <div class="card">
+            <h2 id="whereTitle" class="card-title">Dove sei? Muoviti nella Tuscia!</h2>
+            <p id="whereSub" class="card-sub">Attiva il GPS oppure scegli un comune/fermata della rete UDR 6. Tocca una linea per vederne percorsi interni, fermate e mappa.</p>
+
+            <button type="button" id="gpsBtn" class="btn-primary">
+              <svg class="svg-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <line x1="12" y1="2" x2="12" y2="6"></line>
+                <line x1="12" y1="18" x2="12" y2="22"></line>
+                <line x1="2" y1="12" x2="6" y2="12"></line>
+                <line x1="18" y1="12" x2="22" y2="12"></line>
+              </svg>
+              <span id="gpsBtnText">Usa la mia posizione (GPS)</span>
+            </button>
+
+            <div id="gpsNotice" class="notice-box hidden"></div>
+
+            <div class="selector-row">
+              <button type="button" id="stopSelectorTrigger" class="select-trigger" aria-expanded="false" aria-controls="stopDropdown">
+                <span id="stopSelectorLabel">Seleziona un comune o fermata…</span>
+                <svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <button type="button" id="clearSelectedStopBtn" class="clear-stop-btn hidden" title="Cancella comune selezionato" aria-label="Cancella comune selezionato">
+                <span id="clearStopBtnText">✕ Cancella</span>
+              </button>
+            </div>
+
+            <div id="stopDropdown" class="dropdown-list hidden">
+              <div style="padding:8px;position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--border);display:flex;gap:6px;align-items:center">
+                <input type="search" id="stopFilterInput" class="input-box" placeholder="Filtra per comune, CAP o linea…" aria-label="Filtra per comune, CAP o linea" />
+                <button type="button" id="clearStopFilterBtn" class="btn-ghost-clear" title="Cancella filtro">Cancella</button>
+              </div>
+              <div id="stopOptionsContainer" role="listbox" aria-label="Elenco comuni"></div>
+            </div>
+
+            <div id="favComuniWrap" class="fav-strip hidden">
+              <span id="favComuniLabel" class="fav-strip-label">★ Comuni preferiti salvati</span>
+              <div id="favComuniList" class="fav-chips"></div>
+            </div>
+
+            <div id="arrivalsContainer" class="arrivals-list" aria-live="polite"></div>
+          </div>
+
+          <div class="card">
             <div class="field-label-row">
-              <h2 class="card-title" style="margin:0">Cerca percorso (Da → A)</h2>
+              <h2 id="routeSearchTitle" class="card-title" style="margin:0">Cerca percorso (Da → A)</h2>
               <button type="button" id="clearRouteBtn" class="btn-ghost-clear">Cancella ricerca</button>
             </div>
-            <p class="card-sub">Cerca per Via + Paese (es. Via Roma Nepi), Comune, Stazione o Fermata: individua la linea e il punto di riferimento più vicino.</p>
+            <p id="routeSearchSub" class="card-sub">Cerca per Via + Paese (es. Via Roma Nepi), Comune, Stazione o Fermata: individua la linea e il punto di riferimento più vicino.</p>
 
             <div style="margin-bottom:10px">
-              <label for="fromInput" class="field-label">Partenza (Da)</label>
+              <label for="fromInput" id="fromLabel" class="field-label">Partenza (Da)</label>
               <input type="text" id="fromInput" class="input-box" placeholder="Es. Via Roma Nepi, Civita Castellana, Sutri…" autocomplete="off" aria-autocomplete="list" aria-controls="fromSuggest" />
               <div id="fromSuggest" class="dropdown-list hidden" role="listbox" aria-label="Suggerimenti partenza"></div>
             </div>
@@ -1308,12 +1284,12 @@
                   <polyline points="7 16 12 21 17 16"></polyline>
                   <line x1="12" y1="3" x2="12" y2="21"></line>
                 </svg>
-                <span>Inverti</span>
+                <span id="swapBtnText">Inverti</span>
               </button>
             </div>
 
             <div style="margin-bottom:12px">
-              <label for="toInput" class="field-label">Arrivo (A)</label>
+              <label for="toInput" id="toLabel" class="field-label">Arrivo (A)</label>
               <input type="text" id="toInput" class="input-box" placeholder="Es. Borghetto Stazione, Stazione di Cesano, Ronciglione…" autocomplete="off" aria-autocomplete="list" aria-controls="toSuggest" />
               <div id="toSuggest" class="dropdown-list hidden" role="listbox" aria-label="Suggerimenti arrivo"></div>
             </div>
@@ -1321,31 +1297,29 @@
             <button type="button" id="searchRouteBtn" class="btn-primary">Calcola percorso</button>
 
             <div id="favRoutesWrap" class="fav-strip hidden">
-              <span class="fav-strip-label">★ Tratte preferite</span>
+              <span id="favRoutesLabel" class="fav-strip-label">★ Tratte preferite</span>
               <div id="favRoutesList" class="fav-chips"></div>
             </div>
 
             <div id="routeResults" class="arrivals-list" aria-live="polite"></div>
           </div>
 
-          <div class="kofi-mobile-slot">
-            <aside id="kofiBanner" class="kofi-banner" aria-label="Sostieni il progetto Muoviti Tuscia">
-              <div class="kofi-text">
-                <h3 class="kofi-title">Ti è utile Muoviti Tuscia?</h3>
-                <p class="kofi-sub">Il progetto è gratuito e indipendente: puoi offrire un caffè per sostenere il dominio e gli aggiornamenti.</p>
-              </div>
-              <a id="kofiBannerBtn" href="https://ko-fi.com/lucaricucci" target="_blank" rel="noopener noreferrer" class="kofi-btn">
-                <svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                  <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
-                  <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
-                  <line x1="6" y1="1" x2="6" y2="4"></line>
-                  <line x1="10" y1="1" x2="10" y2="4"></line>
-                  <line x1="14" y1="1" x2="14" y2="4"></line>
-                </svg>
-                <span>Sostieni su Ko-fi</span>
-              </a>
-            </aside>
-          </div>
+          <aside id="kofiBanner" class="kofi-banner" aria-label="Sostieni il progetto Muoviti Tuscia">
+            <div class="kofi-text">
+              <h3 id="kofiTitleText" class="kofi-title">Ti è utile Muoviti Tuscia?</h3>
+              <p id="kofiSubText" class="kofi-sub">Il progetto è gratuito e indipendente: puoi offrire un caffè per sostenere il dominio e gli aggiornamenti.</p>
+            </div>
+            <a id="kofiBannerBtn" href="https://ko-fi.com/lucaricucci" target="_blank" rel="noopener noreferrer" class="kofi-btn">
+              <svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                <line x1="6" y1="1" x2="6" y2="4"></line>
+                <line x1="10" y1="1" x2="10" y2="4"></line>
+                <line x1="14" y1="1" x2="14" y2="4"></line>
+              </svg>
+              <span id="kofiBtnText">Sostieni su Ko-fi</span>
+            </a>
+          </aside>
         </section>
 
         <!-- TAB 2: PERCORSI E LINEE -->
@@ -1354,7 +1328,7 @@
             <span class="udr-meta-chip">RETE BUS UDR 6</span>
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
               <div>
-                <h2 class="card-title">Percorsi e Linee</h2>
+                <h2 id="linesTabTitle" class="card-title">Percorsi e Linee</h2>
                 <p id="schedulePeriodText" class="card-sub" style="margin-bottom:0">T Mobility srl · Astral S.p.A. · Orario dal 30 nov 2026 al 8 giu 2027</p>
               </div>
               <a href="https://udr6.astralspa.it/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
@@ -1366,15 +1340,15 @@
 
             <div style="margin-top:14px">
               <div class="seg-group" role="group" aria-label="Tipo di giornata" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr)">
-                <button type="button" class="seg-btn day-mode-btn" data-day="scolastico" aria-pressed="true">Feriale Scolastico</button>
-                <button type="button" class="seg-btn day-mode-btn" data-day="non-scolastico" aria-pressed="false">Non Scolastico</button>
-                <button type="button" class="seg-btn day-mode-btn" data-day="festivo" aria-pressed="false">Festivo</button>
+                <button type="button" class="seg-btn day-mode-btn" data-day="scolastico" data-i18n="dayScolastico" aria-pressed="true">Feriale Scolastico</button>
+                <button type="button" class="seg-btn day-mode-btn" data-day="non-scolastico" data-i18n="dayNonScolastico" aria-pressed="false">Non Scolastico</button>
+                <button type="button" class="seg-btn day-mode-btn" data-day="festivo" data-i18n="dayFestivo" aria-pressed="false">Festivo</button>
               </div>
             </div>
 
             <div style="margin-top:12px">
               <div class="field-label-row">
-                <label for="lineSearchInput" class="field-label">Cerca paese, linea o fermata</label>
+                <label for="lineSearchInput" id="lineSearchLabel" class="field-label">Cerca paese, linea o fermata</label>
                 <button type="button" id="clearLineSearchBtn" class="btn-ghost-clear">Cancella</button>
               </div>
               <input type="search" id="lineSearchInput" class="input-box" placeholder="Es. Capranica, Nepi, 30, 41, 108, Vignanello…" />
@@ -1391,8 +1365,8 @@
             <span class="udr-meta-chip">METREBUS · UDR 6 TUSCIA</span>
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
               <div>
-                <h2 class="card-title">Biglietti e Abbonamenti UDR</h2>
-                <p class="card-sub" style="margin-bottom:0">Tutte le informazioni su tariffe, validità e acquisto titoli della rete UDR 6.</p>
+                <h2 id="ticketsTitle" class="card-title">Biglietti e Abbonamenti UDR</h2>
+                <p id="ticketsSub" class="card-sub" style="margin-bottom:0">Tutte le informazioni su tariffe, validità e acquisto titoli della rete UDR 6.</p>
               </div>
               <a href="https://udr.astralspa.it/abbonamenti/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
                 <span>udr.astralspa.it/abbonamenti ↗</span>
@@ -1401,127 +1375,117 @@
           </div>
 
           <div class="card">
-            <h3 class="card-title" style="font-size:1.05rem">Biglietti Semplici</h3>
-            <p class="card-sub">Per viaggi singoli o di breve durata su un operatore UDR o in combinazione con Cotral.</p>
+            <h3 id="simpleTicketsTitle" class="card-title" style="font-size:1.05rem">Biglietti Semplici</h3>
+            <p id="simpleTicketsSub" class="card-sub">Per viaggi singoli o di breve durata su un operatore UDR o in combinazione con Cotral.</p>
             <div class="tariff-grid">
               <div class="tariff-card">
                 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
                   <strong>Biglietto semplice 100</strong>
                   <span class="price-tag">€ 1,10</span>
                 </div>
-                <p class="linea-sub">Valido 100 minuti su 1 operatore UDR oppure 1 corsa semplice Cotral fino a 10 km.</p>
+                <p id="t100Desc" class="linea-sub">Valido 100 minuti su 1 operatore UDR oppure 1 corsa semplice Cotral fino a 10 km.</p>
               </div>
               <div class="tariff-card">
                 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
                   <strong>Biglietto semplice 100 on board</strong>
                   <span class="price-tag">€ 2,00</span>
                 </div>
-                <p class="linea-sub">Valido 100 minuti solo su 1 operatore UDR (acquistato direttamente a bordo).</p>
+                <p id="tOnboardDesc" class="linea-sub">Valido 100 minuti solo su 1 operatore UDR (acquistato direttamente a bordo).</p>
               </div>
               <div class="tariff-card">
                 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
                   <strong>Integrato UDR-Cotral Rete 10/100</strong>
                   <span class="price-tag">€ 2,10</span>
                 </div>
-                <p class="linea-sub">Valido 100 minuti su 1 operatore UDR + 1 corsa semplice Cotral fino a 10 km.</p>
+                <p id="tIntDesc" class="linea-sub">Valido 100 minuti su 1 operatore UDR + 1 corsa semplice Cotral fino a 10 km.</p>
               </div>
             </div>
           </div>
 
           <div class="card">
-            <h3 class="card-title" style="font-size:1.05rem">Abbonamenti Metrebus Plus (Unità di Rete)</h3>
-            <p class="card-sub">Ogni abbonamento è valido per un'unica Unità di Rete, con tariffa agevolata per titolari di abbonamento Metrebus Lazio.</p>
+            <h3 id="passesTitle" class="card-title" style="font-size:1.05rem">Abbonamenti Metrebus Plus (Unità di Rete)</h3>
+            <p id="passesSub" class="card-sub">Ogni abbonamento è valido per un'unica Unità di Rete, con tariffa agevolata per titolari di abbonamento Metrebus Lazio.</p>
             <div class="tariff-grid">
               <div class="tariff-card">
                 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
-                  <strong>Metrebus Plus Mensile</strong>
+                  <strong id="passMonthlyName">Metrebus Plus Mensile</strong>
                   <span class="price-tag">€ 30,00</span>
                 </div>
-                <p class="linea-sub">Con Metrebus Lazio: <strong>€ 26,00</strong> · Validità 1 mese solare.</p>
+                <p id="passMonthlyDesc" class="linea-sub">Con Metrebus Lazio: <strong>€ 26,00</strong> · Validità 1 mese solare.</p>
               </div>
               <div class="tariff-card">
                 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
-                  <strong>Metrebus Plus Annuale</strong>
+                  <strong id="passAnnualName">Metrebus Plus Annuale</strong>
                   <span class="price-tag">€ 210,00</span>
                 </div>
-                <p class="linea-sub">Con Metrebus Lazio: <strong>€ 180,00</strong> · Validità 365 giorni dall'acquisto.</p>
+                <p id="passAnnualDesc" class="linea-sub">Con Metrebus Lazio: <strong>€ 180,00</strong> · Validità 365 giorni dall'acquisto.</p>
               </div>
               <div class="tariff-card">
                 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
-                  <strong>Metrebus Plus Annuale Studenti</strong>
+                  <strong id="passStudentName">Metrebus Plus Annuale Studenti</strong>
                   <span class="price-tag">€ 175,00</span>
                 </div>
-                <p class="linea-sub">Con Metrebus Lazio: <strong>€ 150,00</strong> · Validità 10 mesi (settembre–giugno).</p>
+                <p id="passStudentDesc" class="linea-sub">Con Metrebus Lazio: <strong>€ 150,00</strong> · Validità 10 mesi (settembre–giugno).</p>
               </div>
             </div>
           </div>
 
           <div class="card">
-            <h3 class="card-title" style="font-size:1.05rem">Dove acquistarli e info utili</h3>
-            <p class="card-sub">Riferimenti pratici per acquistare e utilizzare i titoli di viaggio sulla rete UDR 6.</p>
+            <h3 id="whereBuyTitle" class="card-title" style="font-size:1.05rem">Dove acquistarli e info utili</h3>
+            <p id="whereBuySub" class="card-sub">Riferimenti pratici per acquistare e utilizzare i titoli di viaggio sulla rete UDR 6.</p>
 
             <div class="tariff-grid">
               <div class="tariff-card">
-                <strong>1. Tabaccherie rete Lottomatica</strong>
-                <p class="linea-sub">I biglietti UdR sono acquistabili presso le tabaccherie e i punti vendita aderenti alla <strong>rete Lottomatica</strong> abilitati al servizio.</p>
+                <strong id="buy1Title">1. Tabaccherie rete Lottomatica</strong>
+                <p id="buy1Desc" class="linea-sub">I biglietti UdR sono acquistabili presso le tabaccherie e i punti vendita aderenti alla rete Lottomatica abilitati al servizio.</p>
               </div>
               <div class="tariff-card">
-                <strong>2. A bordo del mezzo</strong>
-                <p class="linea-sub">Il biglietto <em>on board</em> (€ 2,00) consente di salire anche quando non è disponibile una rivendita aperta lungo il percorso.</p>
+                <strong id="buy2Title">2. A bordo del mezzo</strong>
+                <p id="buy2Desc" class="linea-sub">Il biglietto on board (€ 2,00) consente di salire anche quando non è disponibile una rivendita aperta lungo il percorso.</p>
               </div>
               <div class="tariff-card">
-                <strong>3. E-commerce Cotral, Wallet e Tessera Sanitaria</strong>
-                <p class="linea-sub">Gestione abbonamenti online, riduzione Metrebus Lazio (caricando ricevuta/titolo), Wallet digitale su Home e supporto Tessera Sanitaria.</p>
+                <strong id="buy3Title">3. E-commerce Cotral, Wallet e Tessera Sanitaria</strong>
+                <p id="buy3Desc" class="linea-sub">Gestione abbonamenti online, riduzione Metrebus Lazio, Wallet digitale su Home e supporto Tessera Sanitaria.</p>
               </div>
               <div class="tariff-card">
-                <strong>4. Accessibilità &amp; Coincidenze Ferroviarie</strong>
-                <p class="linea-sub">I poli di <strong>Orte FS</strong>, <strong>Borghetto FS</strong>, <strong>Stazione di Cesano</strong> e <strong>Viterbo</strong> offrono interscambio diretto con i treni regionali Trenitalia / Astral.</p>
+                <strong id="buy4Title">4. Accessibilità &amp; Coincidenze Ferroviarie</strong>
+                <p id="buy4Desc" class="linea-sub">I poli di Orte FS, Borghetto FS, Stazione di Cesano e Viterbo offrono interscambio diretto con i treni regionali.</p>
               </div>
             </div>
 
             <div class="notice-box" style="margin-top:14px">
-              <strong>Promemoria rapido per il viaggio</strong>
+              <strong id="reminderTitle">Promemoria rapido per il viaggio</strong>
               <ul class="info-bullets">
-                <li>Verifica sempre che il punto vendita Lottomatica sia abilitato all'emissione dei titoli del trasporto pubblico regionale/UdR.</li>
-                <li>Se hai già un abbonamento <strong>Metrebus Lazio</strong>, controlla la tariffa ridotta dedicata agli abbonamenti Metrebus Plus.</li>
-                <li>Per aggiornamenti su rivendite o nuove modalità di acquisto consulta il comunicato ufficiale Astral qui sotto:</li>
+                <li id="rem1">Verifica sempre che il punto vendita Lottomatica sia abilitato all'emissione dei titoli del trasporto pubblico regionale/UdR.</li>
+                <li id="rem2">Se hai già un abbonamento Metrebus Lazio, controlla la tariffa ridotta dedicata agli abbonamenti Metrebus Plus.</li>
+                <li id="rem3">Per aggiornamenti su rivendite o nuove modalità di acquisto consulta il comunicato ufficiale Astral:</li>
               </ul>
               <div style="margin-top:10px">
                 <a href="https://www.astralspa.it/trasporti-astral-da-oggi-biglietti-per-le-udr-acquistabili-anche-nelle-tabaccherie-della-rete-lottomatica/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                  <span>Comunicato ufficiale Astral rete Lottomatica ↗</span>
+                  <span id="astralReleaseText">Comunicato ufficiale Astral rete Lottomatica ↗</span>
                 </a>
               </div>
             </div>
           </div>
         </section>
-
-        <footer class="legal-footer" role="contentinfo">
-          <div>
-            <strong>Muoviti Tuscia</strong> è un portale informativo indipendente dedicato alla consultazione rapida delle linee e dei titoli di viaggio della <strong>UDR 6 Tuscia</strong>. Non è il sito ufficiale e non sostituisce le comunicazioni degli enti gestori: per orari ufficiali, variazioni di servizio e acquisto titoli si rimanda ai canali ufficiali <strong>Astral S.p.A.</strong> e <strong>T Mobility srl</strong>.
-          </div>
-          <div class="legal-links">
-            <a href="https://udr6.astralspa.it/" target="_blank" rel="noopener noreferrer">Portale Ufficiale UDR 6 (Astral S.p.A.) ↗</a>
-            <a href="https://udr.astralspa.it/abbonamenti/" target="_blank" rel="noopener noreferrer">Tariffe e Abbonamenti UDR ↗</a>
-            <a href="https://ko-fi.com/lucaricucci" target="_blank" rel="noopener noreferrer" class="kofi-footer-link">☕ Sostieni su Ko-fi</a>
-          </div>
-        </footer>
       </div>
     </div>
   </main>
 
   <div id="toast" class="toast-banner hidden" role="status" aria-live="polite"></div>
 
-  <nav class="bottom-nav" aria-label="Navigazione principale mobile">
+  <!-- Barra di navigazione sempre presente in basso (mobile + PC) -->
+  <nav class="bottom-nav" aria-label="Navigazione principale">
     <div class="bottom-nav-inner" role="tablist">
-      <button type="button" id="tab-percorsi" class="nav-btn nav-tab-trigger" role="tab" aria-selected="true" data-tab="percorsi">
+      <button type="button" id="tab-percorsi" class="nav-btn" role="tab" aria-selected="true" data-tab="percorsi">
         <svg class="svg-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
           <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path>
           <circle cx="12" cy="9.5" r="2.5"></circle>
         </svg>
-        <span>Percorsi</span>
+        <span data-i18n="navPercorsi">Percorsi</span>
       </button>
 
-      <button type="button" id="tab-linee" class="nav-btn nav-tab-trigger" role="tab" aria-selected="false" data-tab="linee">
+      <button type="button" id="tab-linee" class="nav-btn" role="tab" aria-selected="false" data-tab="linee">
         <svg class="svg-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
           <rect x="4" y="4" width="16" height="14" rx="3"></rect>
           <line x1="4" y1="13" x2="20" y2="13"></line>
@@ -1530,15 +1494,15 @@
           <line x1="7" y1="18" x2="7" y2="21"></line>
           <line x1="17" y1="18" x2="17" y2="21"></line>
         </svg>
-        <span>Linee</span>
+        <span data-i18n="navLinee">Linee</span>
       </button>
 
-      <button type="button" id="tab-biglietti" class="nav-btn nav-tab-trigger" role="tab" aria-selected="false" data-tab="biglietti">
+      <button type="button" id="tab-biglietti" class="nav-btn" role="tab" aria-selected="false" data-tab="biglietti">
         <svg class="svg-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
           <path d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V7z"></path>
           <line x1="12" y1="7" x2="12" y2="17" stroke-dasharray="2 2"></line>
         </svg>
-        <span>Biglietti</span>
+        <span data-i18n="navBiglietti">Biglietti</span>
       </button>
     </div>
   </nav>
@@ -1556,8 +1520,300 @@
     const STORAGE_KEYS = {
       scale: "mt_pref_scale",
       contrast: "mt_pref_contrast",
+      lang: "mt_pref_lang",
       favComuni: "mt_fav_comuni",
       favRoutes: "mt_fav_routes"
+    };
+
+    const TRANSLATIONS = {
+      it: {
+        navPercorsi: "Percorsi",
+        navLinee: "Linee",
+        navBiglietti: "Biglietti",
+        topbarSubtitle: "UDR 6 Tuscia · Astral S.p.A. · T Mobility srl",
+        aaScaleLabel: "Dimensione testo",
+        aaContrastLabel: "Alto contrasto",
+        installApp: "+ App",
+        offlineBanner: "Modalità offline attiva: stai consultando gli orari salvati sul dispositivo.",
+        infoRailSub: "Astral S.p.A. · T Mobility srl — Portale indipendente per la consultazione rapida di percorsi, comuni, linee e titoli Metrebus Plus.",
+        infoDisclaimerTitle: "Avviso informativo:",
+        infoDisclaimerBody: " Non è il sito ufficiale e non sostituisce le comunicazioni degli enti gestori. Per orari ufficiali, variazioni e acquisto titoli consulta i canali ufficiali Astral S.p.A. e T Mobility srl.",
+        officialPortalLink: "Portale Ufficiale UDR 6 (Astral) ↗",
+        officialTicketsLink: "Tariffe e Abbonamenti UDR ↗",
+        whereTitle: "Dove sei? Muoviti nella Tuscia!",
+        whereSub: "Attiva il GPS oppure scegli un comune/fermata della rete UDR 6. Tocca una linea per vederne percorsi interni, fermate e mappa.",
+        gpsBtn: "Usa la mia posizione (GPS)",
+        stopPlaceholder: "Seleziona un comune o fermata…",
+        clearStopBtn: "✕ Cancella",
+        stopFilterPlaceholder: "Filtra per comune, CAP o linea…",
+        clearBtn: "Cancella",
+        favComuniLabel: "★ Comuni preferiti salvati",
+        routeSearchTitle: "Cerca percorso (Da → A)",
+        clearRouteBtn: "Cancella ricerca",
+        routeSearchSub: "Cerca per Via + Paese (es. Via Roma Nepi), Comune, Stazione o Fermata: individua la linea e il punto di riferimento più vicino.",
+        fromLabel: "Partenza (Da)",
+        fromPlaceholder: "Es. Via Roma Nepi, Civita Castellana, Sutri…",
+        swapBtn: "Inverti",
+        toLabel: "Arrivo (A)",
+        toPlaceholder: "Es. Borghetto Stazione, Stazione di Cesano, Ronciglione…",
+        searchRouteBtn: "Calcola percorso",
+        favRoutesLabel: "★ Tratte preferite",
+        kofiTitle: "Ti è utile Muoviti Tuscia?",
+        kofiSub: "Il progetto è gratuito e indipendente: puoi offrire un caffè per sostenere il dominio e gli aggiornamenti.",
+        kofiBtn: "Sostieni su Ko-fi",
+        linesTabTitle: "Percorsi e Linee",
+        dayScolastico: "Feriale Scolastico",
+        dayNonScolastico: "Non Scolastico",
+        dayFestivo: "Festivo",
+        lineSearchLabel: "Cerca paese, linea o fermata",
+        lineSearchPlaceholder: "Es. Capranica, Nepi, 30, 41, 108, Vignanello…",
+        ticketsTitle: "Biglietti e Abbonamenti UDR",
+        ticketsSub: "Tutte le informazioni su tariffe, validità e acquisto titoli della rete UDR 6.",
+        simpleTicketsTitle: "Biglietti Semplici",
+        simpleTicketsSub: "Per viaggi singoli o di breve durata su un operatore UDR o in combinazione con Cotral.",
+        t100Desc: "Valido 100 minuti su 1 operatore UDR oppure 1 corsa semplice Cotral fino a 10 km.",
+        tOnboardDesc: "Valido 100 minuti solo su 1 operatore UDR (acquistato direttamente a bordo).",
+        tIntDesc: "Valido 100 minuti su 1 operatore UDR + 1 corsa semplice Cotral fino a 10 km.",
+        passesTitle: "Abbonamenti Metrebus Plus (Unità di Rete)",
+        passesSub: "Ogni abbonamento è valido per un'unica Unità di Rete, con tariffa agevolata per titolari di abbonamento Metrebus Lazio.",
+        passMonthlyName: "Metrebus Plus Mensile",
+        passMonthlyDesc: "Con Metrebus Lazio: <strong>€ 26,00</strong> · Validità 1 mese solare.",
+        passAnnualName: "Metrebus Plus Annuale",
+        passAnnualDesc: "Con Metrebus Lazio: <strong>€ 180,00</strong> · Validità 365 giorni dall'acquisto.",
+        passStudentName: "Metrebus Plus Annuale Studenti",
+        passStudentDesc: "Con Metrebus Lazio: <strong>€ 150,00</strong> · Validità 10 mesi (settembre–giugno).",
+        whereBuyTitle: "Dove acquistarli e info utili",
+        whereBuySub: "Riferimenti pratici per acquistare e utilizzare i titoli di viaggio sulla rete UDR 6.",
+        buy1Title: "1. Tabaccherie rete Lottomatica",
+        buy1Desc: "I biglietti UdR sono acquistabili presso le tabaccherie e i punti vendita aderenti alla rete Lottomatica abilitati al servizio.",
+        buy2Title: "2. A bordo del mezzo",
+        buy2Desc: "Il biglietto on board (€ 2,00) consente di salire anche quando non è disponibile una rivendita aperta lungo il percorso.",
+        buy3Title: "3. E-commerce Cotral, Wallet e Tessera Sanitaria",
+        buy3Desc: "Gestione abbonamenti online, riduzione Metrebus Lazio, Wallet digitale su Home e supporto Tessera Sanitaria.",
+        buy4Title: "4. Accessibilità & Coincidenze Ferroviarie",
+        buy4Desc: "I poli di Orte FS, Borghetto FS, Stazione di Cesano e Viterbo offrono interscambio diretto con i treni regionali.",
+        reminderTitle: "Promemoria rapido per il viaggio",
+        rem1: "Verifica sempre che il punto vendita Lottomatica sia abilitato all'emissione dei titoli del trasporto pubblico regionale/UdR.",
+        rem2: "Se hai già un abbonamento Metrebus Lazio, controlla la tariffa ridotta dedicata agli abbonamenti Metrebus Plus.",
+        rem3: "Per aggiornamenti su rivendite o nuove modalità di acquisto consulta il comunicato ufficiale Astral:",
+        astralReleaseText: "Comunicato ufficiale Astral rete Lottomatica ↗"
+      },
+      en: {
+        navPercorsi: "Routes",
+        navLinee: "Lines",
+        navBiglietti: "Tickets",
+        topbarSubtitle: "UDR 6 Tuscia · Astral S.p.A. · T Mobility srl",
+        aaScaleLabel: "Text size",
+        aaContrastLabel: "High contrast",
+        installApp: "+ App",
+        offlineBanner: "Offline mode active: viewing schedules saved on your device.",
+        infoRailSub: "Astral S.p.A. · T Mobility srl — Independent portal for quick consultation of routes, towns, bus lines and Metrebus Plus passes.",
+        infoDisclaimerTitle: "Information notice:",
+        infoDisclaimerBody: " This is not an official website and does not replace operator notices. For official timetables, disruptions and ticket sales check Astral S.p.A. and T Mobility srl.",
+        officialPortalLink: "Official UDR 6 Portal (Astral) ↗",
+        officialTicketsLink: "UDR Fares & Passes ↗",
+        whereTitle: "Where are you? Move around Tuscia!",
+        whereSub: "Turn on GPS or choose a town/stop in the UDR 6 network. Tap a line to see variants, stops and map.",
+        gpsBtn: "Use my location (GPS)",
+        stopPlaceholder: "Select a town or stop…",
+        clearStopBtn: "✕ Clear",
+        stopFilterPlaceholder: "Filter by town, ZIP or line…",
+        clearBtn: "Clear",
+        favComuniLabel: "★ Saved favourite towns",
+        routeSearchTitle: "Route search (From → To)",
+        clearRouteBtn: "Clear search",
+        routeSearchSub: "Search by Street + Town (e.g. Via Roma Nepi), Town, Station or Stop to find the line and nearest reference point.",
+        fromLabel: "Departure (From)",
+        fromPlaceholder: "E.g. Via Roma Nepi, Civita Castellana, Sutri…",
+        swapBtn: "Swap",
+        toLabel: "Arrival (To)",
+        toPlaceholder: "E.g. Borghetto Stazione, Stazione di Cesano, Ronciglione…",
+        searchRouteBtn: "Calculate route",
+        favRoutesLabel: "★ Saved routes",
+        kofiTitle: "Is Muoviti Tuscia helpful?",
+        kofiSub: "This project is free and independent: you can buy a coffee to support hosting and updates.",
+        kofiBtn: "Support on Ko-fi",
+        linesTabTitle: "Routes and Lines",
+        dayScolastico: "School Weekday",
+        dayNonScolastico: "Non-School",
+        dayFestivo: "Sunday / Holiday",
+        lineSearchLabel: "Search town, line or stop",
+        lineSearchPlaceholder: "E.g. Capranica, Nepi, 30, 41, 108, Vignanello…",
+        ticketsTitle: "UDR Tickets and Passes",
+        ticketsSub: "Fares, validity and purchase channels for the UDR 6 bus network.",
+        simpleTicketsTitle: "Single Tickets",
+        simpleTicketsSub: "For single journeys or short trips on one UDR operator or combined with Cotral.",
+        t100Desc: "Valid 100 minutes on 1 UDR operator or 1 single Cotral ride up to 10 km.",
+        tOnboardDesc: "Valid 100 minutes on 1 UDR operator only (purchased on board).",
+        tIntDesc: "Valid 100 minutes on 1 UDR operator + 1 single Cotral ride up to 10 km.",
+        passesTitle: "Metrebus Plus Passes (Network Unit)",
+        passesSub: "Each pass applies to one Network Unit, with discounted rates for Metrebus Lazio pass holders.",
+        passMonthlyName: "Metrebus Plus Monthly",
+        passMonthlyDesc: "With Metrebus Lazio: <strong>€ 26.00</strong> · Valid 1 calendar month.",
+        passAnnualName: "Metrebus Plus Annual",
+        passAnnualDesc: "With Metrebus Lazio: <strong>€ 180.00</strong> · Valid 365 days from purchase.",
+        passStudentName: "Metrebus Plus Annual Students",
+        passStudentDesc: "With Metrebus Lazio: <strong>€ 150.00</strong> · Valid 10 months (Sept–June).",
+        whereBuyTitle: "Where to buy & useful info",
+        whereBuySub: "Practical details to buy and use tickets across UDR 6.",
+        buy1Title: "1. Lottomatica tobacconists",
+        buy1Desc: "UdR tickets can be bought at participating Lottomatica points of sale enabled for regional transit.",
+        buy2Title: "2. On board",
+        buy2Desc: "The on-board ticket (€ 2.00) lets you travel even when no ticket shop is open.",
+        buy3Title: "3. Cotral e-commerce, Wallet & Health Card",
+        buy3Desc: "Online pass management, Metrebus Lazio discount, digital Wallet and Health Card support.",
+        buy4Title: "4. Accessibility & Train Interchanges",
+        buy4Desc: "Orte FS, Borghetto FS, Stazione di Cesano and Viterbo offer direct connections with regional trains.",
+        reminderTitle: "Quick travel reminder",
+        rem1: "Always verify that the Lottomatica outlet is enabled for regional/UdR transit tickets.",
+        rem2: "If you already hold a Metrebus Lazio pass, check the reduced Metrebus Plus fare.",
+        rem3: "For sales updates or new purchase options check the official Astral notice:",
+        astralReleaseText: "Official Astral Lottomatica network notice ↗"
+      },
+      fr: {
+        navPercorsi: "Trajets",
+        navLinee: "Lignes",
+        navBiglietti: "Billets",
+        topbarSubtitle: "UDR 6 Tuscia · Astral S.p.A. · T Mobility srl",
+        aaScaleLabel: "Taille du texte",
+        aaContrastLabel: "Contraste élevé",
+        installApp: "+ App",
+        offlineBanner: "Mode hors ligne actif : consultation des horaires enregistrés sur l'appareil.",
+        infoRailSub: "Astral S.p.A. · T Mobility srl — Portail indépendant pour consulter rapidement trajets, communes, lignes et abonnements Metrebus Plus.",
+        infoDisclaimerTitle: "Avis d'information :",
+        infoDisclaimerBody: " Ce site n'est pas officiel et ne remplace pas les avis des exploitants. Pour les horaires officiels et l'achat des titres, consultez Astral S.p.A. et T Mobility srl.",
+        officialPortalLink: "Portail Officiel UDR 6 (Astral) ↗",
+        officialTicketsLink: "Tarifs et Abonnements UDR ↗",
+        whereTitle: "Où êtes-vous ? Déplacez-vous en Tuscia !",
+        whereSub: "Activez le GPS ou choisissez une commune/un arrêt du réseau UDR 6. Touchez une ligne pour voir variantes, arrêts et carte.",
+        gpsBtn: "Utiliser ma position (GPS)",
+        stopPlaceholder: "Sélectionnez une commune ou un arrêt…",
+        clearStopBtn: "✕ Effacer",
+        stopFilterPlaceholder: "Filtrer par commune, code postal ou ligne…",
+        clearBtn: "Effacer",
+        favComuniLabel: "★ Communes favorites enregistrées",
+        routeSearchTitle: "Recherche d'itinéraire (De → À)",
+        clearRouteBtn: "Effacer la recherche",
+        routeSearchSub: "Recherchez par Rue + Commune (ex. Via Roma Nepi), Commune, Gare ou Arrêt pour trouver la ligne et le repère le plus proche.",
+        fromLabel: "Départ (De)",
+        fromPlaceholder: "Ex. Via Roma Nepi, Civita Castellana, Sutri…",
+        swapBtn: "Inverser",
+        toLabel: "Arrivée (À)",
+        toPlaceholder: "Ex. Borghetto Stazione, Stazione di Cesano, Ronciglione…",
+        searchRouteBtn: "Calculer l'itinéraire",
+        favRoutesLabel: "★ Trajets favoris",
+        kofiTitle: "Muoviti Tuscia vous est utile ?",
+        kofiSub: "Projet gratuit et indépendant : offrez un café pour soutenir l'hébergement et les mises à jour.",
+        kofiBtn: "Soutenir sur Ko-fi",
+        linesTabTitle: "Trajets et Lignes",
+        dayScolastico: "Jour scolaire",
+        dayNonScolastico: "Hors scolaire",
+        dayFestivo: "Dimanche / Férié",
+        lineSearchLabel: "Rechercher commune, ligne ou arrêt",
+        lineSearchPlaceholder: "Ex. Capranica, Nepi, 30, 41, 108, Vignanello…",
+        ticketsTitle: "Billets et Abonnements UDR",
+        ticketsSub: "Tarifs, validité et points de vente du réseau de bus UDR 6.",
+        simpleTicketsTitle: "Billets Simples",
+        simpleTicketsSub: "Pour un trajet simple ou court sur un exploitant UDR ou combiné avec Cotral.",
+        t100Desc: "Valable 100 minutes sur 1 exploitant UDR ou 1 trajet simple Cotral jusqu'à 10 km.",
+        tOnboardDesc: "Valable 100 minutes sur 1 exploitant UDR uniquement (acheté à bord).",
+        tIntDesc: "Valable 100 minutes sur 1 exploitant UDR + 1 trajet simple Cotral jusqu'à 10 km.",
+        passesTitle: "Abonnements Metrebus Plus (Unité de Réseau)",
+        passesSub: "Valable pour une Unité de Réseau, avec tarif réduit pour titulaires d'un abonnement Metrebus Lazio.",
+        passMonthlyName: "Metrebus Plus Mensuel",
+        passMonthlyDesc: "Avec Metrebus Lazio : <strong>€ 26,00</strong> · Validité 1 mois civil.",
+        passAnnualName: "Metrebus Plus Annuel",
+        passAnnualDesc: "Avec Metrebus Lazio : <strong>€ 180,00</strong> · Validité 365 jours.",
+        passStudentName: "Metrebus Plus Annuel Étudiants",
+        passStudentDesc: "Avec Metrebus Lazio : <strong>€ 150,00</strong> · Validité 10 mois (sept.–juin).",
+        whereBuyTitle: "Où acheter et infos pratiques",
+        whereBuySub: "Informations utiles pour acheter et utiliser vos titres sur le réseau UDR 6.",
+        buy1Title: "1. Bureaux de tabac Lottomatica",
+        buy1Desc: "Les billets UdR sont disponibles dans les points de vente Lottomatica habilités.",
+        buy2Title: "2. À bord du bus",
+        buy2Desc: "Le billet à bord (€ 2,00) permet de voyager même lorsqu'aucun point de vente n'est ouvert.",
+        buy3Title: "3. E-commerce Cotral, Wallet & Carte Vitale/Sanitaire",
+        buy3Desc: "Gestion en ligne, réduction Metrebus Lazio, Wallet numérique et prise en charge carte sanitaire.",
+        buy4Title: "4. Accessibilité & Correspondances Ferroviaires",
+        buy4Desc: "Orte FS, Borghetto FS, Stazione di Cesano et Viterbo assurent la correspondance avec les trains régionaux.",
+        reminderTitle: "Rappel rapide pour le voyage",
+        rem1: "Vérifiez que le point de vente Lottomatica est habilité pour les titres régionaux/UdR.",
+        rem2: "Si vous avez déjà un abonnement Metrebus Lazio, vérifiez le tarif réduit Metrebus Plus.",
+        rem3: "Pour les mises à jour de vente, consultez le communiqué officiel Astral :",
+        astralReleaseText: "Communiqué officiel Astral réseau Lottomatica ↗"
+      },
+      es: {
+        navPercorsi: "Rutas",
+        navLinee: "Líneas",
+        navBiglietti: "Billetes",
+        topbarSubtitle: "UDR 6 Tuscia · Astral S.p.A. · T Mobility srl",
+        aaScaleLabel: "Tamaño de texto",
+        aaContrastLabel: "Alto contraste",
+        installApp: "+ App",
+        offlineBanner: "Modo sin conexión activo: consultando horarios guardados en el dispositivo.",
+        infoRailSub: "Astral S.p.A. · T Mobility srl — Portal independiente para consultar rutas, municipios, líneas y abonos Metrebus Plus.",
+        infoDisclaimerTitle: "Aviso informativo:",
+        infoDisclaimerBody: " No es un sitio oficial ni sustituye los avisos de los operadores. Para horarios oficiales y compra de billetes consulta Astral S.p.A. y T Mobility srl.",
+        officialPortalLink: "Portal Oficial UDR 6 (Astral) ↗",
+        officialTicketsLink: "Tarifas y Abonos UDR ↗",
+        whereTitle: "¿Dónde estás? ¡Muévete por la Tuscia!",
+        whereSub: "Activa el GPS o elige un municipio/parada de la red UDR 6. Toca una línea para ver variantes, paradas y mapa.",
+        gpsBtn: "Usar mi ubicación (GPS)",
+        stopPlaceholder: "Selecciona un municipio o parada…",
+        clearStopBtn: "✕ Borrar",
+        stopFilterPlaceholder: "Filtrar por municipio, CP o línea…",
+        clearBtn: "Borrar",
+        favComuniLabel: "★ Municipios favoritos guardados",
+        routeSearchTitle: "Buscar ruta (Desde → Hasta)",
+        clearRouteBtn: "Borrar búsqueda",
+        routeSearchSub: "Busca por Calle + Municipio (ej. Via Roma Nepi), Municipio, Estación o Parada para localizar la línea y referencia más cercana.",
+        fromLabel: "Salida (Desde)",
+        fromPlaceholder: "Ej. Via Roma Nepi, Civita Castellana, Sutri…",
+        swapBtn: "Invertir",
+        toLabel: "Llegada (Hasta)",
+        toPlaceholder: "Ej. Borghetto Stazione, Stazione di Cesano, Ronciglione…",
+        searchRouteBtn: "Calcular ruta",
+        favRoutesLabel: "★ Rutas favoritas",
+        kofiTitle: "¿Te resulta útil Muoviti Tuscia?",
+        kofiSub: "Proyecto gratuito e independiente: puedes invitar a un café para apoyar el dominio y las actualizaciones.",
+        kofiBtn: "Apoyar en Ko-fi",
+        linesTabTitle: "Rutas y Líneas",
+        dayScolastico: "Lectivo",
+        dayNonScolastico: "No lectivo",
+        dayFestivo: "Domingo / Festivo",
+        lineSearchLabel: "Buscar municipio, línea o parada",
+        lineSearchPlaceholder: "Ej. Capranica, Nepi, 30, 41, 108, Vignanello…",
+        ticketsTitle: "Billetes y Abonos UDR",
+        ticketsSub: "Tarifas, validez y canales de compra de la red de autobuses UDR 6.",
+        simpleTicketsTitle: "Billetes Sencillos",
+        simpleTicketsSub: "Para viajes sencillos o cortos en un operador UDR o combinados con Cotral.",
+        t100Desc: "Válido 100 minutos en 1 operador UDR o 1 viaje sencillo Cotral hasta 10 km.",
+        tOnboardDesc: "Válido 100 minutos solo en 1 operador UDR (comprado a bordo).",
+        tIntDesc: "Válido 100 minutos en 1 operador UDR + 1 viaje sencillo Cotral hasta 10 km.",
+        passesTitle: "Abonos Metrebus Plus (Unidad de Red)",
+        passesSub: "Válido para una Unidad de Red, con tarifa reducida para titulares de abono Metrebus Lazio.",
+        passMonthlyName: "Metrebus Plus Mensual",
+        passMonthlyDesc: "Con Metrebus Lazio: <strong>€ 26,00</strong> · Validez 1 mes natural.",
+        passAnnualName: "Metrebus Plus Anual",
+        passAnnualDesc: "Con Metrebus Lazio: <strong>€ 180,00</strong> · Validez 365 días desde la compra.",
+        passStudentName: "Metrebus Plus Anual Estudiantes",
+        passStudentDesc: "Con Metrebus Lazio: <strong>€ 150,00</strong> · Validez 10 meses (sept.–junio).",
+        whereBuyTitle: "Dónde comprar y datos útiles",
+        whereBuySub: "Información práctica para comprar y usar títulos de viaje en UDR 6.",
+        buy1Title: "1. Estancos red Lottomatica",
+        buy1Desc: "Los billetes UdR se pueden comprar en puntos de venta Lottomatica habilitados.",
+        buy2Title: "2. A bordo del autobús",
+        buy2Desc: "El billete a bordo (€ 2,00) permite viajar cuando no hay puntos de venta abiertos.",
+        buy3Title: "3. Tienda online Cotral, Wallet y Tarjeta Sanitaria",
+        buy3Desc: "Gestión online, descuento Metrebus Lazio, Wallet digital y soporte de tarjeta sanitaria.",
+        buy4Title: "4. Accesibilidad y Enlaces Ferroviarios",
+        buy4Desc: "Orte FS, Borghetto FS, Stazione di Cesano y Viterbo conectan con trenes regionales.",
+        reminderTitle: "Recordatorio rápido para el viaje",
+        rem1: "Comprueba siempre que el punto de venta Lottomatica esté habilitado para billetes regionales/UdR.",
+        rem2: "Si ya tienes un abono Metrebus Lazio, revisa la tarifa reducida Metrebus Plus.",
+        rem3: "Para novedades de venta consulta el comunicado oficial de Astral:",
+        astralReleaseText: "Comunicado oficial Astral red Lottomatica ↗"
+      }
     };
 
     function readJsonStorage(key, fallback) {
@@ -1957,6 +2213,7 @@
 
     const state = {
       tab: "percorsi",
+      lang: "it",
       selectedComune: "",
       dayMode: todayHolidayLabel ? "festivo" : "scolastico",
       lineQuery: "",
@@ -1964,6 +2221,120 @@
       favComuni: readJsonStorage(STORAGE_KEYS.favComuni, []),
       favRoutes: readJsonStorage(STORAGE_KEYS.favRoutes, [])
     };
+
+    function t(key) {
+      const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.it;
+      return dict[key] ?? TRANSLATIONS.it[key] ?? "";
+    }
+
+    function applyLanguage(langCode) {
+      const code = TRANSLATIONS[langCode] ? langCode : "it";
+      state.lang = code;
+      document.documentElement.lang = code;
+      const sel = document.getElementById("langSelect");
+      if (sel) sel.value = code;
+      try { localStorage.setItem(STORAGE_KEYS.lang, code); } catch (_) {}
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      const setHtml = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = val;
+      };
+      const setPlaceholder = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.placeholder = val;
+      };
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+      });
+
+      setText("topbarSubtitle", t("topbarSubtitle"));
+      setText("aaScaleLabel", t("aaScaleLabel"));
+      setText("aaContrastLabel", t("aaContrastLabel"));
+      setText("installAppLabel", t("installApp"));
+      setText("offlineBannerText", t("offlineBanner"));
+      setText("infoRailSub", t("infoRailSub"));
+      setText("infoDisclaimerTitle", t("infoDisclaimerTitle"));
+      setText("infoDisclaimerBody", t("infoDisclaimerBody"));
+      setText("officialPortalLinkText", t("officialPortalLink"));
+      setText("officialTicketsLinkText", t("officialTicketsLink"));
+
+      setText("whereTitle", t("whereTitle"));
+      setText("whereSub", t("whereSub"));
+      if (document.getElementById("gpsBtnText") && document.getElementById("gpsBtnText").textContent !== "Rilevamento posizione…") {
+        setText("gpsBtnText", t("gpsBtn"));
+      }
+      if (!state.selectedComune) {
+        setText("stopSelectorLabel", t("stopPlaceholder"));
+      }
+      setText("clearStopBtnText", t("clearStopBtn"));
+      setPlaceholder("stopFilterInput", t("stopFilterPlaceholder"));
+      setText("clearStopFilterBtn", t("clearBtn"));
+      setText("favComuniLabel", t("favComuniLabel"));
+
+      setText("routeSearchTitle", t("routeSearchTitle"));
+      setText("clearRouteBtn", t("clearRouteBtn"));
+      setText("routeSearchSub", t("routeSearchSub"));
+      setText("fromLabel", t("fromLabel"));
+      setPlaceholder("fromInput", t("fromPlaceholder"));
+      setText("swapBtnText", t("swapBtn"));
+      setText("toLabel", t("toLabel"));
+      setPlaceholder("toInput", t("toPlaceholder"));
+      setText("searchRouteBtn", t("searchRouteBtn"));
+      setText("favRoutesLabel", t("favRoutesLabel"));
+
+      setText("kofiTitleText", t("kofiTitle"));
+      setText("kofiSubText", t("kofiSub"));
+      setText("kofiBtnText", t("kofiBtn"));
+
+      setText("linesTabTitle", t("linesTabTitle"));
+      setText("lineSearchLabel", t("lineSearchLabel"));
+      setPlaceholder("lineSearchInput", t("lineSearchPlaceholder"));
+      setText("clearLineSearchBtn", t("clearBtn"));
+
+      setText("ticketsTitle", t("ticketsTitle"));
+      setText("ticketsSub", t("ticketsSub"));
+      setText("simpleTicketsTitle", t("simpleTicketsTitle"));
+      setText("simpleTicketsSub", t("simpleTicketsSub"));
+      setText("t100Desc", t("t100Desc"));
+      setText("tOnboardDesc", t("tOnboardDesc"));
+      setText("tIntDesc", t("tIntDesc"));
+      setText("passesTitle", t("passesTitle"));
+      setText("passesSub", t("passesSub"));
+      setText("passMonthlyName", t("passMonthlyName"));
+      setHtml("passMonthlyDesc", t("passMonthlyDesc"));
+      setText("passAnnualName", t("passAnnualName"));
+      setHtml("passAnnualDesc", t("passAnnualDesc"));
+      setText("passStudentName", t("passStudentName"));
+      setHtml("passStudentDesc", t("passStudentDesc"));
+      setText("whereBuyTitle", t("whereBuyTitle"));
+      setText("whereBuySub", t("whereBuySub"));
+      setText("buy1Title", t("buy1Title"));
+      setText("buy1Desc", t("buy1Desc"));
+      setText("buy2Title", t("buy2Title"));
+      setText("buy2Desc", t("buy2Desc"));
+      setText("buy3Title", t("buy3Title"));
+      setText("buy3Desc", t("buy3Desc"));
+      setText("buy4Title", t("buy4Title"));
+      setText("buy4Desc", t("buy4Desc"));
+      setText("reminderTitle", t("reminderTitle"));
+      setText("rem1", t("rem1"));
+      setText("rem2", t("rem2"));
+      setText("rem3", t("rem3"));
+      setText("astralReleaseText", t("astralReleaseText"));
+
+      syncDayModeUI();
+      if (state.selectedComune) renderArrivalsForComune(state.selectedComune);
+    }
+
+    const langSelectEl = document.getElementById("langSelect");
+    if (langSelectEl) {
+      langSelectEl.addEventListener("change", e => applyLanguage(e.target.value));
+    }
 
     let activeLineMap = null;
     let activeMapBounds = null;
@@ -2013,9 +2384,9 @@
       }
       try {
         await navigator.clipboard.writeText(finalUrl);
-        showToast("Link copiato negli appunti! Pronto da incollare.");
+        showToast("Link copiato!");
       } catch (_) {
-        showToast("Condividi indirizzo: " + finalUrl);
+        showToast(finalUrl);
       }
     }
 
@@ -2042,7 +2413,7 @@
         if (viewEl) viewEl.classList.toggle("hidden", !isCurrent);
       });
 
-      document.querySelectorAll(".nav-tab-trigger").forEach(btn => {
+      document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.setAttribute("aria-selected", String(btn.dataset.tab === targetTab));
       });
 
@@ -2056,14 +2427,13 @@
       }
     }
 
-    document.querySelectorAll(".nav-tab-trigger").forEach(btn => {
+    document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const requested = btn.dataset.tab || btn.id.replace(/^tab-/, "");
         setTab(requested);
       });
     });
 
-    // Accessibilità Aa + Persistenza localStorage
     const aaToggle = document.getElementById("aaToggle");
     const aaPanel = document.getElementById("aaPanel");
     if (aaToggle && aaPanel) {
@@ -2093,6 +2463,8 @@
       if (savedScale) applyFontScale(savedScale);
       const savedContrast = localStorage.getItem(STORAGE_KEYS.contrast);
       if (savedContrast) applyContrastMode(savedContrast);
+      const savedLang = localStorage.getItem(STORAGE_KEYS.lang);
+      if (savedLang && TRANSLATIONS[savedLang]) state.lang = savedLang;
     } catch (_) {}
 
     document.querySelectorAll("[data-scale]").forEach(btn => {
@@ -2103,7 +2475,6 @@
       btn.addEventListener("click", () => applyContrastMode(btn.dataset.contrast));
     });
 
-    // Preferiti Comuni e Tratte
     function renderFavComuni() {
       const wrap = document.getElementById("favComuniWrap");
       const list = document.getElementById("favComuniList");
@@ -2118,7 +2489,7 @@
       list.innerHTML = validFavs.map(name => `
         <span class="fav-chip">
           <button type="button" class="fav-chip-open" data-open-fav-comune="${escapeHtml(name)}">${escapeHtml(name)}</button>
-          <button type="button" class="fav-chip-del" data-del-fav-comune="${escapeHtml(name)}" aria-label="Rimuovi ${escapeHtml(name)} dai preferiti">✕</button>
+          <button type="button" class="fav-chip-del" data-del-fav-comune="${escapeHtml(name)}" aria-label="${escapeHtml(name)}">✕</button>
         </span>
       `).join("");
     }
@@ -2127,10 +2498,8 @@
       const exists = state.favComuni.includes(name);
       if (exists) {
         state.favComuni = state.favComuni.filter(c => c !== name);
-        showToast(`${name} rimosso dai preferiti`);
       } else {
         state.favComuni = [name, ...state.favComuni].slice(0, 6);
-        showToast(`${name} salvato nei preferiti`);
       }
       writeJsonStorage(STORAGE_KEYS.favComuni, state.favComuni);
       renderFavComuni();
@@ -2165,7 +2534,7 @@
       list.innerHTML = state.favRoutes.map((rt, idx) => `
         <span class="fav-chip">
           <button type="button" class="fav-chip-open" data-open-fav-route="${idx}">${escapeHtml(rt.from)} → ${escapeHtml(rt.to)}</button>
-          <button type="button" class="fav-chip-del" data-del-fav-route="${idx}" aria-label="Rimuovi tratta preferita">✕</button>
+          <button type="button" class="fav-chip-del" data-del-fav-route="${idx}" aria-label="${escapeHtml(rt.from)}">✕</button>
         </span>
       `).join("");
     }
@@ -2175,10 +2544,8 @@
       const idx = state.favRoutes.findIndex(r => `${r.from.toLowerCase()}__${r.to.toLowerCase()}` === key);
       if (idx !== -1) {
         state.favRoutes.splice(idx, 1);
-        showToast("Tratta rimossa dai preferiti");
       } else {
         state.favRoutes = [{ from: fromVal, to: toVal }, ...state.favRoutes].slice(0, 5);
-        showToast("Tratta salvata nei preferiti");
       }
       writeJsonStorage(STORAGE_KEYS.favRoutes, state.favRoutes);
       renderFavRoutes();
@@ -2207,12 +2574,10 @@
           state.favRoutes.splice(Number(delBtn.dataset.delFavRoute), 1);
           writeJsonStorage(STORAGE_KEYS.favRoutes, state.favRoutes);
           renderFavRoutes();
-          showToast("Tratta rimossa dai preferiti");
         }
       });
     }
 
-    // Gestione tipo di giornata e festività automatica
     function syncDayModeUI() {
       document.querySelectorAll(".day-mode-btn").forEach(b => {
         b.setAttribute("aria-pressed", String(b.dataset.day === state.dayMode));
@@ -2220,7 +2585,7 @@
       const holidayBanner = document.getElementById("holidayAutoBanner");
       if (holidayBanner) {
         if (todayHolidayLabel) {
-          holidayBanner.innerHTML = `Oggi è <strong>${escapeHtml(todayHolidayLabel)}</strong>: selezionato in automatico l'orario <strong>Festivo</strong>.`;
+          holidayBanner.innerHTML = `<strong>${escapeHtml(todayHolidayLabel)}</strong> · <strong>${escapeHtml(t("dayFestivo"))}</strong>`;
           holidayBanner.classList.remove("hidden");
         } else {
           holidayBanner.classList.add("hidden");
@@ -2285,7 +2650,7 @@
       const arrivalsEl = document.getElementById("arrivalsContainer");
       const gpsNoticeEl = document.getElementById("gpsNotice");
 
-      if (stopLabel) stopLabel.textContent = "Seleziona un comune o fermata…";
+      if (stopLabel) stopLabel.textContent = t("stopPlaceholder");
       if (clearBtn) clearBtn.classList.add("hidden");
       if (filterInput) filterInput.value = "";
       if (dd) dd.classList.add("hidden");
@@ -2293,7 +2658,7 @@
       if (arrivalsEl) arrivalsEl.innerHTML = "";
       if (gpsNoticeEl) gpsNoticeEl.classList.add("hidden");
       renderStopOptions("");
-      if (notify) showToast("Comune selezionato cancellato");
+      if (notify) showToast(t("clearBtn"));
     }
 
     const clearSelectedStopBtn = document.getElementById("clearSelectedStopBtn");
@@ -2323,14 +2688,14 @@
       const headerBar = `
         <div class="selected-bar">
           <div style="font-size:0.86rem">
-            <strong>${escapeHtml(obj.comune)}</strong> <span class="linea-sub" style="display:inline">· ${(obj.linee || []).length} linee attive</span>
+            <strong>${escapeHtml(obj.comune)}</strong> <span class="linea-sub" style="display:inline">· ${(obj.linee || []).length}</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <button type="button" class="btn-fav ${isSaved ? "saved" : ""}" data-toggle-fav-comune="${escapeHtml(obj.comune)}">
-              <span>${isSaved ? "★ Salvato" : "☆ Salva preferito"}</span>
+              <span>${isSaved ? "★" : "☆"}</span>
             </button>
             <button type="button" class="btn-secondary" style="padding:7px 11px;min-height:40px" data-share-comune="${escapeHtml(obj.comune)}">
-              <span>Condividi</span>
+              <span>↗</span>
             </button>
           </div>
         </div>
@@ -2347,10 +2712,10 @@
               <span class="line-badge" style="background:${escapeHtml(ln.color || "#183A28")}">${escapeHtml(ln.badge)}</span>
               <div>
                 <div class="linea-title">${escapeHtml(ln.tratta)}</div>
-                <div class="linea-sub">Passaggio stimato alle <strong>${hh}:${mm}</strong> · Tocca per percorsi interni e fermate ›</div>
+                <div class="linea-sub"><strong>${hh}:${mm}</strong> · ${escapeHtml(ln.id)} ›</div>
               </div>
             </div>
-            <span class="eta-pill">⏱ tra ${waitMin} min</span>
+            <span class="eta-pill">⏱ ${waitMin} min</span>
           </button>
         `;
       }).join("");
@@ -2369,7 +2734,7 @@
         const shareBtn = e.target.closest("[data-share-comune]");
         if (shareBtn) {
           const c = shareBtn.dataset.shareComune;
-          shareOrCopy(`Muoviti Tuscia — ${c}`, `Linee e orari bus UDR 6 per ${c}`, { comune: c });
+          shareOrCopy(`Muoviti Tuscia — ${c}`, `UDR 6 · ${c}`, { comune: c });
           return;
         }
         const btn = e.target.closest("[data-arrival-line]");
@@ -2411,9 +2776,9 @@
       box.innerHTML = matches.map(c => `
         <button type="button" role="option" class="dropdown-item" data-pick-comune="${escapeHtml(c.comune)}">
           <span><strong>${escapeHtml(c.comune)}</strong> <span class="dropdown-sub">CAP ${escapeHtml(c.cap)}</span></span>
-          <span class="dropdown-sub">Linee: ${(c.linee || []).map(l => escapeHtml(l.badge)).join(", ")}</span>
+          <span class="dropdown-sub">${(c.linee || []).map(l => escapeHtml(l.badge)).join(", ")}</span>
         </button>
-      `).join("") || `<div class="dropdown-item"><span class="dropdown-sub">Nessun comune trovato</span></div>`;
+      `).join("") || `<div class="dropdown-item"><span class="dropdown-sub">—</span></div>`;
     }
 
     const stopOptionsContainer = document.getElementById("stopOptionsContainer");
@@ -2470,12 +2835,11 @@
       gpsNotice.classList.remove("hidden");
       gpsNotice.innerHTML = `
         <div><strong>${escapeHtml(reasonText)}</strong></div>
-        <div class="linea-sub" style="margin-top:4px">Scegli un comune della Tuscia qui sotto oppure usa il selettore:</div>
         <div class="quick-pills">
           ${quickList.map(name => `<button type="button" class="pill-btn" data-quick-comune="${escapeHtml(name)}">${escapeHtml(name)}</button>`).join("")}
         </div>
       `;
-      showToast("Posizione GPS non accessibile: usa i pulsanti o il selettore");
+      showToast(reasonText);
     }
 
     if (gpsNotice) {
@@ -2483,7 +2847,6 @@
         const btn = e.target.closest("[data-quick-comune]");
         if (!btn) return;
         renderArrivalsForComune(btn.dataset.quickComune);
-        showToast("Posizione impostata su " + btn.dataset.quickComune);
       });
     }
 
@@ -2491,18 +2854,18 @@
       gpsBtn.addEventListener("click", () => {
         const gpsBtnText = document.getElementById("gpsBtnText");
         if (state.isIframe) {
-          showQuickComuniFallback("In anteprima o pagina incorporata il GPS del browser è limitato.");
+          showQuickComuniFallback("GPS");
           return;
         }
         if (!navigator.geolocation) {
-          showQuickComuniFallback("Geolocalizzazione non supportata su questo dispositivo.");
+          showQuickComuniFallback("GPS");
           return;
         }
 
-        if (gpsBtnText) gpsBtnText.textContent = "Rilevamento posizione…";
+        if (gpsBtnText) gpsBtnText.textContent = "…";
         navigator.geolocation.getCurrentPosition(
           pos => {
-            if (gpsBtnText) gpsBtnText.textContent = "Usa la mia posizione (GPS)";
+            if (gpsBtnText) gpsBtnText.textContent = t("gpsBtn");
             if (gpsNotice) gpsNotice.classList.add("hidden");
             const { latitude, longitude } = pos.coords;
             let best = activeComuni[0];
@@ -2517,12 +2880,12 @@
             }
             if (best) {
               renderArrivalsForComune(best.comune, bestDist);
-              showToast(`Comune più vicino: ${best.comune} (${bestDist.toFixed(1)} km)`);
+              showToast(`${best.comune} (${bestDist.toFixed(1)} km)`);
             }
           },
           () => {
-            if (gpsBtnText) gpsBtnText.textContent = "Usa la mia posizione (GPS)";
-            showQuickComuniFallback("Permesso GPS negato o non disponibile.");
+            if (gpsBtnText) gpsBtnText.textContent = t("gpsBtn");
+            showQuickComuniFallback("GPS");
           },
           { enableHighAccuracy: true, timeout: 4500, maximumAge: 60000 }
         );
@@ -2573,13 +2936,13 @@
           const priority = mainPlace.startsWith(q) || lg.alias.some(a => a.startsWith(q)) ? 0.5 : 2.5;
           const parentComune = COMUNI_BY_NAME.get(lg.comune.toLowerCase());
           const lineBadges = parentComune
-            ? (parentComune.linee || []).filter(l => lg.lineIds.includes(l.id)).map(l => `Linea ${l.badge}`)
+            ? (parentComune.linee || []).filter(l => lg.lineIds.includes(l.id)).map(l => l.badge)
             : [];
           results.push({
             value: lg.label,
             title: lg.label,
-            badgeText: lg.rail ? "Stazione / Treno" : "Via / Fermata",
-            sub: `${lg.comune} · ${lineBadges.join(", ") || "Rete UDR 6"}`,
+            badgeText: lg.rail ? "FS" : lg.comune,
+            sub: `${lg.comune} · ${lineBadges.join(", ") || "UDR 6"}`,
             priority
           });
         }
@@ -2593,8 +2956,8 @@
         results.push({
           value: combinedLabel,
           title: combinedLabel,
-          badgeText: `Indirizzo · ${matchedComune.comune}`,
-          sub: `Linee attive: ${(matchedComune.linee || []).map(l => `Linea ${l.badge} · ${l.tratta}`).join(" | ")}`,
+          badgeText: matchedComune.comune,
+          sub: (matchedComune.linee || []).map(l => `${l.badge} · ${l.tratta}`).join(" | "),
           priority: 0.25
         });
       }
@@ -2609,7 +2972,7 @@
             value: c.comune,
             title: c.comune,
             badgeText: `CAP ${c.cap}`,
-            sub: (c.linee || []).map(l => `Linea ${l.badge} · ${l.tratta}`).join(" | "),
+            sub: (c.linee || []).map(l => `${l.badge} · ${l.tratta}`).join(" | "),
             priority: scoreComuneMatch(c, q)
           });
         }
@@ -2656,7 +3019,7 @@
     attachAutocomplete("toInput", "toSuggest");
 
     document.addEventListener("click", e => {
-      if (e.target.closest(".nav-tab-trigger")) return;
+      if (e.target.closest(".nav-btn")) return;
       if (!e.target.closest("#fromInput") && !e.target.closest("#fromSuggest")) {
         const el = document.getElementById("fromSuggest");
         if (el) el.classList.add("hidden");
@@ -2729,7 +3092,7 @@
     if (clearRouteBtn) {
       clearRouteBtn.addEventListener("click", () => {
         clearRouteSearch();
-        showToast("Ricerca percorso azzerata");
+        showToast(t("clearBtn"));
       });
     }
 
@@ -2841,7 +3204,7 @@
         if (shareBtn) {
           const f = shareBtn.dataset.shareRouteFrom;
           const t = shareBtn.dataset.shareRouteTo;
-          shareOrCopy(`Percorso ${f} → ${t} · Muoviti Tuscia`, `Soluzioni bus UDR 6 da ${f} a ${t}`, { da: f, a: t });
+          shareOrCopy(`${f} → ${t}`, `UDR 6 · ${f} → ${t}`, { da: f, a: t });
           return;
         }
         const btn = e.target.closest("[data-open-linea]");
@@ -2864,7 +3227,7 @@
         if (!resBox) return;
 
         if (!rawFrom || !rawTo) {
-          resBox.innerHTML = `<div class="notice-box">Inserisci sia la <strong>Partenza (Da)</strong> sia l'<strong>Arrivo (A)</strong> per calcolare il percorso.</div>`;
+          resBox.innerHTML = `<div class="notice-box">${escapeHtml(t("fromLabel"))} → ${escapeHtml(t("toLabel"))}</div>`;
           return;
         }
 
@@ -2872,7 +3235,7 @@
         const toLoc = resolveLocationLocal(rawTo);
 
         if (!fromLoc || !toLoc) {
-          resBox.innerHTML = `<div class="notice-box">Località non riconosciuta nella rete UDR 6. Prova con una via e un comune come <em>Via Roma Nepi</em>, <em>Civita Castellana</em> o <em>Borghetto Stazione</em>.</div>`;
+          resBox.innerHTML = `<div class="notice-box">${escapeHtml(t("routeSearchSub"))}</div>`;
           return;
         }
 
@@ -2880,7 +3243,7 @@
         const toComune = toLoc.comuneObj;
 
         if (fromLoc.displayName === toLoc.displayName && fromComune.comune === toComune.comune) {
-          resBox.innerHTML = `<div class="notice-box">Partenza e arrivo coincidono su <strong>${escapeHtml(fromLoc.displayName)}</strong>. Usa il riquadro laterale per i passaggi locali.</div>`;
+          resBox.innerHTML = `<div class="notice-box"><strong>${escapeHtml(fromLoc.displayName)}</strong></div>`;
           return;
         }
 
@@ -2895,10 +3258,10 @@
             <span style="font-size:0.84rem"><strong>${escapeHtml(fromLoc.displayName)}</strong> → <strong>${escapeHtml(toLoc.displayName)}</strong></span>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
               <button type="button" class="btn-fav ${routeSaved ? "saved" : ""}" data-save-route-from="${escapeHtml(fromLoc.displayName)}" data-save-route-to="${escapeHtml(toLoc.displayName)}">
-                <span>${routeSaved ? "★ Tratta salvata" : "☆ Salva tratta"}</span>
+                <span>${routeSaved ? "★" : "☆"}</span>
               </button>
               <button type="button" class="btn-secondary" style="padding:7px 11px;min-height:40px" data-share-route-from="${escapeHtml(fromLoc.displayName)}" data-share-route-to="${escapeHtml(toLoc.displayName)}">
-                <span>Condividi</span>
+                <span>↗</span>
               </button>
             </div>
           </div>
@@ -2906,10 +3269,10 @@
 
         const addressNotes = [];
         if (fromLoc.isFreeAddress && fromLoc.nearestStopLabel) {
-          addressNotes.push(`Partenza da <strong>${escapeHtml(fromLoc.displayName)}</strong> → riferimento: <strong>${escapeHtml(fromLoc.nearestStopLabel)}</strong>`);
+          addressNotes.push(`<strong>${escapeHtml(fromLoc.displayName)}</strong> → <strong>${escapeHtml(fromLoc.nearestStopLabel)}</strong>`);
         }
         if (toLoc.isFreeAddress && toLoc.nearestStopLabel) {
-          addressNotes.push(`Arrivo verso <strong>${escapeHtml(toLoc.displayName)}</strong> → riferimento: <strong>${escapeHtml(toLoc.nearestStopLabel)}</strong>`);
+          addressNotes.push(`<strong>${escapeHtml(toLoc.displayName)}</strong> → <strong>${escapeHtml(toLoc.nearestStopLabel)}</strong>`);
         }
         if (fromLoc.railNote) addressNotes.push(`🚆 ${escapeHtml(fromLoc.railNote)}`);
         if (toLoc.railNote) addressNotes.push(`🚆 ${escapeHtml(toLoc.railNote)}`);
@@ -2952,32 +3315,32 @@
                     <span class="line-badge" style="background:${escapeHtml(ln.color || "#183A28")}">${escapeHtml(ln.badge)}</span>
                     <div>
                       <div class="linea-title">${escapeHtml(fromLoc.displayName)} → ${escapeHtml(toLoc.displayName)}</div>
-                      <div class="linea-sub">Linea ${escapeHtml(ln.badge)} (${escapeHtml(ln.tratta)}) · ${escapeHtml(ln.corse)} corse/giorno</div>
+                      <div class="linea-sub">${escapeHtml(ln.badge)} · ${escapeHtml(ln.tratta)} · ${escapeHtml(ln.corse)}</div>
                     </div>
                   </div>
-                  <span class="eta-pill">✓ Diretto · ~${estMins} min</span>
+                  <span class="eta-pill">✓ ~${estMins} min</span>
                 </div>
 
                 <div class="route-steps">
                   <div class="route-step">
-                    <strong>Partenza: ${escapeHtml(fromLoc.displayName)}</strong> (${escapeHtml(fromComune.cap)})
-                    <div class="linea-sub">Fermata/polo di riferimento: <strong>${escapeHtml(fromLoc.nearestStopLabel || fromComune.comune)}</strong> · Linea ${escapeHtml(ln.badge)}</div>
+                    <strong>${escapeHtml(fromLoc.displayName)}</strong> (${escapeHtml(fromComune.cap)})
+                    <div class="linea-sub">${escapeHtml(fromLoc.nearestStopLabel || fromComune.comune)} · ${escapeHtml(ln.badge)}</div>
                   </div>
                   ${tappe.length > 2 ? `
                     <div class="route-step transfer">
-                      <span class="linea-sub">Passa per: <strong>${tappe.slice(1, -1).map(escapeHtml).join(" → ")}</strong></span>
+                      <span class="linea-sub"><strong>${tappe.slice(1, -1).map(escapeHtml).join(" → ")}</strong></span>
                     </div>
                   ` : ""}
                   <div class="route-step">
-                    <strong>Arrivo: ${escapeHtml(toLoc.displayName)}</strong> (${escapeHtml(toComune.cap)})
-                    <div class="linea-sub">Fermata/polo di riferimento: <strong>${escapeHtml(toLoc.nearestStopLabel || toComune.comune)}</strong> · ~${distKm.toFixed(1)} km</div>
+                    <strong>${escapeHtml(toLoc.displayName)}</strong> (${escapeHtml(toComune.cap)})
+                    <div class="linea-sub">${escapeHtml(toLoc.nearestStopLabel || toComune.comune)} · ~${distKm.toFixed(1)} km</div>
                   </div>
                 </div>
 
                 ${addressNoteHtml}
 
                 <div style="margin-top:12px;display:flex;justify-content:flex-end">
-                  <button type="button" class="btn-secondary" data-open-linea="${escapeHtml(ln.id)}" data-open-comune="${escapeHtml(fromComune.comune)}">Vedi percorsi e fermate Linea ${escapeHtml(ln.badge)}</button>
+                  <button type="button" class="btn-secondary" data-open-linea="${escapeHtml(ln.id)}" data-open-comune="${escapeHtml(fromComune.comune)}">${escapeHtml(ln.badge)} ›</button>
                 </div>
               </div>
             `;
@@ -3018,43 +3381,42 @@
                     <span class="line-badge" style="background:${escapeHtml(opt.l2.color || "#183A28")}">${escapeHtml(opt.l2.badge)}</span>
                     <div>
                       <div class="linea-title">${escapeHtml(fromLoc.displayName)} → ${escapeHtml(toLoc.displayName)}</div>
-                      <div class="linea-sub">Cambio a <strong>${escapeHtml(opt.hub.comune)}</strong></div>
+                      <div class="linea-sub"><strong>${escapeHtml(opt.hub.comune)}</strong></div>
                     </div>
                   </div>
-                  <span class="transfer-pill">⇄ 1 cambio · ~${estMins + 12} min</span>
+                  <span class="transfer-pill">⇄ ~${estMins + 12} min</span>
                 </div>
 
                 <div class="route-steps">
                   <div class="route-step">
-                    <strong>1. Parti da ${escapeHtml(fromLoc.displayName)}</strong> con <strong>Linea ${escapeHtml(opt.l1.badge)}</strong>
-                    <div class="linea-sub">Fermata/polo più vicino: <strong>${escapeHtml(fromLoc.nearestStopLabel || fromComune.comune)}</strong> · ${escapeHtml(opt.l1.tratta)}</div>
+                    <strong>${escapeHtml(fromLoc.displayName)}</strong> · <strong>${escapeHtml(opt.l1.badge)}</strong>
+                    <div class="linea-sub">${escapeHtml(fromLoc.nearestStopLabel || fromComune.comune)} · ${escapeHtml(opt.l1.tratta)}</div>
                   </div>
                   <div class="route-step transfer">
-                    <strong>2. Cambio bus a ${escapeHtml(opt.hub.comune)}</strong> (${escapeHtml(opt.hub.cap)})
-                    <div class="linea-sub">Coincidenza con Linea ${escapeHtml(opt.l2.badge)}</div>
+                    <strong>${escapeHtml(opt.hub.comune)}</strong> (${escapeHtml(opt.hub.cap)})
+                    <div class="linea-sub">${escapeHtml(opt.l1.badge)} → ${escapeHtml(opt.l2.badge)}</div>
                   </div>
                   <div class="route-step">
-                    <strong>3. Arrivo a ${escapeHtml(toLoc.displayName)}</strong> con <strong>Linea ${escapeHtml(opt.l2.badge)}</strong>
-                    <div class="linea-sub">Fermata/polo più vicino: <strong>${escapeHtml(toLoc.nearestStopLabel || toComune.comune)}</strong> · ${escapeHtml(opt.l2.tratta)}</div>
+                    <strong>${escapeHtml(toLoc.displayName)}</strong> · <strong>${escapeHtml(opt.l2.badge)}</strong>
+                    <div class="linea-sub">${escapeHtml(toLoc.nearestStopLabel || toComune.comune)} · ${escapeHtml(opt.l2.tratta)}</div>
                   </div>
                 </div>
 
                 ${addressNoteHtml}
 
                 <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
-                  <button type="button" class="btn-secondary" data-open-linea="${escapeHtml(opt.l1.id)}" data-open-comune="${escapeHtml(fromComune.comune)}">Orari Linea ${escapeHtml(opt.l1.badge)}</button>
-                  <button type="button" class="btn-secondary" data-open-linea="${escapeHtml(opt.l2.id)}" data-open-comune="${escapeHtml(opt.hub.comune)}">Orari Linea ${escapeHtml(opt.l2.badge)}</button>
+                  <button type="button" class="btn-secondary" data-open-linea="${escapeHtml(opt.l1.id)}" data-open-comune="${escapeHtml(fromComune.comune)}">${escapeHtml(opt.l1.badge)} ›</button>
+                  <button type="button" class="btn-secondary" data-open-linea="${escapeHtml(opt.l2.id)}" data-open-comune="${escapeHtml(opt.hub.comune)}">${escapeHtml(opt.l2.badge)} ›</button>
                 </div>
               </div>
             `).join("");
           } else {
             resBox.innerHTML = routeToolsBar + `
               <div class="notice-box">
-                <strong>Nessun collegamento diretto o con 1 cambio UDR 6 trovato tra ${escapeHtml(fromLoc.displayName)} e ${escapeHtml(toLoc.displayName)}.</strong>
+                <strong>${escapeHtml(fromLoc.displayName)} → ${escapeHtml(toLoc.displayName)}</strong>
                 <div class="linea-sub" style="margin-top:6px">
-                  Linee da <strong>${escapeHtml(fromComune.comune)}</strong>: ${(fromComune.linee || []).map(l => `Linea ${escapeHtml(l.badge)} (${escapeHtml(l.tratta)})`).join(", ")}.<br/>
-                  Linee per <strong>${escapeHtml(toComune.comune)}</strong>: ${(toComune.linee || []).map(l => `Linea ${escapeHtml(l.badge)} (${escapeHtml(l.tratta)})`).join(", ")}.<br/>
-                  Per tratte interprovinciali lunghe verifica anche l'integrazione regionale Cotral (biglietto UDR-Cotral € 2,10).
+                  <strong>${escapeHtml(fromComune.comune)}</strong>: ${(fromComune.linee || []).map(l => `${escapeHtml(l.badge)} (${escapeHtml(l.tratta)})`).join(", ")}.<br/>
+                  <strong>${escapeHtml(toComune.comune)}</strong>: ${(toComune.linee || []).map(l => `${escapeHtml(l.badge)} (${escapeHtml(l.tratta)})`).join(", ")}.
                 </div>
                 ${addressNoteHtml}
               </div>
@@ -3068,12 +3430,12 @@
       const dLat = 0.014;
       const dLng = 0.018;
       return [
-        { name: `${centerPt.name} · Centro`, lat: centerPt.lat, lng: centerPt.lng },
-        { name: `${centerPt.name} · Nord`, lat: centerPt.lat + dLat, lng: centerPt.lng - dLng * 0.4 },
-        { name: `${centerPt.name} · Est`, lat: centerPt.lat + dLat * 0.2, lng: centerPt.lng + dLng },
-        { name: `${centerPt.name} · Sud`, lat: centerPt.lat - dLat, lng: centerPt.lng + dLng * 0.3 },
-        { name: `${centerPt.name} · Ovest`, lat: centerPt.lat - dLat * 0.2, lng: centerPt.lng - dLng },
-        { name: `${centerPt.name} · Centro`, lat: centerPt.lat, lng: centerPt.lng }
+        { name: `${centerPt.name}`, lat: centerPt.lat, lng: centerPt.lng },
+        { name: `${centerPt.name} N`, lat: centerPt.lat + dLat, lng: centerPt.lng - dLng * 0.4 },
+        { name: `${centerPt.name} E`, lat: centerPt.lat + dLat * 0.2, lng: centerPt.lng + dLng },
+        { name: `${centerPt.name} S`, lat: centerPt.lat - dLat, lng: centerPt.lng + dLng * 0.3 },
+        { name: `${centerPt.name} O`, lat: centerPt.lat - dLat * 0.2, lng: centerPt.lng - dLng },
+        { name: `${centerPt.name}`, lat: centerPt.lat, lng: centerPt.lng }
       ];
     }
 
@@ -3112,7 +3474,7 @@
       try {
         leafletLib = await loadLeafletOnce();
       } catch (_) {
-        if (statusEl) statusEl.textContent = "Mappa offline";
+        if (statusEl) statusEl.textContent = "Offline";
         return;
       }
 
@@ -3172,7 +3534,7 @@
       activeMapBounds = initialBounds;
       map.fitBounds(initialBounds);
       activeLineMap = map;
-      if (statusEl) statusEl.textContent = "Calcolo tracciato stradale…";
+      if (statusEl) statusEl.textContent = "…";
       setTimeout(() => map.invalidateSize(), 80);
 
       const roadLatLngs = await fetchRoadGeometry(effectivePoints);
@@ -3181,9 +3543,9 @@
         const roadBounds = leafletLib.latLngBounds(roadLatLngs).pad(0.14);
         activeMapBounds = roadBounds;
         map.fitBounds(roadBounds);
-        if (statusEl) statusEl.textContent = "Tracciato stradale attivo";
+        if (statusEl) statusEl.textContent = "OSRM / Esri";
       } else if (activeLineMap === map && statusEl) {
-        statusEl.textContent = isSinglePoint ? "Circuito urbano" : "Collegamento tra tappe";
+        statusEl.textContent = "Esri";
       }
     }
 
@@ -3201,13 +3563,13 @@
                 const startCapolinea = comuniObjs.length ? comuniObjs[0].comune : lineaObj.tratta;
                 const endCapolinea = comuniObjs.length > 1 ? comuniObjs[comuniObjs.length - 1].comune : startCapolinea;
                 const titleRoute = startCapolinea === endCapolinea
-                  ? `da ${startCapolinea} a ${startCapolinea} (circolare / locale)`
-                  : `da ${startCapolinea} a ${endCapolinea} (e ritorno)`;
+                  ? `${startCapolinea} – ${startCapolinea}`
+                  : `${startCapolinea} – ${endCapolinea}`;
                 return [{
-                  gruppo: `${String(startCapolinea || "").toUpperCase()} / CAPOLINEA`,
+                  gruppo: String(startCapolinea || "").toUpperCase(),
                   code: "A",
                   titolo: titleRoute,
-                  note: `Percorso principale · ${corseBase} corse in totale, ${corseDay} nel giorno${kmInfo}`,
+                  note: `${corseBase} / ${corseDay}${kmInfo}`,
                   principale: true
                 }];
               })());
@@ -3216,14 +3578,14 @@
         ? lineaObj.fermate
         : (Array.isArray(builtIn.fermate) && builtIn.fermate.length
             ? builtIn.fermate
-            : comuniObjs.map((c, idx) => ({
-                fermata: idx === 0 || idx === comuniObjs.length - 1 ? `${c.comune} (Capolinea / Centro)` : `${c.comune} (Fermata principale)`,
+            : comuniObjs.map(c => ({
+                fermata: c.comune,
                 comune: c.comune,
                 lat: c.lat,
                 lng: c.lng,
                 orari: Array.isArray(lineaObj.orari) && lineaObj.orari.length
                   ? lineaObj.orari.slice(0, 3)
-                  : [`${corseDay} corse`]
+                  : [`${corseDay}`]
               })));
 
       const colonneOrari = Array.isArray(lineaObj.colonneOrari) && lineaObj.colonneOrari.length
@@ -3232,7 +3594,7 @@
             ? builtIn.colonneOrari
             : (fermate[0] && Array.isArray(fermate[0].orari) && fermate[0].orari.length > 1
                 ? fermate[0].orari.map((_, i) => String(i + 1))
-                : ["Corse / Orari"]));
+                : ["#"]));
 
       return { percorsi, fermate, colonneOrari };
     }
@@ -3241,7 +3603,7 @@
       const groups = [];
       const byGroup = new Map();
       percorsi.forEach(p => {
-        const g = p.gruppo || "PERCORSI E VARIANTI DELLA LINEA";
+        const g = p.gruppo || "UDR 6";
         if (!byGroup.has(g)) {
           byGroup.set(g, []);
           groups.push(g);
@@ -3274,7 +3636,7 @@
           <table class="timetable-table">
             <thead>
               <tr>
-                <th>Fermata</th>
+                <th>·</th>
                 ${colonneOrari.map(col => `<th class="time-col">${escapeHtml(col)}</th>`).join("")}
               </tr>
             </thead>
@@ -3324,7 +3686,7 @@
       const variantsHtml = renderLineVariantsHtml(percorsi);
       const timetableHtml = renderStopsTimetableHtml(fermate, colonneOrari);
       const accessNote = lineaObj.accessibilita
-        ? `<div class="notice-box" style="margin-top:8px">♿ <strong>Accessibilità:</strong> ${escapeHtml(lineaObj.accessibilita)}</div>`
+        ? `<div class="notice-box" style="margin-top:8px">♿ ${escapeHtml(lineaObj.accessibilita)}</div>`
         : "";
 
       box.innerHTML = `
@@ -3333,12 +3695,12 @@
             <span class="line-badge" style="background:${escapeHtml(lineaObj.color || "#183A28")}">${escapeHtml(lineaObj.badge)}</span>
             <div>
               <h3 class="card-title" style="margin:0;font-size:1.08rem">${escapeHtml(lineaObj.tratta)}</h3>
-              <div class="linea-sub">${comuniCollegati.map(escapeHtml).join(" · ")} · Codice ${escapeHtml(lineaObj.id)}</div>
+              <div class="linea-sub">${comuniCollegati.map(escapeHtml).join(" · ")} · ${escapeHtml(lineaObj.id)}</div>
             </div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button type="button" id="shareLineBtn" class="btn-secondary">Condividi linea</button>
-            <button type="button" id="closeDetailBtn" class="btn-secondary">Chiudi</button>
+            <button type="button" id="shareLineBtn" class="btn-secondary">↗</button>
+            <button type="button" id="closeDetailBtn" class="btn-secondary">✕</button>
           </div>
         </div>
 
@@ -3347,30 +3709,21 @@
         <div class="map-box">
           <div class="map-box-header">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-              <span>Mappa Esri &amp; tracciato · Linea ${escapeHtml(lineaObj.badge)}</span>
-              <span id="mapStatusTag" class="map-status-tag">Caricamento…</span>
+              <span>${escapeHtml(lineaObj.badge)}</span>
+              <span id="mapStatusTag" class="map-status-tag">…</span>
             </div>
             <div class="map-toolbar">
-              <button type="button" id="recenterMapBtn" class="btn-ghost-clear" style="background:var(--surface)">Ricentra</button>
+              <button type="button" id="recenterMapBtn" class="btn-ghost-clear" style="background:var(--surface)">⌖</button>
               <a href="${astralUrl}" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:6px 10px;font-size:0.8rem">
-                Scheda su udr6.astralspa.it ↗
+                udr6.astralspa.it ↗
               </a>
             </div>
           </div>
-          <div id="lineLeafletMap" class="leaflet-map-canvas" aria-label="Mappa del percorso della Linea ${escapeHtml(lineaObj.badge)}"></div>
+          <div id="lineLeafletMap" class="leaflet-map-canvas" aria-label="${escapeHtml(lineaObj.badge)}"></div>
         </div>
 
         ${variantsHtml}
-
-        <div class="variants-section-title">Fermate e orari del percorso</div>
         ${timetableHtml}
-
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-          <a href="${astralUrl}" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-            Apri su udr6.astralspa.it ↗
-          </a>
-          <button type="button" id="remindLineBtn" class="btn-secondary">Imposta promemoria</button>
-        </div>
       `;
       box.classList.remove("hidden");
       box.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -3380,11 +3733,7 @@
       const shareLineBtn = document.getElementById("shareLineBtn");
       if (shareLineBtn) {
         shareLineBtn.addEventListener("click", () => {
-          shareOrCopy(
-            `Linea ${lineaObj.badge} (${lineaObj.tratta}) · Muoviti Tuscia`,
-            `Fermate e orari Linea ${lineaObj.badge}: ${lineaObj.tratta}`,
-            { linea: lineaObj.id }
-          );
+          shareOrCopy(`${lineaObj.badge} · ${lineaObj.tratta}`, `${lineaObj.id}`, { linea: lineaObj.id });
         });
       }
 
@@ -3406,13 +3755,6 @@
           }
           activeMapBounds = null;
           box.classList.add("hidden");
-        });
-      }
-
-      const remindBtn = document.getElementById("remindLineBtn");
-      if (remindBtn) {
-        remindBtn.addEventListener("click", () => {
-          showToast(`Promemoria impostato per Linea ${lineaObj.badge} (${lineaObj.tratta})`);
         });
       }
     }
@@ -3461,9 +3803,7 @@
               ? l.percorsi.length
               : (internal && Array.isArray(internal.percorsi) ? internal.percorsi.length : 1);
             const kmTxt = l.kmMax ? ` · ${l.kmMax}` : "";
-            const subInfo = variantiCount > 1
-              ? `${corseGiorno} corse · ${variantiCount} percorsi/varianti${kmTxt}`
-              : `${corseGiorno} corse · Percorso A${kmTxt}`;
+            const subInfo = `${corseGiorno} · ${variantiCount}${kmTxt}`;
             return `
               <button type="button" class="linea-row" data-line-id="${escapeHtml(l.id)}" data-comune-name="${escapeHtml(c.comune)}">
                 <div class="linea-main">
@@ -3478,7 +3818,7 @@
             `;
           }).join("")}
         </div>
-      `).join("") || `<div class="card"><p class="card-sub" style="margin:0">Nessun comune o linea corrispondente a "<strong>${escapeHtml(state.lineQuery)}</strong>".</p></div>`;
+      `).join("") || `<div class="card"><p class="card-sub" style="margin:0"><strong>${escapeHtml(state.lineQuery)}</strong></p></div>`;
     }
 
     const comuniLinesContainer = document.getElementById("comuniLinesContainer");
@@ -3516,7 +3856,7 @@
         state.lineQuery = "";
         if (lineSearchInput) lineSearchInput.value = "";
         renderComuniLines();
-        showToast("Filtro linee cancellato");
+        showToast(t("clearBtn"));
       });
     }
 
@@ -3564,9 +3904,7 @@
             }
           }
         }
-      } catch (_) {
-        // Fallback silenzioso sui dati integrati o cache offline
-      }
+      } catch (_) {}
     }
 
     function applyUrlDeepLinks() {
@@ -3601,7 +3939,6 @@
       } catch (_) {}
     }
 
-    // Stato rete online/offline
     function updateOfflineBanner() {
       const banner = document.getElementById("offlineBanner");
       if (!banner) return;
@@ -3611,7 +3948,6 @@
     window.addEventListener("offline", updateOfflineBanner);
     updateOfflineBanner();
 
-    // Prompt installazione PWA
     let deferredInstallPrompt = null;
     const installAppBtn = document.getElementById("installAppBtn");
     window.addEventListener("beforeinstallprompt", e => {
@@ -3646,7 +3982,7 @@
       activeMapBounds = null;
       const detailBox = document.getElementById("lineDetailBox");
       if (detailBox) detailBox.classList.add("hidden");
-      syncDayModeUI();
+      applyLanguage(state.lang);
       renderFavComuni();
       renderFavRoutes();
       renderComuniLines();
