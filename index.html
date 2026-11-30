@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#183A28" />
   <title>Muoviti Tuscia — UDR 6 · Astral S.p.A. &amp; T Mobility srl</title>
-  <meta name="description" content="Webapp accessibile per la mobilità della UDR 6 Tuscia (Astral S.p.A. / T Mobility srl): percorsi, comuni e linee, biglietti e abbonamenti Metrebus Plus." />
+  <meta name="description" content="Webapp accessibile per la mobilità della UDR 6 Tuscia (Astral S.p.A. / T Mobility srl): fermate, prossime corse, percorsi, comuni e linee, biglietti e abbonamenti Metrebus Plus." />
   <meta property="og:title" content="Muoviti Tuscia — UDR 6 Tuscia" />
-  <meta property="og:description" content="Percorsi, comuni e linee ufficiali, biglietti e abbonamenti Metrebus Plus per la rete UDR 6 Tuscia." />
+  <meta property="og:description" content="Fermate, prossime corse, percorsi, comuni e linee ufficiali, biglietti e abbonamenti Metrebus Plus per la rete UDR 6 Tuscia." />
   <meta property="og:type" content="website" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E85D1A'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23FFFFFF' font-family='system-ui,sans-serif' font-size='26' font-weight='800'%3EMT%3C/text%3E%3C/svg%3E" />
@@ -21,6 +21,9 @@
       --surface-warm: #FFF8EA;
       --forest: #183A28;
       --forest-2: #234E37;
+      --forest-deep: #0E3B25;
+      --forest-card: #164A30;
+      --forest-lime: #B7E887;
       --accent: #E85D1A;
       --accent-dark: #C2470D;
       --accent-soft: #FFF0E8;
@@ -48,6 +51,9 @@
       --surface-warm: #2A2419;
       --forest: #1F4D36;
       --forest-2: #2A6346;
+      --forest-deep: #0B281A;
+      --forest-card: #133926;
+      --forest-lime: #B7E887;
       --accent: #F06A28;
       --accent-dark: #FF874D;
       --accent-soft: #2E231D;
@@ -71,6 +77,8 @@
       --surface-warm: #FFFDE7;
       --forest: #0B1F14;
       --forest-2: #123322;
+      --forest-deep: #061A10;
+      --forest-card: #0F2E1E;
       --accent: #B83800;
       --accent-dark: #8F2A00;
       --text: #000000;
@@ -512,6 +520,363 @@
       background: var(--surface-soft);
     }
 
+    /* SCHEDA FERMATA (Stile MuoviLazio / Stop Board) */
+    .stop-board-wrap {
+      margin-top: 14px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .stop-board-head {
+      padding: 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stop-kicker-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .stop-pin-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--ok-bg);
+      color: var(--ok);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .stop-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ok);
+    }
+
+    .stop-hero-name {
+      margin: 0;
+      font-size: 1.48rem;
+      line-height: 1.12;
+      font-weight: 900;
+      color: var(--forest);
+      letter-spacing: -0.02em;
+    }
+
+    body.dark-mode .stop-hero-name {
+      color: #F2F5F3;
+    }
+
+    .stop-meta-line {
+      margin: 5px 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .stop-action-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stop-action-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 54px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .stop-action-btn.primary-action {
+      background: var(--forest-2);
+      color: #FFFFFF;
+      border-color: var(--forest-2);
+    }
+
+    .stop-action-btn.saved-action {
+      background: var(--forest);
+      color: #FFFFFF;
+      border-color: var(--forest);
+    }
+
+    .departures-panel {
+      background: var(--forest-deep);
+      color: #FFFFFF;
+      padding: 15px;
+    }
+
+    .departures-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--forest-lime);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .dir-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .dir-chip {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      color: #E3F0E8;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .dir-chip[aria-pressed="true"] {
+      background: var(--forest-lime);
+      color: #0B2618;
+      border-color: var(--forest-lime);
+      font-weight: 800;
+    }
+
+    .dep-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .dep-row {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--forest-card);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 12px 13px;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .dep-row:hover {
+      border-color: var(--forest-lime);
+      background: #1B593A;
+    }
+
+    .dep-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .dep-code-pill {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .dep-dest {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+
+    .dep-sub {
+      font-size: 0.78rem;
+      color: var(--forest-lime);
+      margin-top: 2px;
+    }
+
+    .dep-days {
+      font-size: 0.74rem;
+      color: #C7DCD0;
+      margin-top: 1px;
+    }
+
+    .dep-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .dep-time-box {
+      display: inline-block;
+      background: #FFFFFF;
+      color: #0E3B25;
+      font-weight: 900;
+      font-size: 0.96rem;
+      font-variant-numeric: tabular-nums;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .dep-eta {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #E3F0E8;
+      margin-top: 4px;
+    }
+
+    .dep-next {
+      display: block;
+      font-size: 0.72rem;
+      color: #A7C7B6;
+    }
+
+    .departures-footnote {
+      margin: 10px 0 0;
+      font-size: 0.74rem;
+      color: #B4CFC0;
+    }
+
+    /* TIMELINE VERTICALE CORSA (Tutte le fermate della corsa) */
+    .trip-timeline {
+      margin: 14px 0 4px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .trip-stop-item {
+      position: relative;
+      padding: 0 0 14px 28px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .trip-stop-item:last-child {
+      padding-bottom: 2px;
+    }
+
+    .trip-stop-item::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 14px;
+      bottom: -4px;
+      width: 2.5px;
+      background: var(--border);
+    }
+
+    .trip-stop-item.passed::before {
+      background: var(--ok);
+    }
+
+    .trip-stop-item:last-child::before {
+      display: none;
+    }
+
+    .trip-dot {
+      position: absolute;
+      left: 2px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2.5px solid var(--muted);
+    }
+
+    .trip-stop-item.passed .trip-dot {
+      background: #A9C7B7;
+      border-color: #A9C7B7;
+    }
+
+    .trip-stop-item.current .trip-dot {
+      left: -1px;
+      top: 2px;
+      width: 18px;
+      height: 18px;
+      background: var(--ok);
+      border: 3px solid var(--ok-bg);
+      box-shadow: 0 0 0 2px var(--ok);
+    }
+
+    .trip-stop-item.terminal .trip-dot {
+      background: var(--forest);
+      border-color: var(--forest);
+    }
+
+    .trip-stop-name {
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .trip-stop-item.passed .trip-stop-name {
+      color: var(--muted);
+    }
+
+    .trip-stop-item.current .trip-stop-name,
+    .trip-stop-item.terminal .trip-stop-name {
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .trip-stop-sub {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .trip-stop-time {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .trip-stop-item.passed .trip-stop-time {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .trip-live-banner {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid rgba(20, 108, 62, 0.3);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
     .fav-strip {
       margin-top: 12px;
       padding-top: 10px;
@@ -731,7 +1096,7 @@
       background: var(--surface);
       border: 1.5px solid var(--forest);
       border-radius: 14px;
-      max-height: 260px;
+      max-height: 280px;
       overflow-y: auto;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
     }
@@ -1133,7 +1498,7 @@
       color: var(--accent-dark);
     }
 
-    .report-modal-backdrop {
+    .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(11, 31, 20, 0.65);
@@ -1144,28 +1509,28 @@
       padding: 16px;
     }
 
-    .report-modal {
+    .modal-dialog {
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       background: var(--surface);
       color: var(--text);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 18px;
       box-shadow: 0 14px 38px rgba(0, 0, 0, 0.28);
-      max-height: 90vh;
+      max-height: 88vh;
       overflow-y: auto;
     }
 
-    .report-modal-head {
+    .modal-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 8px;
     }
 
-    .report-actions {
+    .modal-actions {
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1183,7 +1548,7 @@
       border-radius: 999px;
       font-size: 0.86rem;
       font-weight: 700;
-      z-index: 120;
+      z-index: 165;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
       max-width: 92vw;
       text-align: center;
@@ -1337,7 +1702,7 @@
         <section id="view-percorsi" role="tabpanel" aria-labelledby="tab-percorsi">
           <div class="card">
             <h2 id="whereTitle" class="card-title">Dove sei? Muoviti nella Tuscia!</h2>
-            <p id="whereSub" class="card-sub">Attiva il GPS oppure scegli un comune/fermata della rete UDR 6. Tocca una linea per vederne percorsi interni, fermate e mappa.</p>
+            <p id="whereSub" class="card-sub">Attiva il GPS oppure scegli un comune o una fermata della rete UDR 6. Tocca una corsa per vederne tutte le fermate e gli orari.</p>
 
             <button type="button" id="gpsBtn" class="btn-primary">
               <svg class="svg-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -1354,30 +1719,30 @@
 
             <div class="selector-row">
               <button type="button" id="stopSelectorTrigger" class="select-trigger" aria-expanded="false" aria-controls="stopDropdown">
-                <span id="stopSelectorLabel">Seleziona un comune o fermata…</span>
+                <span id="stopSelectorLabel">Seleziona un comune o una fermata (es. Via Roma Nepi)…</span>
                 <svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </button>
-              <button type="button" id="clearSelectedStopBtn" class="clear-stop-btn hidden" title="Cancella comune selezionato" aria-label="Cancella comune selezionato">
+              <button type="button" id="clearSelectedStopBtn" class="clear-stop-btn hidden" title="Cancella selezione" aria-label="Cancella selezione">
                 <span id="clearStopBtnText">✕ Cancella</span>
               </button>
             </div>
 
             <div id="stopDropdown" class="dropdown-list hidden">
               <div style="padding:8px;position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--border);display:flex;gap:6px;align-items:center">
-                <input type="search" id="stopFilterInput" class="input-box" placeholder="Filtra per comune, CAP o linea…" aria-label="Filtra per comune, CAP o linea" />
+                <input type="search" id="stopFilterInput" class="input-box" placeholder="Scrivi via, fermata, comune o linea (es. Via Roma Nepi)…" aria-label="Scrivi via, fermata, comune o linea" />
                 <button type="button" id="clearStopFilterBtn" class="btn-ghost-clear" title="Cancella filtro">Cancella</button>
               </div>
-              <div id="stopOptionsContainer" role="listbox" aria-label="Elenco comuni"></div>
+              <div id="stopOptionsContainer" role="listbox" aria-label="Elenco fermate e comuni"></div>
             </div>
 
             <div id="favComuniWrap" class="fav-strip hidden">
-              <span id="favComuniLabel" class="fav-strip-label">★ Comuni preferiti salvati</span>
+              <span id="favComuniLabel" class="fav-strip-label">★ Fermate e comuni preferiti</span>
               <div id="favComuniList" class="fav-chips"></div>
             </div>
 
-            <div id="arrivalsContainer" class="arrivals-list" aria-live="polite"></div>
+            <div id="arrivalsContainer" aria-live="polite"></div>
           </div>
 
           <div class="card">
@@ -1385,11 +1750,11 @@
               <h2 id="routeSearchTitle" class="card-title" style="margin:0">Cerca percorso (Da → A)</h2>
               <button type="button" id="clearRouteBtn" class="btn-ghost-clear">Cancella ricerca</button>
             </div>
-            <p id="routeSearchSub" class="card-sub">Cerca per Via + Paese (es. Via Roma Nepi), Comune, Stazione o Fermata: individua la linea e il punto di riferimento più vicino.</p>
+            <p id="routeSearchSub" class="card-sub">Cerca per Via + Paese (es. Via Roma Nepi), Comune, Stazione o Fermata: individua la fermata più vicina e le corse dirette.</p>
 
             <div style="margin-bottom:10px">
               <label for="fromInput" id="fromLabel" class="field-label">Partenza (Da)</label>
-              <input type="text" id="fromInput" class="input-box" placeholder="Es. Via Roma Nepi, Civita Castellana, Sutri…" autocomplete="off" aria-autocomplete="list" aria-controls="fromSuggest" />
+              <input type="text" id="fromInput" class="input-box" placeholder="Es. Via Roma Via Menghini, Via Roma Nepi, Sutri…" autocomplete="off" aria-autocomplete="list" aria-controls="fromSuggest" />
               <div id="fromSuggest" class="dropdown-list hidden" role="listbox" aria-label="Suggerimenti partenza"></div>
             </div>
 
@@ -1405,7 +1770,7 @@
 
             <div style="margin-bottom:12px">
               <label for="toInput" id="toLabel" class="field-label">Arrivo (A)</label>
-              <input type="text" id="toInput" class="input-box" placeholder="Es. Borghetto Stazione, Stazione di Cesano, Ronciglione…" autocomplete="off" aria-autocomplete="list" aria-controls="toSuggest" />
+              <input type="text" id="toInput" class="input-box" placeholder="Es. Piazza Bottata, Stazione di Cesano, Ronciglione…" autocomplete="off" aria-autocomplete="list" aria-controls="toSuggest" />
               <div id="toSuggest" class="dropdown-list hidden" role="listbox" aria-label="Suggerimenti arrivo"></div>
             </div>
 
@@ -1600,10 +1965,32 @@
     </div>
   </main>
 
+  <!-- MODALE TUTTE LE FERMATE DELLA CORSA (Dettaglio orario per fermata) -->
+  <div id="tripModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tripModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h2 id="tripModalTitle" class="card-title" style="margin:0;font-size:1.15rem">Tutte le fermate della corsa</h2>
+          <div id="tripModalSubtitle" class="linea-sub" style="margin-top:2px"></div>
+        </div>
+        <button type="button" id="closeTripModalBtn" class="btn-ghost-clear" aria-label="Chiudi">✕</button>
+      </div>
+
+      <div id="tripLiveBanner" class="trip-live-banner hidden"></div>
+      <ul id="tripTimelineList" class="trip-timeline"></ul>
+
+      <div class="modal-actions">
+        <button type="button" id="openLineFromTripBtn" class="btn-secondary">
+          <span id="openLineFromTripText">Apri mappa e varianti linea ›</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODALE SEGNALAZIONI (muovitituscia@gmail.com) -->
-  <div id="reportModalBackdrop" class="report-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
-    <div class="report-modal">
-      <div class="report-modal-head">
+  <div id="reportModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
         <h2 id="reportModalTitle" class="card-title" style="margin:0;font-size:1.12rem">Segnala un aggiornamento</h2>
         <button type="button" id="closeReportBtn" class="btn-ghost-clear" aria-label="Chiudi">✕</button>
       </div>
@@ -1629,7 +2016,7 @@
         <textarea id="reportNoteInput" class="input-box" rows="3" style="resize:vertical;min-height:84px" placeholder="Scrivi qui l'orario o la fermata da aggiornare…"></textarea>
       </div>
 
-      <div class="report-actions">
+      <div class="modal-actions">
         <button type="button" id="sendReportEmailBtn" class="btn-primary">
           <span id="sendReportEmailText">Invia via Email (muovitituscia@gmail.com)</span>
         </button>
@@ -1690,7 +2077,7 @@
       theme: "mt_pref_theme",
       contrast: "mt_pref_contrast",
       lang: "mt_pref_lang",
-      favComuni: "mt_fav_comuni",
+      favStops: "mt_fav_stops_v2",
       favRoutes: "mt_fav_routes"
     };
 
@@ -1715,25 +2102,33 @@
         officialPortalLink: "Portale Ufficiale UDR 6 (Astral) ↗",
         officialTicketsLink: "Tariffe e Abbonamenti UDR ↗",
         whereTitle: "Dove sei? Muoviti nella Tuscia!",
-        whereSub: "Attiva il GPS oppure scegli un comune/fermata della rete UDR 6. Tocca una linea per vederne percorsi interni, fermate e mappa.",
+        whereSub: "Attiva il GPS oppure scegli un comune o una fermata della rete UDR 6. Tocca una corsa per vederne tutte le fermate e gli orari.",
         gpsBtn: "Usa la mia posizione (GPS)",
         gpsLocating: "Rilevamento posizione…",
         gpsUnavailable: "Posizione GPS non accessibile: scegli un comune qui sotto.",
-        stopPlaceholder: "Seleziona un comune o fermata…",
+        stopPlaceholder: "Seleziona un comune o una fermata (es. Via Roma Nepi)…",
         clearStopBtn: "✕ Cancella",
-        stopFilterPlaceholder: "Filtra per comune, CAP o linea…",
+        stopFilterPlaceholder: "Scrivi via, fermata, comune o linea (es. Via Roma Nepi)…",
         clearBtn: "Cancella",
-        noStopMatch: "Nessun comune trovato",
-        favComuniLabel: "★ Comuni preferiti salvati",
-        saveFavBtn: "☆ Salva preferito",
-        savedFavBtn: "★ Salvato",
-        saveRouteBtn: "☆ Salva tratta",
-        savedRouteBtn: "★ Tratta salvata",
+        noStopMatch: "Nessuna fermata o comune trovato",
+        favComuniLabel: "★ Fermate e comuni preferiti",
+        stopKicker: "FERMATA",
+        townHubKicker: "COMUNE / POLO",
+        saveShortBtn: "Salva",
+        savedShortBtn: "Salvata",
         shareBtn: "Condividi",
+        nextDeparturesKicker: "PROSSIME CORSE DA QUI",
+        filterAll: "Tutti",
+        scheduledDisclaimer: "Orari programmati: non tengono conto del traffico o dei ritardi.",
+        tripModalTitle: "Tutte le fermate della corsa",
+        arrivalTerminalLabel: "arrivo al capolinea",
+        nextStopLiveTpl: "Prossima fermata {s} alle {t}",
+        openLineFromTripText: "Apri mappa e varianti linea ›",
         linkCopied: "Link copiato negli appunti!",
         estPassage: "Passaggio stimato alle",
-        tapForStops: "Tocca per percorsi e fermate",
+        tapForStops: "Tocca per tutte le fermate",
         inMin: "tra {m} min",
+        thenAt: "poi {t}",
         directBadge: "Diretto",
         transferBadge: "1 cambio",
         changeAt: "Cambio a",
@@ -1742,20 +2137,22 @@
         openLineDetailBtn: "Orari e mappa Linea",
         enterBothStops: "Inserisci sia la Partenza (Da) sia l'Arrivo (A).",
         unknownStopMsg: "Località non riconosciuta. Prova con Via + Comune (es. Via Roma Nepi) o un Comune UDR 6.",
-        sameStopMsg: "Partenza e arrivo coincidono. Usa la sezione in alto per le linee locali.",
+        sameStopMsg: "Partenza e arrivo coincidono. Usa la sezione in alto per le corse locali.",
         noRouteFoundTitle: "Nessun collegamento diretto o con 1 cambio trovato.",
         linesFromLabel: "Linee da",
         linesToLabel: "Linee per",
         routeSearchTitle: "Cerca percorso (Da → A)",
         clearRouteBtn: "Cancella ricerca",
-        routeSearchSub: "Cerca per Via + Paese (es. Via Roma Nepi), Comune, Stazione o Fermata: individua la linea e il punto di riferimento più vicino.",
+        routeSearchSub: "Cerca per Via + Paese (es. Via Roma Nepi), Comune, Stazione o Fermata: individua la fermata più vicina e le corse dirette.",
         fromLabel: "Partenza (Da)",
-        fromPlaceholder: "Es. Via Roma Nepi, Civita Castellana, Sutri…",
+        fromPlaceholder: "Es. Via Roma Via Menghini, Via Roma Nepi, Sutri…",
         swapBtn: "Inverti",
         toLabel: "Arrivo (A)",
-        toPlaceholder: "Es. Borghetto Stazione, Stazione di Cesano, Ronciglione…",
+        toPlaceholder: "Es. Piazza Bottata, Stazione di Cesano, Ronciglione…",
         searchRouteBtn: "Calcola percorso",
         favRoutesLabel: "★ Tratte preferite",
+        saveRouteBtn: "☆ Salva tratta",
+        savedRouteBtn: "★ Tratta salvata",
         kofiTitle: "Ti è utile Muoviti Tuscia?",
         kofiSub: "Il progetto è gratuito e indipendente: puoi offrire un caffè per sostenere il dominio e gli aggiornamenti.",
         kofiBtn: "Sostieni su Ko-fi",
@@ -1836,25 +2233,33 @@
         officialPortalLink: "Official UDR 6 Portal (Astral) ↗",
         officialTicketsLink: "UDR Fares & Passes ↗",
         whereTitle: "Where are you? Move around Tuscia!",
-        whereSub: "Turn on GPS or choose a town/stop in the UDR 6 network. Tap a line to see variants, stops and map.",
+        whereSub: "Turn on GPS or choose a town or stop in the UDR 6 network. Tap a departure to see all stops and times.",
         gpsBtn: "Use my location (GPS)",
         gpsLocating: "Detecting location…",
         gpsUnavailable: "GPS unavailable: pick a town below.",
-        stopPlaceholder: "Select a town or stop…",
+        stopPlaceholder: "Select a town or stop (e.g. Via Roma Nepi)…",
         clearStopBtn: "✕ Clear",
-        stopFilterPlaceholder: "Filter by town, ZIP or line…",
+        stopFilterPlaceholder: "Type street, stop, town or line…",
         clearBtn: "Clear",
-        noStopMatch: "No town found",
-        favComuniLabel: "★ Saved favourite towns",
-        saveFavBtn: "☆ Save favourite",
-        savedFavBtn: "★ Saved",
-        saveRouteBtn: "☆ Save route",
-        savedRouteBtn: "★ Route saved",
+        noStopMatch: "No stop or town found",
+        favComuniLabel: "★ Saved stops & towns",
+        stopKicker: "STOP",
+        townHubKicker: "TOWN / HUB",
+        saveShortBtn: "Save",
+        savedShortBtn: "Saved",
         shareBtn: "Share",
+        nextDeparturesKicker: "NEXT DEPARTURES FROM HERE",
+        filterAll: "All",
+        scheduledDisclaimer: "Scheduled times: do not account for traffic or delays.",
+        tripModalTitle: "All stops on this trip",
+        arrivalTerminalLabel: "arrives at terminal",
+        nextStopLiveTpl: "Next stop {s} at {t}",
+        openLineFromTripText: "Open line map & variants ›",
         linkCopied: "Link copied to clipboard!",
         estPassage: "Estimated departure at",
-        tapForStops: "Tap for variants and stops",
+        tapForStops: "Tap for all stops",
         inMin: "in {m} min",
+        thenAt: "then {t}",
         directBadge: "Direct",
         transferBadge: "1 transfer",
         changeAt: "Transfer at",
@@ -1863,20 +2268,22 @@
         openLineDetailBtn: "Timetable & Map Line",
         enterBothStops: "Enter both Departure (From) and Arrival (To).",
         unknownStopMsg: "Location not recognized. Try Street + Town (e.g. Via Roma Nepi) or a UDR 6 town.",
-        sameStopMsg: "Departure and arrival are the same. Use the section above for local lines.",
+        sameStopMsg: "Departure and arrival are the same. Use the section above for local departures.",
         noRouteFoundTitle: "No direct or 1-transfer UDR 6 connection found.",
         linesFromLabel: "Lines from",
         linesToLabel: "Lines to",
         routeSearchTitle: "Route search (From → To)",
         clearRouteBtn: "Clear search",
-        routeSearchSub: "Search by Street + Town (e.g. Via Roma Nepi), Town, Station or Stop to find the line and nearest reference point.",
+        routeSearchSub: "Search by Street + Town (e.g. Via Roma Nepi), Town, Station or Stop to find the nearest stop and direct trips.",
         fromLabel: "Departure (From)",
-        fromPlaceholder: "E.g. Via Roma Nepi, Civita Castellana, Sutri…",
+        fromPlaceholder: "E.g. Via Roma Via Menghini, Via Roma Nepi, Sutri…",
         swapBtn: "Swap",
         toLabel: "Arrival (To)",
-        toPlaceholder: "E.g. Borghetto Stazione, Stazione di Cesano, Ronciglione…",
+        toPlaceholder: "E.g. Piazza Bottata, Stazione di Cesano, Ronciglione…",
         searchRouteBtn: "Calculate route",
         favRoutesLabel: "★ Saved routes",
+        saveRouteBtn: "☆ Save route",
+        savedRouteBtn: "★ Route saved",
         kofiTitle: "Is Muoviti Tuscia helpful?",
         kofiSub: "This project is free and independent: you can buy a coffee to support hosting and updates.",
         kofiBtn: "Support on Ko-fi",
@@ -1957,25 +2364,33 @@
         officialPortalLink: "Portail Officiel UDR 6 (Astral) ↗",
         officialTicketsLink: "Tarifs et Abonnements UDR ↗",
         whereTitle: "Où êtes-vous ? Déplacez-vous en Tuscia !",
-        whereSub: "Activez le GPS ou choisissez une commune/un arrêt du réseau UDR 6. Touchez une ligne pour voir variantes, arrêts et carte.",
+        whereSub: "Activez le GPS ou choisissez une commune ou un arrêt du réseau UDR 6. Touchez un départ pour voir tous les arrêts et horaires.",
         gpsBtn: "Utiliser ma position (GPS)",
         gpsLocating: "Localisation en cours…",
         gpsUnavailable: "GPS indisponible : choisissez une commune ci-dessous.",
-        stopPlaceholder: "Sélectionnez une commune ou un arrêt…",
+        stopPlaceholder: "Sélectionnez une commune ou un arrêt (ex. Via Roma Nepi)…",
         clearStopBtn: "✕ Effacer",
-        stopFilterPlaceholder: "Filtrer par commune, code postal ou ligne…",
+        stopFilterPlaceholder: "Tapez rue, arrêt, commune ou ligne…",
         clearBtn: "Effacer",
-        noStopMatch: "Aucune commune trouvée",
-        favComuniLabel: "★ Communes favorites enregistrées",
-        saveFavBtn: "☆ Ajouter aux favoris",
-        savedFavBtn: "★ Enregistré",
-        saveRouteBtn: "☆ Sauvegarder trajet",
-        savedRouteBtn: "★ Trajet enregistré",
+        noStopMatch: "Aucun arrêt ou commune trouvé",
+        favComuniLabel: "★ Arrêts et communes favoris",
+        stopKicker: "ARRÊT",
+        townHubKicker: "COMMUNE / PÔLE",
+        saveShortBtn: "Sauvegarder",
+        savedShortBtn: "Enregistré",
         shareBtn: "Partager",
+        nextDeparturesKicker: "PROCHAINS DÉPARTS D'ICI",
+        filterAll: "Tous",
+        scheduledDisclaimer: "Horaires théoriques : ne tiennent pas compte du trafic ou des retards.",
+        tripModalTitle: "Tous les arrêts de la course",
+        arrivalTerminalLabel: "arrivée au terminus",
+        nextStopLiveTpl: "Prochain arrêt {s} à {t}",
+        openLineFromTripText: "Ouvrir carte et variantes ligne ›",
         linkCopied: "Lien copié dans le presse-papiers !",
         estPassage: "Passage estimé à",
-        tapForStops: "Touchez pour variantes et arrêts",
+        tapForStops: "Touchez pour tous les arrêts",
         inMin: "dans {m} min",
+        thenAt: "puis {t}",
         directBadge: "Direct",
         transferBadge: "1 correspondance",
         changeAt: "Correspondance à",
@@ -1984,20 +2399,22 @@
         openLineDetailBtn: "Horaires et carte Ligne",
         enterBothStops: "Saisissez le Départ (De) et l'Arrivée (À).",
         unknownStopMsg: "Lieu non reconnu. Essayez Rue + Commune (ex. Via Roma Nepi) ou une commune UDR 6.",
-        sameStopMsg: "Départ et arrivée identiques. Utilisez la section ci-dessus pour les lignes locales.",
+        sameStopMsg: "Départ et arrivée identiques. Utilisez la section ci-dessus pour les départs locaux.",
         noRouteFoundTitle: "Aucune liaison directe ou avec 1 correspondance trouvée.",
         linesFromLabel: "Lignes depuis",
         linesToLabel: "Lignes vers",
         routeSearchTitle: "Recherche d'itinéraire (De → À)",
         clearRouteBtn: "Effacer la recherche",
-        routeSearchSub: "Recherchez par Rue + Commune (ex. Via Roma Nepi), Commune, Gare ou Arrêt pour trouver la ligne et le repère le plus proche.",
+        routeSearchSub: "Recherchez par Rue + Commune (ex. Via Roma Nepi), Commune, Gare ou Arrêt pour trouver l'arrêt le plus proche.",
         fromLabel: "Départ (De)",
-        fromPlaceholder: "Ex. Via Roma Nepi, Civita Castellana, Sutri…",
+        fromPlaceholder: "Ex. Via Roma Via Menghini, Via Roma Nepi, Sutri…",
         swapBtn: "Inverser",
         toLabel: "Arrivée (À)",
-        toPlaceholder: "Ex. Borghetto Stazione, Stazione di Cesano, Ronciglione…",
+        toPlaceholder: "Ex. Piazza Bottata, Stazione di Cesano, Ronciglione…",
         searchRouteBtn: "Calculer l'itinéraire",
         favRoutesLabel: "★ Trajets favoris",
+        saveRouteBtn: "☆ Sauvegarder trajet",
+        savedRouteBtn: "★ Trajet enregistré",
         kofiTitle: "Muoviti Tuscia vous est utile ?",
         kofiSub: "Projet gratuit et indépendant : offrez un café pour soutenir l'hébergement et les mises à jour.",
         kofiBtn: "Soutenir sur Ko-fi",
@@ -2035,7 +2452,7 @@
         buy1Desc: "Les billets UdR sont disponibles dans les points de vente Lottomatica habilités.",
         buy2Title: "2. À bord du bus",
         buy2Desc: "Le billet à bord (€ 2,00) permet de voyager même lorsqu'aucun point de vente n'est ouvert.",
-        buy3Title: "3. E-commerce Cotral, Wallet & Carte Sanitaire",
+        buy3Title: "3. E-commerce Cotral, Wallet & Carte Vitale/Sanitaire",
         buy3Desc: "Gestion en ligne, réduction Metrebus Lazio, Wallet numérique et prise en charge carte sanitaire.",
         buy4Title: "4. Accessibilité & Correspondances Ferroviaires",
         buy4Desc: "Orte FS, Borghetto FS, Stazione di Cesano et Viterbo assurent la correspondance avec les trains régionaux.",
@@ -2078,25 +2495,33 @@
         officialPortalLink: "Portal Oficial UDR 6 (Astral) ↗",
         officialTicketsLink: "Tarifas y Abonos UDR ↗",
         whereTitle: "¿Dónde estás? ¡Muévete por la Tuscia!",
-        whereSub: "Activa el GPS o elige un municipio/parada de la red UDR 6. Toca una línea para ver variantes, paradas y mapa.",
+        whereSub: "Activa el GPS o elige un municipio o parada de la red UDR 6. Toca una salida para ver todas las paradas y horarios.",
         gpsBtn: "Usar mi ubicación (GPS)",
         gpsLocating: "Detectando ubicación…",
         gpsUnavailable: "GPS no disponible: elige un municipio abajo.",
-        stopPlaceholder: "Selecciona un municipio o parada…",
+        stopPlaceholder: "Selecciona un municipio o parada (ej. Via Roma Nepi)…",
         clearStopBtn: "✕ Borrar",
-        stopFilterPlaceholder: "Filtrar por municipio, CP o línea…",
+        stopFilterPlaceholder: "Escribe calle, parada, municipio o línea…",
         clearBtn: "Borrar",
-        noStopMatch: "Ningún municipio encontrado",
-        favComuniLabel: "★ Municipios favoritos guardados",
-        saveFavBtn: "☆ Guardar favorito",
-        savedFavBtn: "★ Guardado",
-        saveRouteBtn: "☆ Guardar ruta",
-        savedRouteBtn: "★ Ruta guardada",
+        noStopMatch: "Ninguna parada o municipio encontrado",
+        favComuniLabel: "★ Paradas y municipios favoritos",
+        stopKicker: "PARADA",
+        townHubKicker: "MUNICIPIO / NODO",
+        saveShortBtn: "Guardar",
+        savedShortBtn: "Guardada",
         shareBtn: "Compartir",
+        nextDeparturesKicker: "PRÓXIMAS SALIDAS DESDE AQUÍ",
+        filterAll: "Todos",
+        scheduledDisclaimer: "Horarios programados: no tienen en cuenta el tráfico ni retrasos.",
+        tripModalTitle: "Todas las paradas del trayecto",
+        arrivalTerminalLabel: "llegada a cabecera",
+        nextStopLiveTpl: "Próxima parada {s} a las {t}",
+        openLineFromTripText: "Abrir mapa y variantes de línea ›",
         linkCopied: "¡Enlace copiado al portapapeles!",
         estPassage: "Paso estimado a las",
-        tapForStops: "Toca para variantes y paradas",
+        tapForStops: "Toca para todas las paradas",
         inMin: "en {m} min",
+        thenAt: "luego {t}",
         directBadge: "Directo",
         transferBadge: "1 transbordo",
         changeAt: "Transbordo en",
@@ -2105,20 +2530,22 @@
         openLineDetailBtn: "Horarios y mapa Línea",
         enterBothStops: "Introduce tanto la Salida (Desde) como la Llegada (Hasta).",
         unknownStopMsg: "Ubicación no reconocida. Prueba con Calle + Municipio (ej. Via Roma Nepi) o un municipio UDR 6.",
-        sameStopMsg: "Salida y llegada coinciden. Usa la sección superior para líneas locales.",
+        sameStopMsg: "Salida y llegada coinciden. Usa la sección superior para salidas locales.",
         noRouteFoundTitle: "No se encontró conexión directa o con 1 transbordo.",
         linesFromLabel: "Líneas desde",
         linesToLabel: "Líneas hacia",
         routeSearchTitle: "Buscar ruta (Desde → Hasta)",
         clearRouteBtn: "Borrar búsqueda",
-        routeSearchSub: "Busca por Calle + Municipio (ej. Via Roma Nepi), Municipio, Estación o Parada para localizar la línea y referencia más cercana.",
+        routeSearchSub: "Busca por Calle + Municipio (ej. Via Roma Nepi), Municipio, Estación o Parada para localizar la parada más cercana.",
         fromLabel: "Salida (Desde)",
-        fromPlaceholder: "Ej. Via Roma Nepi, Civita Castellana, Sutri…",
+        fromPlaceholder: "Ej. Via Roma Via Menghini, Via Roma Nepi, Sutri…",
         swapBtn: "Invertir",
         toLabel: "Llegada (Hasta)",
-        toPlaceholder: "Ej. Borghetto Stazione, Stazione di Cesano, Ronciglione…",
+        toPlaceholder: "Ej. Piazza Bottata, Stazione di Cesano, Ronciglione…",
         searchRouteBtn: "Calcular ruta",
         favRoutesLabel: "★ Rutas favoritas",
+        saveRouteBtn: "☆ Guardar ruta",
+        savedRouteBtn: "★ Ruta guardada",
         kofiTitle: "¿Te resulta útil Muoviti Tuscia?",
         kofiSub: "Proyecto gratuito e independiente: puedes invitar a un café para apoyar el dominio y las actualizaciones.",
         kofiBtn: "Apoyar en Ko-fi",
@@ -2195,6 +2622,70 @@
         localStorage.setItem(key, JSON.stringify(value));
       } catch (_) {}
     }
+
+    const FALLBACK_FERMATE = [
+      {
+        id: "f2064",
+        fermata: "Via Roma Via Menghini",
+        comune: "Nepi",
+        lato: "fermata su 4 lati",
+        lat: 42.2458,
+        lng: 12.3512,
+        alias: ["via roma", "via menghini", "via roma via menghini", "nepi via roma"],
+        lineeIds: ["TU230"]
+      },
+      {
+        id: "f2080",
+        fermata: "Via Roma Via Cesaroni",
+        comune: "Nepi",
+        lato: "direzione Piazza Bottata",
+        lat: 42.2449,
+        lng: 12.3485,
+        alias: ["via cesaroni", "via roma via cesaroni"],
+        lineeIds: ["TU230"]
+      },
+      {
+        id: "f2001",
+        fermata: "Piazza Bottata",
+        comune: "Nepi",
+        lato: "capolinea",
+        lat: 42.2439,
+        lng: 12.3458,
+        alias: ["piazza bottata", "bottata", "nepi centro"],
+        lineeIds: ["TU230"]
+      },
+      {
+        id: "f2012",
+        fermata: "Via Nepesina Via Sutrina",
+        comune: "Nepi",
+        lato: "fermata su 2 lati",
+        lat: 42.2402,
+        lng: 12.3385,
+        alias: ["via nepesina", "via sutrina", "nepesina sutrina"],
+        lineeIds: ["TU230"]
+      },
+      {
+        id: "f2035",
+        fermata: "Piazzale Varisco",
+        comune: "Monterosi",
+        lato: "fermata centrale",
+        lat: 42.1931,
+        lng: 12.3097,
+        alias: ["piazzale varisco", "varisco", "monterosi"],
+        lineeIds: ["TU230"]
+      },
+      {
+        id: "f2099",
+        fermata: "Stazione di Cesano",
+        comune: "Roma",
+        lato: "piazzale stazione FS",
+        interscambioTreno: "FL3 Roma–Viterbo",
+        lat: 42.0650,
+        lng: 12.3900,
+        alias: ["cesano", "stazione di cesano", "stazione cesano"],
+        lineeIds: ["TU230"]
+      }
+    ];
 
     const FALLBACK_COMUNI = [
       { comune: "Acquapendente", cap: "01021", lat: 42.7458, lng: 11.8644, linee: [
@@ -2426,24 +2917,6 @@
       ]}
     ];
 
-    const UDR6_LUOGHI = [
-      { label: "Borghetto Stazione (Civita Castellana)", comune: "Civita Castellana", alias: ["borghetto", "stazione borghetto", "borghetto fs", "borghetto stazione"], lat: 42.3275, lng: 12.4358, lineIds: ["TU115", "TU273", "TU257"], rail: "FL1 / Roma–Viterbo" },
-      { label: "Stazione di Cesano (Roma)", comune: "Roma", alias: ["cesano", "stazione cesano", "cesano fs", "stazione di cesano"], lat: 42.0650, lng: 12.3900, lineIds: ["TU230"], rail: "FL3 Roma–Viterbo" },
-      { label: "Piazza Bottata (Nepi)", comune: "Nepi", alias: ["piazza bottata", "bottata", "nepi centro"], lat: 42.2439, lng: 12.3458, lineIds: ["TU230"] },
-      { label: "Via Roma / Via Galilei (Nepi)", comune: "Nepi", alias: ["via roma nepi", "via roma galilei", "via galilei nepi"], lat: 42.2465, lng: 12.3530, lineIds: ["TU230"] },
-      { label: "Via Cadorna (Nepi)", comune: "Nepi", alias: ["via cadorna", "via cadorna nepi", "cadorna nepi"], lat: 42.2452, lng: 12.3490, lineIds: ["TU230"] },
-      { label: "Settevene / Via Mazzanese (Nepi)", comune: "Nepi", alias: ["settevene", "via mazzanese", "gabelletta", "grezzano pian delle rose"], lat: 42.2120, lng: 12.3390, lineIds: ["TU230"] },
-      { label: "Piazzale Varisco (Monterosi)", comune: "Monterosi", alias: ["varisco", "piazzale varisco", "monterosi centro"], lat: 42.1931, lng: 12.3097, lineIds: ["TU230"] },
-      { label: "P.le Rimembranze / Via Alessi / Via Zuccari (Capranica)", comune: "Capranica", alias: ["p.le rimembranze", "piazzale rimembranze", "via alessi", "via zuccari", "capranica centro"], lat: 42.2564, lng: 12.1694, lineIds: ["TU240", "TU241", "TU242", "TU104", "TU116"] },
-      { label: "Talano / Via San Rocco (Vignanello)", comune: "Vignanello", alias: ["talano", "via san rocco", "vignanello talano"], lat: 42.3831, lng: 12.2781, lineIds: ["VT108", "TU101"] },
-      { label: "Zona Industriale / Via Vallerano Via Roma (Canepina)", comune: "Canepina", alias: ["zona industriale canepina", "via viterbo via braccini", "via vallerano via roma"], lat: 42.3822, lng: 12.2314, lineIds: ["VT108"] },
-      { label: "Via San Rocco Via Don Minzoni / Via Canepinese Via Alvaro (Vallerano)", comune: "Vallerano", alias: ["via don minzoni vallerano", "via canepinese via alvaro"], lat: 42.3850, lng: 12.2636, lineIds: ["VT108"] },
-      { label: "Stazione FS Orte", comune: "Orte", alias: ["orte stazione", "stazione orte", "orte scalo"], lat: 42.4631, lng: 12.3994, lineIds: ["TU110", "TU260", "TU261"], rail: "FS Orte" },
-      { label: "Zepponami (Montefiascone)", comune: "Montefiascone", alias: ["zepponami", "stazione montefiascone"], lat: 42.5180, lng: 12.0620, lineIds: ["TU202"], rail: "FS Montefiascone" },
-      { label: "Ospedale Andosilla (Civita Castellana)", comune: "Civita Castellana", alias: ["ospedale civita", "andosilla", "sassacci", "via roma civita castellana"], lat: 42.2995, lng: 12.4040, lineIds: ["TU270", "TU272", "TU115"] },
-      { label: "Civita di Bagnoregio", comune: "Bagnoregio", alias: ["civita di bagnoregio", "bagnoregio centro"], lat: 42.6278, lng: 12.1139, lineIds: ["TU280", "TU282"] }
-    ];
-
     const LINE_INTERNAL_DATA = {
       "TU230": {
         percorsi: [
@@ -2451,80 +2924,110 @@
           { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "B", titolo: "da Piazza Bottata a Piazza Bottata", note: "Passa anche da Via Marconi Via Gori, Via Roma Via Galilei, Via Roma Via Matteotti e altre 3; non passa da Stazione di Cesano · variante · 3 corse nel giorno · 25,5 km" },
           { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "C", titolo: "da Piazza Bottata a Piazza Bottata", note: "Non passa da Stazione di Cesano · variante · 3 corse nel giorno · 20 km" },
           { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "D", titolo: "da Liceo a Scuole Medie", note: "Passa anche da Via Gori Via Mazzini, Via Cadorna, Via Mazzanese (Settevene) e altre 1; non passa da Via Umiltà Via del Concio, Via Umiltà Via S. Marcello · variante · 2 corse nel giorno · 31,9 km" },
-          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "E", titolo: "da Scuole Medie a Piazza Bottata", note: "Passa anche da Via Cadorna, Via Gori Via Mazzini, Liceo e altre 5; non passa da Via Umiltà Via del Concio, Via Umiltà Via S. Marcello · variante · 2 corse nel giorno · 7,2 km" },
-          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "F", titolo: "da Piazza Bottata a Piazzale Varisco", note: "Passa anche da Via Cadorna, Via Marconi Via Gori, Via Roma Via Galilei e altre 3; non passa da Stazione di Cesano · variante · 1 corsa nel giorno · 30 km" },
-          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "G", titolo: "da Piazza Bottata a Piazza Bottata", note: "Passa anche da Via Cadorna, Via Marconi Via Gori, Via Roma Via Galilei e altre 6; non passa da Via Umiltà Via del Concio, Via Umiltà Via S. Marcello · variante · 1 corsa nel giorno · 24,1 km" },
-          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "H", titolo: "da Piazza Bottata a Piazza Bottata", note: "Passa anche da Via Marconi Via Gori, Via Roma Via Galilei, Via Roma Via Matteotti e altre 3; non passa da Via Umiltà Via del Concio · variante · 1 corsa nel giorno · 30,8 km" },
-          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "I", titolo: "da Piazza Bottata a Piazza Bottata", note: "Passa anche da Via Gori Via Mazzini, Liceo, Via Marconi Via Gori e altre 4; non passa da Via Umiltà Via del Concio · variante · 1 corsa nel giorno · 6,2 km" },
-          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "J", titolo: "da Piazza Bottata a Piazza Bottata", note: "Passa anche da Via Marconi Via Gori, Via Roma Via Galilei, Via Roma Via Matteotti e altre 3; non passa da Stazione di Cesano · variante · 1 corsa nel giorno · 25,4 km" },
-          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "K", titolo: "da Piazza Bottata a Piazza Bottata", note: "Non passa da Via Umiltà Via del Concio, Via Umiltà Via S. Marcello e altre 8 · variante · 1 corsa nel giorno · 14,9 km" },
-          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "L", titolo: "da Piazza Bottata a Piazza Bottata", note: "Passa anche da Via Mazzanese (Settevene), Grezzano Pian delle Rose, Via Cadorna e altre 5; non passa da Via Umiltà, Stazione di Cesano · variante · 1 corsa nel giorno · 37 km" },
-          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "M", titolo: "da Piazza Bottata a Piazza Bottata", note: "Passa anche da Via Mazzanese (Settevene), Via Cadorna, Via Marconi Via Gori e altre 4; non passa da Via Umiltà Via del Concio · variante · 1 corsa nel giorno · 31,2 km" },
-          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "N", titolo: "da Piazza Bottata a Piazza Bottata", note: "Passa anche da Via Cadorna, Via Marconi Via Gori, Via Roma Via Galilei e altre 3; non passa da Via Umiltà Via del Concio · variante · 1 corsa nel giorno · 17,2 km" },
-          { gruppo: "NEPI / VIA MAZZANESE (SETTEVENE)", code: "A", titolo: "da Via Mazzanese (Settevene) a Piazza Bottata", note: "1 corsa in totale, 1 nel giorno · 17,4 km", principale: true }
+          { gruppo: "NEPI / PIAZZA BOTTATA & SCUOLE", code: "E", titolo: "da Scuole Medie a Piazza Bottata", note: "Passa anche da Via Cadorna, Via Gori Via Mazzini, Liceo e altre 5; non passa da Via Umiltà Via del Concio, Via Umiltà Via S. Marcello · variante · 2 corse nel giorno · 7,2 km" }
         ],
-        colonneOrari: ["1", "2", "3"],
+        colonneOrari: ["Corsa 1", "Corsa 2", "Corsa 3"],
         fermate: [
-          { fermata: "Piazza Bottata", comune: "Nepi", lat: 42.2439, lng: 12.3458, orari: ["05:40", "08:00", "12:30"] },
-          { fermata: "Via Nepesina Via Sutrina", comune: "Nepi", lat: 42.2402, lng: 12.3385, orari: ["05:45", "08:05", "12:35"] },
-          { fermata: "Via Umiltà / Via del Concio / S. Marcello", comune: "Nepi", lat: 42.2422, lng: 12.3420, orari: ["05:47", "—", "12:37"] },
-          { fermata: "Gabelletta", comune: "Nepi", lat: 42.2260, lng: 12.3360, orari: ["05:50", "08:09", "12:40"] },
-          { fermata: "Via Mazzanese (Settevene)", comune: "Nepi", lat: 42.2120, lng: 12.3390, orari: ["—", "—", "13:32"] },
-          { fermata: "Piazzale Varisco", comune: "Monterosi", lat: 42.1931, lng: 12.3097, orari: ["05:52", "08:12", "12:42"] },
-          { fermata: "Stazione di Cesano", comune: "Roma", lat: 42.0650, lng: 12.3900, orari: ["06:17", "08:37", "13:07"], interscambioTreno: "FL3" },
-          { fermata: "Via Cadorna", comune: "Nepi", lat: 42.2452, lng: 12.3490, orari: ["06:42", "—", "—"] },
-          { fermata: "Via Roma Via Matteotti", comune: "Castel Sant'Elia", lat: 42.2539, lng: 12.3711, orari: ["06:46", "09:33", "15:21"] },
-          { fermata: "Via Roma Via Galilei", comune: "Nepi", lat: 42.2465, lng: 12.3530, orari: ["06:51", "09:38", "15:26"] },
-          { fermata: "Liceo / Scuole Medie", comune: "Nepi", lat: 42.2485, lng: 12.3510, orari: ["07:36", "—", "14:10"] }
-        ]
-      },
-      "TU241": {
-        percorsi: [
-          { gruppo: "CAPRANICA / P.LE RIMEMBRANZE", code: "A", titolo: "da P. le Rimembranze a P. le Rimembranze", note: "Percorso principale · 1 corsa in totale, 1 nel giorno · 17,4 km", principale: true },
-          { gruppo: "CAPRANICA / P.LE RIMEMBRANZE", code: "B", titolo: "da P. le Rimembranze a P. le Rimembranze", note: "Passa anche da Via Alessi; non passa da Via Zuccari · variante · 1 corsa in totale, 1 nel giorno · 17,4 km" }
+          { fermata: "Piazza Bottata", comune: "Nepi", lat: 42.2439, lng: 12.3458, orari: ["05:40", "11:40", "12:30"] },
+          { fermata: "Via Umiltà Via del Concio", comune: "Nepi", lat: 42.2422, lng: 12.3420, orari: ["05:42", "11:42", "12:32"] },
+          { fermata: "Via Umiltà Via S. Marcello", comune: "Nepi", lat: 42.2418, lng: 12.3412, orari: ["05:45", "11:45", "12:35"] },
+          { fermata: "Via Umiltà", comune: "Nepi", lat: 42.2410, lng: 12.3401, orari: ["05:48", "11:50", "12:38"] },
+          { fermata: "Piazzale Varisco", comune: "Monterosi", lat: 42.1931, lng: 12.3097, orari: ["05:52", "11:52", "12:42"] },
+          { fermata: "Gabelletta", comune: "Nepi", lat: 42.2260, lng: 12.3360, orari: ["05:55", "11:55", "12:45"] },
+          { fermata: "Belvedere Lidia", comune: "Nepi", lat: 42.2310, lng: 12.3372, orari: ["05:57", "11:57", "12:47"] },
+          { fermata: "Via Nepesina Via Cimina", comune: "Nepi", lat: 42.2355, lng: 12.3380, orari: ["05:58", "11:57", "12:48"] },
+          { fermata: "Colle Farnese", comune: "Nepi", lat: 42.2382, lng: 12.3383, orari: ["05:59", "11:58", "12:49"] },
+          { fermata: "Via Nepesina Via Sutrina", comune: "Nepi", lat: 42.2402, lng: 12.3385, orari: ["06:00", "12:00", "12:50"] },
+          { fermata: "Via Roma Via Menghini", comune: "Nepi", lat: 42.2458, lng: 12.3512, orari: ["06:03", "12:03", "12:53"] },
+          { fermata: "Via Roma Via Cesaroni", comune: "Nepi", lat: 42.2449, lng: 12.3485, orari: ["06:04", "12:04", "12:54"] },
+          { fermata: "Piazza Bottata", comune: "Nepi", lat: 42.2439, lng: 12.3458, orari: ["06:05", "12:05", "12:55"] }
         ],
-        colonneOrari: ["A", "B"],
-        fermate: [
-          { fermata: "P. le Rimembranze", comune: "Capranica", lat: 42.2564, lng: 12.1694, orari: ["Start", "Start"] },
-          { fermata: "Via Zuccari", comune: "Capranica", lat: 42.2578, lng: 12.1665, orari: ["•", "—"] },
-          { fermata: "Via Alessi", comune: "Capranica", lat: 42.2548, lng: 12.1720, orari: ["—", "•"] },
-          { fermata: "P. le Rimembranze", comune: "Capranica", lat: 42.2564, lng: 12.1694, orari: ["End", "End"] }
-        ]
-      },
-      "VT108": {
-        percorsi: [
-          { gruppo: "VIGNANELLO / TALANO", code: "A", titolo: "da Talano a Talano", note: "Percorso principale · 7 corse in totale, 7 nel giorno · 13,5 km", principale: true }
-        ],
-        colonneOrari: ["1", "2"],
-        fermate: [
-          { fermata: "Talano", comune: "Vignanello", lat: 42.3831, lng: 12.2781, orari: ["07:30", "09:00"] },
-          { fermata: "Via San Rocco", comune: "Vignanello", lat: 42.3842, lng: 12.2750, orari: ["07:35", "09:05"] },
-          { fermata: "Via San Rocco Via Don Minzoni", comune: "Vallerano", lat: 42.3850, lng: 12.2636, orari: ["07:36", "09:06"] },
-          { fermata: "Zona Industriale", comune: "Canepina", lat: 42.3838, lng: 12.2440, orari: ["07:40", "09:10"] },
-          { fermata: "Via Viterbo Via Braccini", comune: "Canepina", lat: 42.3822, lng: 12.2314, orari: ["07:45", "09:15"] },
-          { fermata: "Via Vallerano Via Roma", comune: "Canepina", lat: 42.3815, lng: 12.2355, orari: ["07:50", "09:20"] },
-          { fermata: "Via Canepinese Via Alvaro", comune: "Vallerano", lat: 42.3844, lng: 12.2615, orari: ["07:52", "09:22"] },
-          { fermata: "Via San Rocco", comune: "Vignanello", lat: 42.3842, lng: 12.2750, orari: ["07:56", "09:26"] },
-          { fermata: "Talano", comune: "Vignanello", lat: 42.3831, lng: 12.2781, orari: ["07:58", "09:28"] }
+        corseDettaglio: [
+          {
+            idCorsa: "TU230-1140",
+            direzione: "verso NEPI / Piazza Bottata",
+            lato: "lato verso NEPI / Piazza Bottata",
+            palina: "NEPI | Via Roma Via Menghini # f2064",
+            giorni: "Lun–Sab",
+            capolineaArrivo: "NEPI / Piazza Bottata",
+            tappe: [
+              { fermata: "NEPI / Piazza Bottata", ora: "11:40", stopId: "f2001" },
+              { fermata: "NEPI / Via Umiltà Via del Concio", ora: "11:42" },
+              { fermata: "NEPI / Via Umiltà Via S. Marcello", ora: "11:45" },
+              { fermata: "NEPI / Via Umiltà", ora: "11:50" },
+              { fermata: "MONTEROSI / Piazzale Varisco", ora: "11:52", stopId: "f2035" },
+              { fermata: "NEPI / Gabelletta", ora: "11:55" },
+              { fermata: "NEPI / Belvedere Lidia", ora: "11:57" },
+              { fermata: "NEPI / Via Nepesina Via Cimina", ora: "11:57" },
+              { fermata: "NEPI / Colle Farnese", ora: "11:58" },
+              { fermata: "NEPI / Via Nepesina Via Sutrina", ora: "12:00", stopId: "f2012" },
+              { fermata: "NEPI / Via Roma Via Menghini", ora: "12:03", stopId: "f2064" },
+              { fermata: "NEPI / Via Roma Via Cesaroni", ora: "12:04", stopId: "f2080" },
+              { fermata: "NEPI / Piazza Bottata", ora: "12:05", stopId: "f2001" }
+            ]
+          },
+          {
+            idCorsa: "TU230-1250",
+            direzione: "verso NEPI / Liceo",
+            lato: "lato verso NEPI / Piazza Bottata",
+            palina: "NEPI | Via Roma Via Menghini # f2080",
+            giorni: "Lun–Sab",
+            capolineaArrivo: "NEPI / Liceo",
+            tappe: [
+              { fermata: "NEPI / Piazza Bottata", ora: "12:50", stopId: "f2001" },
+              { fermata: "NEPI / Via Nepesina Via Sutrina", ora: "12:58", stopId: "f2012" },
+              { fermata: "NEPI / Via Roma Via Menghini", ora: "13:13", stopId: "f2064" },
+              { fermata: "NEPI / Via Roma Via Cesaroni", ora: "13:15", stopId: "f2080" },
+              { fermata: "NEPI / Liceo", ora: "13:20" }
+            ]
+          },
+          {
+            idCorsa: "TU230-0540",
+            direzione: "verso ROMA / Stazione di Cesano",
+            lato: "direzione Roma Cesano",
+            palina: "NEPI | Via Roma Via Menghini # f2064",
+            giorni: "Lun–Sab",
+            capolineaArrivo: "ROMA / Stazione di Cesano",
+            tappe: [
+              { fermata: "NEPI / Piazza Bottata", ora: "05:40", stopId: "f2001" },
+              { fermata: "NEPI / Via Roma Via Menghini", ora: "05:44", stopId: "f2064" },
+              { fermata: "NEPI / Via Nepesina Via Sutrina", ora: "05:48", stopId: "f2012" },
+              { fermata: "MONTEROSI / Piazzale Varisco", ora: "05:55", stopId: "f2035" },
+              { fermata: "ROMA / Stazione di Cesano", ora: "06:17", stopId: "f2099" }
+            ]
+          }
         ]
       }
     };
 
     let activeComuni = FALLBACK_COMUNI.slice();
+    let activeFermate = FALLBACK_FERMATE.slice();
     let COMUNI_BY_NAME = new Map();
     let COMUNI_BY_LENGTH = [];
     let COMUNI_SERVITI_BY_LINE = new Map();
+    let LINES_BY_ID = new Map();
+    let FERMATE_BY_ID = new Map();
 
     function rebuildIndexes() {
       COMUNI_BY_NAME = new Map(activeComuni.map(c => [c.comune.toLowerCase(), c]));
       COMUNI_BY_LENGTH = [...activeComuni].sort((a, b) => b.comune.length - a.comune.length);
       COMUNI_SERVITI_BY_LINE = new Map();
+      LINES_BY_ID = new Map();
+
       activeComuni.forEach(c => {
         (c.linee || []).forEach(l => {
           if (!COMUNI_SERVITI_BY_LINE.has(l.id)) COMUNI_SERVITI_BY_LINE.set(l.id, []);
           COMUNI_SERVITI_BY_LINE.get(l.id).push(c);
+
+          const existing = LINES_BY_ID.get(l.id);
+          if (!existing || (Array.isArray(l.corseDettaglio) && !Array.isArray(existing.corseDettaglio)) || (Array.isArray(l.fermate) && !Array.isArray(existing.fermate))) {
+            LINES_BY_ID.set(l.id, l);
+          }
         });
       });
+
+      FERMATE_BY_ID = new Map(activeFermate.map(f => [f.id, f]));
+
       const countEl = document.getElementById("statComuniCount");
       if (countEl) countEl.textContent = String(activeComuni.length);
     }
@@ -2581,17 +3084,76 @@
     const state = {
       tab: "percorsi",
       lang: "it",
-      selectedComune: "",
+      selectedPlace: null, // { type: 'stop' | 'comune', id: string, label: string, comune: string }
+      activeDirFilter: "ALL",
       dayMode: todayHolidayLabel ? "festivo" : "scolastico",
       lineQuery: "",
       isIframe: window.self !== window.top,
-      favComuni: readJsonStorage(STORAGE_KEYS.favComuni, []),
-      favRoutes: readJsonStorage(STORAGE_KEYS.favRoutes, [])
+      favStops: readJsonStorage(STORAGE_KEYS.favStops, []),
+      favRoutes: readJsonStorage(STORAGE_KEYS.favRoutes, []),
+      currentTripsRendered: []
     };
 
     function t(key) {
       const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.it;
       return dict[key] ?? TRANSLATIONS.it[key] ?? "";
+    }
+
+    function parseTimeToMins(hhmm) {
+      const m = String(hhmm || "").match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return null;
+      return Number(m[1]) * 60 + Number(m[2]);
+    }
+
+    function formatWaitEta(diffMins) {
+      if (diffMins <= 0) return "in arrivo";
+      if (diffMins < 60) return t("inMin").replace("{m}", diffMins);
+      const h = Math.floor(diffMins / 60);
+      const m = diffMins % 60;
+      return m > 0 ? `tra ${h}h ${m}m` : `tra ${h}h`;
+    }
+
+    function getTripsForLine(lineId) {
+      const lineObj = LINES_BY_ID.get(lineId);
+      const builtIn = LINE_INTERNAL_DATA[lineId] || {};
+      if (lineObj && Array.isArray(lineObj.corseDettaglio) && lineObj.corseDettaglio.length) {
+        return lineObj.corseDettaglio;
+      }
+      if (Array.isArray(builtIn.corseDettaglio) && builtIn.corseDettaglio.length) {
+        return builtIn.corseDettaglio;
+      }
+
+      // Costruzione automatica delle corse partendo da fermate + colonneOrari se corseDettaglio non è ancora compilato nel JSON
+      const fermate = (lineObj && Array.isArray(lineObj.fermate) && lineObj.fermate.length)
+        ? lineObj.fermate
+        : (Array.isArray(builtIn.fermate) ? builtIn.fermate : []);
+      if (!fermate.length) return [];
+
+      const colsCount = Math.max(1, (fermate[0].orari || []).length);
+      const generated = [];
+      for (let colIdx = 0; colIdx < colsCount; colIdx++) {
+        const tappe = fermate
+          .map(f => ({
+            fermata: `${String(f.comune || "").toUpperCase()} / ${f.fermata}`,
+            ora: (Array.isArray(f.orari) && f.orari[colIdx]) ? f.orari[colIdx] : "",
+            stopId: f.stopId || ""
+          }))
+          .filter(tp => /^\d{1,2}:\d{2}$/.test(tp.ora));
+
+        if (tappe.length >= 2) {
+          const lastStop = tappe[tappe.length - 1].fermata;
+          generated.push({
+            idCorsa: `${lineId}-auto-${colIdx + 1}`,
+            direzione: `verso ${lastStop}`,
+            lato: `direzione ${lastStop}`,
+            palina: `${lineObj ? lineObj.badge : lineId} · Corsa ${colIdx + 1}`,
+            giorni: "Lun–Sab",
+            capolineaArrivo: lastStop,
+            tappe
+          });
+        }
+      }
+      return generated;
     }
 
     function applyLanguage(langCode) {
@@ -2638,7 +3200,7 @@
       setText("whereTitle", t("whereTitle"));
       setText("whereSub", t("whereSub"));
       setText("gpsBtnText", t("gpsBtn"));
-      if (!state.selectedComune) {
+      if (!state.selectedPlace) {
         setText("stopSelectorLabel", t("stopPlaceholder"));
       }
       setText("clearStopBtnText", t("clearStopBtn"));
@@ -2697,6 +3259,9 @@
       setText("rem3", t("rem3"));
       setText("astralReleaseText", t("astralReleaseText"));
 
+      setText("tripModalTitle", t("tripModalTitle"));
+      setText("openLineFromTripText", t("openLineFromTripText"));
+
       setText("reportModalTitle", t("reportModalTitle"));
       setText("reportModalSub", t("reportModalSub"));
       setText("reportTypeLabel", t("reportTypeLabel"));
@@ -2710,7 +3275,7 @@
       setText("copyReportText", t("copyReportText"));
 
       syncDayModeUI();
-      if (state.selectedComune) renderArrivalsForComune(state.selectedComune);
+      if (state.selectedPlace) renderPlaceBoard(state.selectedPlace);
       renderComuniLines();
     }
 
@@ -2871,48 +3436,61 @@
       btn.addEventListener("click", () => applyContrastMode(btn.dataset.contrast));
     });
 
-    function renderFavComuni() {
+    // Preferiti Fermate / Comuni
+    function getFavPlaceKey(place) {
+      return `${place.type}:${place.id}`;
+    }
+
+    function renderFavStops() {
       const wrap = document.getElementById("favComuniWrap");
       const list = document.getElementById("favComuniList");
       if (!wrap || !list) return;
-      const validFavs = state.favComuni.filter(name => activeComuni.some(c => c.comune === name));
-      if (!validFavs.length) {
+      if (!state.favStops.length) {
         wrap.classList.add("hidden");
         list.innerHTML = "";
         return;
       }
       wrap.classList.remove("hidden");
-      list.innerHTML = validFavs.map(name => `
+      list.innerHTML = state.favStops.map((pl, idx) => `
         <span class="fav-chip">
-          <button type="button" class="fav-chip-open" data-open-fav-comune="${escapeHtml(name)}">${escapeHtml(name)}</button>
-          <button type="button" class="fav-chip-del" data-del-fav-comune="${escapeHtml(name)}" aria-label="${escapeHtml(name)}">✕</button>
+          <button type="button" class="fav-chip-open" data-open-fav-place="${idx}">${escapeHtml(pl.label)}</button>
+          <button type="button" class="fav-chip-del" data-del-fav-place="${idx}" aria-label="${escapeHtml(pl.label)}">✕</button>
         </span>
       `).join("");
     }
 
-    function toggleFavComune(name) {
-      const exists = state.favComuni.includes(name);
-      if (exists) {
-        state.favComuni = state.favComuni.filter(c => c !== name);
+    function toggleFavPlace(placeObj) {
+      const key = getFavPlaceKey(placeObj);
+      const idx = state.favStops.findIndex(p => getFavPlaceKey(p) === key);
+      if (idx !== -1) {
+        state.favStops.splice(idx, 1);
       } else {
-        state.favComuni = [name, ...state.favComuni].slice(0, 6);
+        state.favStops = [placeObj, ...state.favStops].slice(0, 6);
       }
-      writeJsonStorage(STORAGE_KEYS.favComuni, state.favComuni);
-      renderFavComuni();
-      if (state.selectedComune === name) renderArrivalsForComune(name);
+      writeJsonStorage(STORAGE_KEYS.favStops, state.favStops);
+      renderFavStops();
+      if (state.selectedPlace && getFavPlaceKey(state.selectedPlace) === key) {
+        renderPlaceBoard(state.selectedPlace);
+      }
     }
 
     const favComuniListEl = document.getElementById("favComuniList");
     if (favComuniListEl) {
       favComuniListEl.addEventListener("click", e => {
-        const openBtn = e.target.closest("[data-open-fav-comune]");
+        const openBtn = e.target.closest("[data-open-fav-place]");
         if (openBtn) {
-          renderArrivalsForComune(openBtn.dataset.openFavComune);
+          const item = state.favStops[Number(openBtn.dataset.openFavPlace)];
+          if (item) {
+            state.activeDirFilter = "ALL";
+            renderPlaceBoard(item);
+          }
           return;
         }
-        const delBtn = e.target.closest("[data-del-fav-comune]");
+        const delBtn = e.target.closest("[data-del-fav-place]");
         if (delBtn) {
-          toggleFavComune(delBtn.dataset.delFavComune);
+          state.favStops.splice(Number(delBtn.dataset.delFavPlace), 1);
+          writeJsonStorage(STORAGE_KEYS.favStops, state.favStops);
+          renderFavStops();
         }
       });
     }
@@ -3037,7 +3615,8 @@
     }
 
     function clearSelectedStop(notify = false) {
-      state.selectedComune = "";
+      state.selectedPlace = null;
+      state.activeDirFilter = "ALL";
       const stopLabel = document.getElementById("stopSelectorLabel");
       const clearBtn = document.getElementById("clearSelectedStopBtn");
       const filterInput = document.getElementById("stopFilterInput");
@@ -3062,81 +3641,342 @@
       clearSelectedStopBtn.addEventListener("click", () => clearSelectedStop(true));
     }
 
-    function renderArrivalsForComune(comuneName, distKm = null) {
-      const obj = activeComuni.find(c => c.comune === comuneName);
+    // SCHEDA FERMATA / COMUNE (Stile MuoviLazio con filtri direzione e prossime corse cliccabili)
+    function renderPlaceBoard(placeObj, distKm = null) {
       const container = document.getElementById("arrivalsContainer");
       const label = document.getElementById("stopSelectorLabel");
       const clearBtn = document.getElementById("clearSelectedStopBtn");
-      if (!obj || !container) return;
+      if (!placeObj || !container) return;
 
-      state.selectedComune = obj.comune;
-      if (label) {
-        label.textContent = distKm !== null
-          ? `${obj.comune} (CAP ${obj.cap}) · ~${distKm.toFixed(1)} km`
-          : `${obj.comune} (CAP ${obj.cap})`;
-      }
+      state.selectedPlace = placeObj;
       if (clearBtn) clearBtn.classList.remove("hidden");
 
-      const isSaved = state.favComuni.includes(obj.comune);
       const now = new Date();
-      const baseMin = now.getHours() * 60 + now.getMinutes();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
 
-      const headerBar = `
-        <div class="selected-bar">
-          <div style="font-size:0.86rem">
-            <strong>${escapeHtml(obj.comune)}</strong> <span class="linea-sub" style="display:inline">· ${(obj.linee || []).length} ${escapeHtml(t("navLinee").toLowerCase())}</span>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button type="button" class="btn-fav ${isSaved ? "saved" : ""}" data-toggle-fav-comune="${escapeHtml(obj.comune)}">
-              <span>${escapeHtml(isSaved ? t("savedFavBtn") : t("saveFavBtn"))}</span>
-            </button>
-            <button type="button" class="btn-secondary" style="padding:7px 11px;min-height:40px" data-share-comune="${escapeHtml(obj.comune)}">
-              <span>${escapeHtml(t("shareBtn"))} ↗</span>
-            </button>
-          </div>
-        </div>
-      `;
+      let titleMain = placeObj.label;
+      let metaText = placeObj.comune;
+      let kickerText = placeObj.type === "stop" ? t("stopKicker") : t("townHubKicker");
+      let lineIdsToCheck = [];
 
-      const linesHtml = (obj.linee || []).map((ln, idx) => {
-        const waitMin = ((idx * 9 + (baseMin % 14) + 4) % 28) + 2;
-        const arrTotal = baseMin + waitMin;
-        const hh = String(Math.floor((arrTotal % 1440) / 60)).padStart(2, "0");
-        const mm = String(arrTotal % 60).padStart(2, "0");
+      if (placeObj.type === "stop") {
+        const stopData = FERMATE_BY_ID.get(placeObj.id);
+        if (stopData) {
+          titleMain = stopData.fermata;
+          lineIdsToCheck = Array.isArray(stopData.lineeIds) ? stopData.lineeIds : [];
+          metaText = `${stopData.comune}${stopData.lato ? ` · ${stopData.lato}` : ""} · ${lineIdsToCheck.length} ${t("navLinee").toLowerCase()}`;
+        }
+      } else {
+        const cObj = COMUNI_BY_NAME.get(placeObj.comune.toLowerCase());
+        if (cObj) {
+          titleMain = cObj.comune;
+          lineIdsToCheck = (cObj.linee || []).map(l => l.id);
+          metaText = `CAP ${cObj.cap} · ${lineIdsToCheck.length} ${t("navLinee").toLowerCase()}`;
+        }
+      }
+
+      if (label) {
+        label.textContent = distKm !== null ? `${titleMain} · ~${distKm.toFixed(1)} km` : titleMain;
+      }
+
+      // Costruiamo l'elenco delle partenze reali dai dati dettagliati (o sintetici di fallback)
+      const departures = [];
+      const stopNameLower = titleMain.toLowerCase();
+
+      lineIdsToCheck.forEach(lineId => {
+        const lineObj = LINES_BY_ID.get(lineId);
+        const badgeLabel = lineObj ? lineObj.id : lineId;
+        const trips = getTripsForLine(lineId);
+
+        trips.forEach(trip => {
+          const tappe = Array.isArray(trip.tappe) ? trip.tappe : [];
+          let matchedStop = null;
+          if (placeObj.type === "stop") {
+            matchedStop = tappe.find(tp =>
+              (tp.stopId && tp.stopId === placeObj.id) ||
+              String(tp.fermata || "").toLowerCase().includes(stopNameLower)
+            );
+          } else {
+            matchedStop = tappe.find(tp =>
+              String(tp.fermata || "").toLowerCase().includes(placeObj.comune.toLowerCase())
+            ) || tappe[0];
+          }
+
+          if (matchedStop && matchedStop.ora) {
+            const stopMins = parseTimeToMins(matchedStop.ora);
+            if (stopMins !== null) {
+              const diff = stopMins >= nowMins ? (stopMins - nowMins) : (1440 - nowMins + stopMins);
+              departures.push({
+                lineId,
+                badgeLabel,
+                trip,
+                passTime: matchedStop.ora,
+                passMins: stopMins,
+                waitMins: diff
+              });
+            }
+          }
+        });
+      });
+
+      // Fallback se una linea non ha ancora orari per singola corsa nel JSON
+      if (!departures.length && placeObj.type === "comune") {
+        const cObj = COMUNI_BY_NAME.get(placeObj.comune.toLowerCase());
+        (cObj ? cObj.linee || [] : []).forEach((ln, idx) => {
+          const waitMin = ((idx * 9 + (nowMins % 14) + 4) % 28) + 2;
+          const arrTotal = nowMins + waitMin;
+          const hh = String(Math.floor((arrTotal % 1440) / 60)).padStart(2, "0");
+          const mm = String(arrTotal % 60).padStart(2, "0");
+          const syntheticTrip = {
+            idCorsa: `${ln.id}-est-${idx}`,
+            direzione: `verso ${ln.tratta}`,
+            lato: ln.tratta,
+            palina: `${ln.id} · Linea ${ln.badge}`,
+            giorni: "Lun–Sab",
+            capolineaArrivo: ln.tratta,
+            tappe: getTripsForLine(ln.id)[0]?.tappe || [
+              { fermata: `${cObj.comune} (Partenza)`, ora: `${hh}:${mm}` },
+              { fermata: ln.tratta, ora: "" }
+            ]
+          };
+          departures.push({
+            lineId: ln.id,
+            badgeLabel: ln.id,
+            trip: syntheticTrip,
+            passTime: `${hh}:${mm}`,
+            passMins: arrTotal % 1440,
+            waitMins: waitMin
+          });
+        });
+      }
+
+      departures.sort((a, b) => a.waitMins - b.waitMins);
+
+      // Raggruppa corse uguali per direzione+palina così da mostrare anche "poi HH:MM"
+      const filterTags = new Set();
+      departures.forEach(d => {
+        if (d.trip.direzione) filterTags.add(d.trip.direzione);
+        if (d.trip.palina) filterTags.add(d.trip.palina);
+      });
+      const filterList = ["ALL", ...Array.from(filterTags)];
+      if (!filterList.includes(state.activeDirFilter)) {
+        state.activeDirFilter = "ALL";
+      }
+
+      const filteredDeps = state.activeDirFilter === "ALL"
+        ? departures
+        : departures.filter(d => d.trip.direzione === state.activeDirFilter || d.trip.palina === state.activeDirFilter);
+
+      state.currentTripsRendered = filteredDeps;
+      const isSaved = state.favStops.some(p => getFavPlaceKey(p) === getFavPlaceKey(placeObj));
+
+      const chipsHtml = filterList.map(tag => {
+        const labelChip = tag === "ALL" ? t("filterAll") : tag;
+        const pressed = state.activeDirFilter === tag;
+        return `<button type="button" class="dir-chip" data-dir-filter="${escapeHtml(tag)}" aria-pressed="${pressed}">${escapeHtml(labelChip)}</button>`;
+      }).join("");
+
+      const rowsHtml = filteredDeps.map((dep, idx) => {
+        const nextSameDir = filteredDeps.slice(idx + 1).find(x => x.trip.direzione === dep.trip.direzione);
+        const nextHtml = nextSameDir
+          ? `<span class="dep-next">${escapeHtml(t("thenAt").replace("{t}", nextSameDir.passTime))}</span>`
+          : "";
         return `
-          <button type="button" class="arrival-item" data-arrival-line="${escapeHtml(ln.id)}" data-arrival-comune="${escapeHtml(obj.comune)}">
-            <div class="linea-main">
-              <span class="line-badge" style="background:${escapeHtml(ln.color || "#183A28")}">${escapeHtml(ln.badge)}</span>
-              <div>
-                <div class="linea-title">${escapeHtml(ln.tratta)}</div>
-                <div class="linea-sub">${escapeHtml(t("estPassage"))} <strong>${hh}:${mm}</strong> · ${escapeHtml(t("tapForStops"))} ›</div>
+          <button type="button" class="dep-row" data-open-trip-idx="${idx}">
+            <div class="dep-left">
+              <span class="dep-code-pill">${escapeHtml(dep.badgeLabel)}</span>
+              <div style="min-width:0">
+                <div class="dep-dest">${escapeHtml(dep.trip.direzione)}</div>
+                ${dep.trip.lato ? `<div class="dep-sub">${escapeHtml(dep.trip.lato)}</div>` : ""}
+                <div class="dep-days">${escapeHtml(dep.trip.giorni || "Lun–Sab")} · ${escapeHtml(t("tapForStops"))} ›</div>
               </div>
             </div>
-            <span class="eta-pill">⏱ ${escapeHtml(t("inMin").replace("{m}", waitMin))}</span>
+            <div class="dep-right">
+              <span class="dep-time-box">${escapeHtml(dep.passTime)}</span>
+              <span class="dep-eta">${escapeHtml(formatWaitEta(dep.waitMins))}</span>
+              ${nextHtml}
+            </div>
           </button>
         `;
       }).join("");
 
-      container.innerHTML = headerBar + linesHtml;
+      container.innerHTML = `
+        <div class="stop-board-wrap">
+          <div class="stop-board-head">
+            <div class="stop-kicker-row">
+              <div class="stop-pin-box" aria-hidden="true">
+                <svg class="svg-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path>
+                  <circle cx="12" cy="9.5" r="2.5"></circle>
+                </svg>
+              </div>
+              <div>
+                <div class="stop-kicker">${escapeHtml(kickerText)}</div>
+                <h3 class="stop-hero-name">${escapeHtml(titleMain)}</h3>
+              </div>
+            </div>
+            <p class="stop-meta-line">${escapeHtml(metaText)}</p>
+
+            <div class="stop-action-bar">
+              <button type="button" class="stop-action-btn primary-action" data-board-report="${escapeHtml(titleMain)}">
+                <span>⚠</span>
+                <span>${escapeHtml(t("openReportLabel"))}</span>
+              </button>
+              <button type="button" class="stop-action-btn" data-board-share="${escapeHtml(titleMain)}">
+                <span>↗</span>
+                <span>${escapeHtml(t("shareBtn"))}</span>
+              </button>
+              <button type="button" class="stop-action-btn ${isSaved ? "saved-action" : ""}" data-board-save="1">
+                <span>${isSaved ? "★" : "☆"}</span>
+                <span>${escapeHtml(isSaved ? t("savedShortBtn") : t("saveShortBtn"))}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="departures-panel">
+            <span class="departures-kicker">${escapeHtml(t("nextDeparturesKicker"))}</span>
+            ${filterList.length > 2 ? `<div class="dir-chips-row">${chipsHtml}</div>` : ""}
+            <div class="dep-list">${rowsHtml}</div>
+            <p class="departures-footnote">${escapeHtml(t("scheduledDisclaimer"))}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // MODALE "TUTTE LE FERMATE DELLA CORSA"
+    const tripModalBackdrop = document.getElementById("tripModalBackdrop");
+    const closeTripModalBtn = document.getElementById("closeTripModalBtn");
+    let currentModalLineId = "";
+    let currentModalComune = "";
+
+    function openTripModal(depItem) {
+      if (!tripModalBackdrop || !depItem) return;
+      const trip = depItem.trip;
+      const subtitleEl = document.getElementById("tripModalSubtitle");
+      const liveBannerEl = document.getElementById("tripLiveBanner");
+      const timelineEl = document.getElementById("tripTimelineList");
+
+      currentModalLineId = depItem.lineId;
+      currentModalComune = state.selectedPlace ? state.selectedPlace.comune : "";
+
+      if (subtitleEl) {
+        subtitleEl.textContent = `${depItem.badgeLabel} → ${trip.direzione.replace(/^verso\s+/i, "")}`;
+      }
+
+      const tappe = Array.isArray(trip.tappe) ? trip.tappe : [];
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+
+      // Determina la fermata corrente/prossima lungo la corsa
+      let nextIdx = tappe.findIndex(tp => {
+        const m = parseTimeToMins(tp.ora);
+        return m !== null && m >= nowMins;
+      });
+      if (nextIdx === -1 && tappe.length > 0) {
+        nextIdx = Math.max(0, tappe.length - 2);
+      }
+
+      if (liveBannerEl) {
+        const nextStop = tappe[nextIdx];
+        if (nextStop && nextStop.ora) {
+          liveBannerEl.textContent = t("nextStopLiveTpl")
+            .replace("{s}", nextStop.fermata)
+            .replace("{t}", nextStop.ora);
+          liveBannerEl.classList.remove("hidden");
+        } else {
+          liveBannerEl.classList.add("hidden");
+        }
+      }
+
+      if (timelineEl) {
+        timelineEl.innerHTML = tappe.map((tp, i) => {
+          const isLast = i === tappe.length - 1;
+          const isCurrent = i === nextIdx;
+          const isPassed = i < nextIdx;
+          const cls = [
+            "trip-stop-item",
+            isPassed ? "passed" : "",
+            isCurrent ? "current" : "",
+            isLast ? "terminal" : ""
+          ].filter(Boolean).join(" ");
+
+          const subLine = isLast && tp.ora
+            ? `<span class="trip-stop-sub">${escapeHtml(t("arrivalTerminalLabel"))} ${escapeHtml(tp.ora)}</span>`
+            : "";
+
+          return `
+            <li class="${cls}">
+              <span class="trip-dot" aria-hidden="true"></span>
+              <div>
+                <span class="trip-stop-name">${escapeHtml(tp.fermata)}</span>
+                ${subLine}
+              </div>
+              <span class="trip-stop-time">${escapeHtml(tp.ora || "—")}</span>
+            </li>
+          `;
+        }).join("");
+      }
+
+      tripModalBackdrop.classList.remove("hidden");
+      if (closeTripModalBtn) closeTripModalBtn.focus();
+    }
+
+    function closeTripModal() {
+      if (tripModalBackdrop) tripModalBackdrop.classList.add("hidden");
+    }
+
+    if (closeTripModalBtn) closeTripModalBtn.addEventListener("click", closeTripModal);
+    if (tripModalBackdrop) {
+      tripModalBackdrop.addEventListener("click", e => {
+        if (e.target === tripModalBackdrop) closeTripModal();
+      });
+    }
+
+    const openLineFromTripBtn = document.getElementById("openLineFromTripBtn");
+    if (openLineFromTripBtn) {
+      openLineFromTripBtn.addEventListener("click", () => {
+        closeTripModal();
+        if (currentModalLineId) {
+          setTab("linee");
+          openLineDetail(currentModalLineId, currentModalComune);
+        }
+      });
     }
 
     const arrivalsContainer = document.getElementById("arrivalsContainer");
     if (arrivalsContainer) {
       arrivalsContainer.addEventListener("click", e => {
-        const favBtn = e.target.closest("[data-toggle-fav-comune]");
-        if (favBtn) {
-          toggleFavComune(favBtn.dataset.toggleFavComune);
+        const dirBtn = e.target.closest("[data-dir-filter]");
+        if (dirBtn && state.selectedPlace) {
+          state.activeDirFilter = dirBtn.dataset.dirFilter;
+          renderPlaceBoard(state.selectedPlace);
           return;
         }
-        const shareBtn = e.target.closest("[data-share-comune]");
-        if (shareBtn) {
-          const c = shareBtn.dataset.shareComune;
-          shareOrCopy(`Muoviti Tuscia — ${c}`, `UDR 6 · ${c}`, { comune: c });
+        const repBtn = e.target.closest("[data-board-report]");
+        if (repBtn) {
+          const ctxInput = document.getElementById("reportContextInput");
+          if (ctxInput) ctxInput.value = repBtn.dataset.boardReport;
+          openReportModal();
           return;
         }
-        const btn = e.target.closest("[data-arrival-line]");
-        if (!btn) return;
-        setTab("linee");
-        openLineDetail(btn.dataset.arrivalLine, btn.dataset.arrivalComune);
+        const shareBtn = e.target.closest("[data-board-share]");
+        if (shareBtn && state.selectedPlace) {
+          const params = state.selectedPlace.type === "stop"
+            ? { fermata: state.selectedPlace.id }
+            : { comune: state.selectedPlace.comune };
+          shareOrCopy(`Muoviti Tuscia — ${shareBtn.dataset.boardShare}`, `Orari UDR 6 · ${shareBtn.dataset.boardShare}`, params);
+          return;
+        }
+        const saveBtn = e.target.closest("[data-board-save]");
+        if (saveBtn && state.selectedPlace) {
+          toggleFavPlace(state.selectedPlace);
+          return;
+        }
+        const depBtn = e.target.closest("[data-open-trip-idx]");
+        if (depBtn) {
+          const depItem = state.currentTripsRendered[Number(depBtn.dataset.openTripIdx)];
+          if (depItem) openTripModal(depItem);
+        }
       });
     }
 
@@ -3156,23 +3996,59 @@
       const isFiveDigitCap = /^\d{5}$/.test(q);
       const box = document.getElementById("stopOptionsContainer");
       if (!box) return;
-      const matches = activeComuni
+
+      const items = [];
+
+      // 1. Fermate specifiche (es. Via Roma Via Menghini)
+      activeFermate.forEach(fm => {
+        const hit = !q ||
+          fm.fermata.toLowerCase().includes(q) ||
+          fm.comune.toLowerCase().includes(q) ||
+          (Array.isArray(fm.alias) && fm.alias.some(a => a.includes(q) || q.includes(a))) ||
+          (Array.isArray(fm.lineeIds) && fm.lineeIds.some(lid => lid.toLowerCase().includes(q)));
+
+        if (hit && (q || fm.comune === "Nepi")) {
+          const rank = fm.fermata.toLowerCase().startsWith(q) ? 0 : 1;
+          items.push({
+            type: "stop",
+            id: fm.id,
+            label: `${fm.fermata} (${fm.comune})`,
+            comune: fm.comune,
+            title: fm.fermata,
+            badge: `${t("stopKicker")} · ${fm.comune}`,
+            sub: `${fm.lato || fm.comune} · ${(fm.lineeIds || []).join(", ")}`,
+            rank
+          });
+        }
+      });
+
+      // 2. Comuni della rete
+      activeComuni
         .filter(c =>
           !q ||
           c.comune.toLowerCase().includes(q) ||
           (isFiveDigitCap && c.cap === q) ||
           (c.linee || []).some(l => matchesLineTerm(l, q))
         )
-        .sort((a, b) => {
-          if (!q) return a.comune.localeCompare(b.comune, "it");
-          const diff = scoreComuneMatch(a, q) - scoreComuneMatch(b, q);
-          return diff !== 0 ? diff : a.comune.localeCompare(b.comune, "it");
+        .forEach(c => {
+          items.push({
+            type: "comune",
+            id: c.comune,
+            label: c.comune,
+            comune: c.comune,
+            title: c.comune,
+            badge: `CAP ${c.cap}`,
+            sub: `${t("navLinee")}: ${(c.linee || []).map(l => l.badge).join(", ")}`,
+            rank: q ? scoreComuneMatch(c, q) + 0.5 : 2
+          });
         });
 
-      box.innerHTML = matches.map(c => `
-        <button type="button" role="option" class="dropdown-item" data-pick-comune="${escapeHtml(c.comune)}">
-          <span><strong>${escapeHtml(c.comune)}</strong> <span class="dropdown-sub">CAP ${escapeHtml(c.cap)}</span></span>
-          <span class="dropdown-sub">${escapeHtml(t("navLinee"))}: ${(c.linee || []).map(l => escapeHtml(l.badge)).join(", ")}</span>
+      items.sort((a, b) => a.rank - b.rank || a.title.localeCompare(b.title, "it"));
+
+      box.innerHTML = items.slice(0, 30).map(it => `
+        <button type="button" role="option" class="dropdown-item" data-pick-type="${escapeHtml(it.type)}" data-pick-id="${escapeHtml(it.id)}" data-pick-label="${escapeHtml(it.label)}" data-pick-comune="${escapeHtml(it.comune)}">
+          <span><strong>${escapeHtml(it.title)}</strong> <span class="dropdown-sub">(${escapeHtml(it.badge)})</span></span>
+          <span class="dropdown-sub">${escapeHtml(it.sub)}</span>
         </button>
       `).join("") || `<div class="dropdown-item"><span class="dropdown-sub">${escapeHtml(t("noStopMatch"))}</span></div>`;
     }
@@ -3180,9 +4056,15 @@
     const stopOptionsContainer = document.getElementById("stopOptionsContainer");
     if (stopOptionsContainer) {
       stopOptionsContainer.addEventListener("click", e => {
-        const item = e.target.closest("[data-pick-comune]");
+        const item = e.target.closest("[data-pick-id]");
         if (!item) return;
-        renderArrivalsForComune(item.dataset.pickComune);
+        state.activeDirFilter = "ALL";
+        renderPlaceBoard({
+          type: item.dataset.pickType,
+          id: item.dataset.pickId,
+          label: item.dataset.pickLabel,
+          comune: item.dataset.pickComune
+        });
         closeAllDropdowns();
       });
     }
@@ -3242,7 +4124,9 @@
       gpsNotice.addEventListener("click", e => {
         const btn = e.target.closest("[data-quick-comune]");
         if (!btn) return;
-        renderArrivalsForComune(btn.dataset.quickComune);
+        const cName = btn.dataset.quickComune;
+        state.activeDirFilter = "ALL";
+        renderPlaceBoard({ type: "comune", id: cName, label: cName, comune: cName });
       });
     }
 
@@ -3260,6 +4144,31 @@
             if (gpsBtnText) gpsBtnText.textContent = t("gpsBtn");
             if (gpsNotice) gpsNotice.classList.add("hidden");
             const { latitude, longitude } = pos.coords;
+
+            // Cerca prima la fermata specifica più vicina entro 1.5 km, altrimenti il Comune più vicino
+            let bestStop = null;
+            let bestStopDist = Infinity;
+            for (const fm of activeFermate) {
+              if (typeof fm.lat !== "number" || typeof fm.lng !== "number") continue;
+              const d = haversineKm(latitude, longitude, fm.lat, fm.lng);
+              if (d < bestStopDist) {
+                bestStopDist = d;
+                bestStop = fm;
+              }
+            }
+
+            if (bestStop && bestStopDist <= 1.5) {
+              state.activeDirFilter = "ALL";
+              renderPlaceBoard({
+                type: "stop",
+                id: bestStop.id,
+                label: `${bestStop.fermata} (${bestStop.comune})`,
+                comune: bestStop.comune
+              }, bestStopDist);
+              showToast(`${bestStop.fermata} (${bestStopDist.toFixed(1)} km)`);
+              return;
+            }
+
             let best = activeComuni[0];
             let bestDist = Infinity;
             for (const c of activeComuni) {
@@ -3271,7 +4180,8 @@
               }
             }
             if (best) {
-              renderArrivalsForComune(best.comune, bestDist);
+              state.activeDirFilter = "ALL";
+              renderPlaceBoard({ type: "comune", id: best.comune, label: best.comune, comune: best.comune }, bestDist);
               showToast(`${best.comune} (${bestDist.toFixed(1)} km)`);
             }
           },
@@ -3313,6 +4223,20 @@
       return out.join(" ").trim();
     }
 
+    function findNearestStopInComune(comuneName, hintText = "") {
+      const candidates = activeFermate.filter(f => f.comune.toLowerCase() === comuneName.toLowerCase());
+      if (!candidates.length) return null;
+      const hint = hintText.toLowerCase();
+      if (hint) {
+        const directMatch = candidates.find(f =>
+          f.fermata.toLowerCase().includes(hint) ||
+          (Array.isArray(f.alias) && f.alias.some(a => hint.includes(a) || a.includes(hint)))
+        );
+        if (directMatch) return directMatch;
+      }
+      return candidates[0];
+    }
+
     function buildSearchSuggestions(rawQuery) {
       const q = rawQuery.replace(/\(.*?\)/g, "").trim().toLowerCase();
       if (!q) return [];
@@ -3320,21 +4244,17 @@
 
       const results = [];
 
-      UDR6_LUOGHI.forEach(lg => {
-        const lblLow = lg.label.toLowerCase();
-        const mainPlace = lg.label.replace(/\(.*?\)/g, "").trim().toLowerCase();
-        const hitAlias = lg.alias.some(a => a.includes(q) || q.includes(a));
+      activeFermate.forEach(lg => {
+        const lblLow = `${lg.fermata} (${lg.comune})`.toLowerCase();
+        const mainPlace = lg.fermata.toLowerCase();
+        const hitAlias = Array.isArray(lg.alias) && lg.alias.some(a => a.includes(q) || q.includes(a));
         if (lblLow.includes(q) || mainPlace.includes(q) || hitAlias) {
-          const priority = mainPlace.startsWith(q) || lg.alias.some(a => a.startsWith(q)) ? 0.5 : 2.5;
-          const parentComune = COMUNI_BY_NAME.get(lg.comune.toLowerCase());
-          const lineBadges = parentComune
-            ? (parentComune.linee || []).filter(l => lg.lineIds.includes(l.id)).map(l => l.badge)
-            : [];
+          const priority = mainPlace.startsWith(q) || (Array.isArray(lg.alias) && lg.alias.some(a => a.startsWith(q))) ? 0.4 : 2.2;
           results.push({
-            value: lg.label,
-            title: lg.label,
-            badgeText: lg.rail ? `🚆 ${lg.rail}` : lg.comune,
-            sub: `${lg.comune} · ${lineBadges.join(", ") || "UDR 6"}`,
+            value: `${lg.fermata} (${lg.comune})`,
+            title: `${lg.fermata} (${lg.comune})`,
+            badgeText: lg.interscambioTreno ? `🚆 ${lg.interscambioTreno}` : t("stopKicker"),
+            sub: `${lg.comune} · ${(lg.lineeIds || []).join(", ") || "UDR 6"}`,
             priority
           });
         }
@@ -3344,12 +4264,15 @@
       const matchedComune = detectComuneInText(q);
       if (hasStreetWord && matchedComune) {
         const streetPart = removeComuneToken(q, matchedComune.comune).replace(/\b\w/g, ch => ch.toUpperCase());
+        const nearestStop = findNearestStopInComune(matchedComune.comune, streetPart);
         const combinedLabel = streetPart ? `${streetPart} (${matchedComune.comune})` : matchedComune.comune;
         results.push({
           value: combinedLabel,
           title: combinedLabel,
           badgeText: matchedComune.comune,
-          sub: (matchedComune.linee || []).map(l => `${l.badge} · ${l.tratta}`).join(" | "),
+          sub: nearestStop
+            ? `${t("stopKicker")}: ${nearestStop.fermata} · ${(matchedComune.linee || []).map(l => l.badge).join(", ")}`
+            : (matchedComune.linee || []).map(l => `${l.badge} · ${l.tratta}`).join(" | "),
           priority: 0.25
         });
       }
@@ -3449,6 +4372,7 @@
       if (e.key === "Escape") {
         closeAllDropdowns();
         closeReportModal();
+        closeTripModal();
       }
     });
 
@@ -3510,27 +4434,28 @@
         };
       }
 
-      const luogoHit = UDR6_LUOGHI.find(lg => {
-        const mainPlace = lg.label.replace(/\(.*?\)/g, "").trim().toLowerCase();
+      const luogoHit = activeFermate.find(lg => {
+        const fullLbl = `${lg.fermata} (${lg.comune})`.toLowerCase();
+        const mainPlace = lg.fermata.toLowerCase();
         return (
-          lg.label.toLowerCase() === fullClean ||
+          fullLbl === fullClean ||
           mainPlace === noParen ||
           mainPlace.includes(noParen) ||
-          lg.alias.some(a => a === noParen || noParen.includes(a))
+          (Array.isArray(lg.alias) && lg.alias.some(a => a === noParen || noParen.includes(a)))
         );
       });
       if (luogoHit) {
         const cObj = COMUNI_BY_NAME.get(luogoHit.comune.toLowerCase());
         if (cObj) {
           return {
-            displayName: luogoHit.label,
+            displayName: `${luogoHit.fermata} (${luogoHit.comune})`,
             comuneObj: cObj,
             isSpecificPlace: true,
             isFreeAddress: false,
-            nearestStopLabel: luogoHit.label,
+            nearestStopLabel: `${luogoHit.fermata} (${luogoHit.comune})`,
             nearestDistKm: 0,
-            preferredLineIds: luogoHit.lineIds,
-            railNote: luogoHit.rail || null,
+            preferredLineIds: luogoHit.lineeIds || null,
+            railNote: luogoHit.interscambioTreno || null,
             lat: luogoHit.lat,
             lng: luogoHit.lng
           };
@@ -3540,6 +4465,7 @@
       const embeddedComune = detectComuneInText(fullClean);
       if (embeddedComune) {
         const streetOnly = removeComuneToken(fullClean, embeddedComune.comune);
+        const nearestStop = findNearestStopInComune(embeddedComune.comune, streetOnly);
         const formattedStreet = streetOnly
           ? `${streetOnly.replace(/\b\w/g, ch => ch.toUpperCase())} (${embeddedComune.comune})`
           : embeddedComune.comune;
@@ -3548,12 +4474,12 @@
           comuneObj: embeddedComune,
           isSpecificPlace: Boolean(streetOnly),
           isFreeAddress: Boolean(streetOnly),
-          nearestStopLabel: streetOnly ? embeddedComune.comune : null,
-          nearestDistKm: streetOnly ? 0.6 : null,
-          preferredLineIds: null,
+          nearestStopLabel: nearestStop ? `${nearestStop.fermata} (${nearestStop.comune})` : (streetOnly ? embeddedComune.comune : null),
+          nearestDistKm: streetOnly ? 0.3 : null,
+          preferredLineIds: nearestStop && nearestStop.lineeIds ? nearestStop.lineeIds : null,
           railNote: null,
-          lat: embeddedComune.lat,
-          lng: embeddedComune.lng
+          lat: nearestStop ? nearestStop.lat : embeddedComune.lat,
+          lng: nearestStop ? nearestStop.lng : embeddedComune.lng
         };
       }
 
@@ -3640,8 +4566,8 @@
           return;
         }
 
-        const distKm = Math.max(1.2, haversineKm(fromLoc.lat, fromLoc.lng, toLoc.lat, toLoc.lng));
-        const estMins = Math.max(8, Math.round(distKm * 1.9 + 5));
+        const distKm = Math.max(0.8, haversineKm(fromLoc.lat, fromLoc.lng, toLoc.lat, toLoc.lng));
+        const estMins = Math.max(6, Math.round(distKm * 1.9 + 4));
         const routeSaved = state.favRoutes.some(
           r => r.from.toLowerCase() === fromLoc.displayName.toLowerCase() && r.to.toLowerCase() === toLoc.displayName.toLowerCase()
         );
@@ -3662,10 +4588,10 @@
 
         const addressNotes = [];
         if (fromLoc.isFreeAddress && fromLoc.nearestStopLabel) {
-          addressNotes.push(`<strong>${escapeHtml(fromLoc.displayName)}</strong> → <strong>${escapeHtml(fromLoc.nearestStopLabel)}</strong>`);
+          addressNotes.push(`<strong>${escapeHtml(fromLoc.displayName)}</strong> → ${escapeHtml(t("stopKicker"))}: <strong>${escapeHtml(fromLoc.nearestStopLabel)}</strong>`);
         }
         if (toLoc.isFreeAddress && toLoc.nearestStopLabel) {
-          addressNotes.push(`<strong>${escapeHtml(toLoc.displayName)}</strong> → <strong>${escapeHtml(toLoc.nearestStopLabel)}</strong>`);
+          addressNotes.push(`<strong>${escapeHtml(toLoc.displayName)}</strong> → ${escapeHtml(t("stopKicker"))}: <strong>${escapeHtml(toLoc.nearestStopLabel)}</strong>`);
         }
         if (fromLoc.railNote) addressNotes.push(`🚆 ${escapeHtml(fromLoc.railNote)}`);
         if (toLoc.railNote) addressNotes.push(`🚆 ${escapeHtml(toLoc.railNote)}`);
@@ -4061,7 +4987,7 @@
 
     function openLineDetail(lineId, comuneName) {
       const comuneObj = activeComuni.find(c => c.comune === comuneName) || activeComuni.find(c => (c.linee || []).some(l => l.id === lineId));
-      const lineaObj = comuneObj ? (comuneObj.linee || []).find(l => l.id === lineId) || (comuneObj.linee || [])[0] : null;
+      const lineaObj = LINES_BY_ID.get(lineId) || (comuneObj ? (comuneObj.linee || []).find(l => l.id === lineId) || (comuneObj.linee || [])[0] : null);
       const box = document.getElementById("lineDetailBox");
       if (!lineaObj || !box) return;
 
@@ -4190,21 +5116,22 @@
             <span style="font-size:0.74rem;opacity:0.85">CAP ${escapeHtml(c.cap)}</span>
           </div>
           ${c.linee.map(l => {
-            const corseGiorno = Math.max(1, Math.round((Number(l.corse) || 1) * factor));
+            const fullLine = LINES_BY_ID.get(l.id) || l;
+            const corseGiorno = Math.max(1, Math.round((Number(fullLine.corse) || 1) * factor));
             const internal = LINE_INTERNAL_DATA[l.id];
-            const variantiCount = Array.isArray(l.percorsi)
-              ? l.percorsi.length
+            const variantiCount = Array.isArray(fullLine.percorsi)
+              ? fullLine.percorsi.length
               : (internal && Array.isArray(internal.percorsi) ? internal.percorsi.length : 1);
-            const kmTxt = l.kmMax ? ` · ${l.kmMax}` : "";
+            const kmTxt = fullLine.kmMax ? ` · ${fullLine.kmMax}` : "";
             const subInfo = variantiCount > 1
               ? `${corseGiorno} ${t("runsWord")} · ${variantiCount} ${t("variantsWord")}${kmTxt}`
               : `${corseGiorno} ${t("runsWord")}${kmTxt}`;
             return `
               <button type="button" class="linea-row" data-line-id="${escapeHtml(l.id)}" data-comune-name="${escapeHtml(c.comune)}">
                 <div class="linea-main">
-                  <span class="line-badge" style="background:${escapeHtml(l.color || "#183A28")}">${escapeHtml(l.badge)}</span>
+                  <span class="line-badge" style="background:${escapeHtml(fullLine.color || "#183A28")}">${escapeHtml(fullLine.badge)}</span>
                   <div>
-                    <div class="linea-title">${escapeHtml(l.tratta)}</div>
+                    <div class="linea-title">${escapeHtml(fullLine.tratta)}</div>
                     <div class="linea-sub">${escapeHtml(subInfo)}</div>
                   </div>
                 </div>
@@ -4230,7 +5157,7 @@
         state.dayMode = btn.dataset.day;
         syncDayModeUI();
         renderComuniLines();
-        if (state.selectedComune) renderArrivalsForComune(state.selectedComune);
+        if (state.selectedPlace) renderPlaceBoard(state.selectedPlace);
       });
     });
 
@@ -4267,7 +5194,7 @@
       const ctxInput = document.getElementById("reportContextInput");
       if (ctxInput && !ctxInput.value.trim()) {
         const parts = [];
-        if (state.selectedComune) parts.push(state.selectedComune);
+        if (state.selectedPlace) parts.push(state.selectedPlace.label);
         if (state.lineQuery) parts.push(state.lineQuery);
         ctxInput.value = parts.join(" · ");
       }
@@ -4290,7 +5217,7 @@
       const subject = `[Muoviti Tuscia] ${tipo} - ${contesto}`;
       const body = [
         `Tipo: ${tipo}`,
-        `Comune / Linea: ${contesto}`,
+        `Fermata / Comune / Linea: ${contesto}`,
         `Giornata visualizzata: ${state.dayMode}`,
         `Dettagli:`,
         note
@@ -4349,6 +5276,7 @@
       }
     }
 
+    // Merge non distruttivo: unisce i Comuni e le Fermate di dati-udr6.json con i 54 Comuni integrati
     async function loadExternalDataJson() {
       try {
         const res = await fetch("./dati-udr6.json", { cache: "no-store" });
@@ -4365,21 +5293,37 @@
             periodEl.textContent = `T Mobility srl · Astral S.p.A. · ${data.orarioPeriodo.trim()}`;
           }
         }
+
+        if (Array.isArray(data.fermateDettaglio) && data.fermateDettaglio.length > 0) {
+          const mergedStops = new Map(FALLBACK_FERMATE.map(f => [f.id, f]));
+          data.fermateDettaglio.forEach(f => {
+            if (f && typeof f.id === "string" && typeof f.fermata === "string") {
+              mergedStops.set(f.id, f);
+            }
+          });
+          activeFermate = Array.from(mergedStops.values());
+        }
+
         if (Array.isArray(data.comuni) && data.comuni.length > 0) {
           const validComuni = data.comuni.filter(
             c => c && typeof c.comune === "string" && c.comune.trim() && Array.isArray(c.linee)
           );
           if (validComuni.length > 0) {
-            activeComuni = validComuni;
-            rebuildIndexes();
-            applyLanguage(state.lang);
-            renderFavComuni();
-            renderStopOptions(stopFilterInput ? stopFilterInput.value : "");
-            renderComuniLines();
-            if (state.selectedComune) {
-              renderArrivalsForComune(state.selectedComune);
-            }
+            const mergedMap = new Map(FALLBACK_COMUNI.map(c => [c.comune.toLowerCase(), c]));
+            validComuni.forEach(c => {
+              mergedMap.set(c.comune.toLowerCase(), c);
+            });
+            activeComuni = Array.from(mergedMap.values()).sort((a, b) => a.comune.localeCompare(b.comune, "it"));
           }
+        }
+
+        rebuildIndexes();
+        applyLanguage(state.lang);
+        renderFavStops();
+        renderStopOptions(stopFilterInput ? stopFilterInput.value : "");
+        renderComuniLines();
+        if (state.selectedPlace) {
+          renderPlaceBoard(state.selectedPlace);
         }
       } catch (_) {}
     }
@@ -4387,11 +5331,23 @@
     function applyUrlDeepLinks() {
       try {
         const params = new URLSearchParams(window.location.search);
+        const paramFermata = params.get("fermata");
         const paramLinea = params.get("linea");
         const paramComune = params.get("comune");
         const paramDa = params.get("da");
         const paramA = params.get("a");
 
+        if (paramFermata && FERMATE_BY_ID.has(paramFermata)) {
+          const fm = FERMATE_BY_ID.get(paramFermata);
+          setTab("percorsi");
+          renderPlaceBoard({
+            type: "stop",
+            id: fm.id,
+            label: `${fm.fermata} (${fm.comune})`,
+            comune: fm.comune
+          });
+          return;
+        }
         if (paramLinea) {
           setTab("linee");
           openLineDetail(paramLinea, paramComune || "");
@@ -4399,7 +5355,7 @@
         }
         if (paramComune) {
           setTab("percorsi");
-          renderArrivalsForComune(paramComune);
+          renderPlaceBoard({ type: "comune", id: paramComune, label: paramComune, comune: paramComune });
           return;
         }
         if (paramDa && paramA) {
@@ -4460,7 +5416,7 @@
       const detailBox = document.getElementById("lineDetailBox");
       if (detailBox) detailBox.classList.add("hidden");
       applyLanguage(state.lang);
-      renderFavComuni();
+      renderFavStops();
       renderFavRoutes();
       renderComuniLines();
       setTab(state.tab);
