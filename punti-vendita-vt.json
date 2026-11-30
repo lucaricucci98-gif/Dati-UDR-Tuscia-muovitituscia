@@ -1,0 +1,1687 @@
+{
+  "provincia": "VT",
+  "totale": 210,
+  "comuniCoperti": 56,
+  "puntiVendita": [
+    {
+      "n": 1,
+      "ragioneSociale": "BAIOCCO MARIA TERESA",
+      "indirizzo": "PIAZZA GIROLAMO FABRIZIO 10",
+      "cap": "01021",
+      "comune": "Acquapendente",
+      "provincia": "VT"
+    },
+    {
+      "n": 2,
+      "ragioneSociale": "BONAMICI LAURA",
+      "indirizzo": "VIA CESARE BATTISTI 1",
+      "cap": "01021",
+      "comune": "Acquapendente",
+      "provincia": "VT"
+    },
+    {
+      "n": 3,
+      "ragioneSociale": "COSTANTINI MASSIMO",
+      "indirizzo": "VIA XV MAGGIO 34",
+      "cap": "01021",
+      "comune": "Acquapendente",
+      "provincia": "VT"
+    },
+    {
+      "n": 4,
+      "ragioneSociale": "LOMBARDELLI SAMANTHA",
+      "indirizzo": "VIA GUGLIELMO MARCONI 62/64",
+      "cap": "01021",
+      "comune": "Acquapendente",
+      "provincia": "VT"
+    },
+    {
+      "n": 5,
+      "ragioneSociale": "BARTOLACCI CRISTIANA",
+      "indirizzo": "VIA VITTORIO EMANUELE 23",
+      "cap": "01010",
+      "comune": "Arlena di Castro",
+      "provincia": "VT"
+    },
+    {
+      "n": 6,
+      "ragioneSociale": "ARCIERO FRANCESCO",
+      "indirizzo": "CORSO GIUSEPPE MAZZINI 71/A",
+      "cap": "01022",
+      "comune": "Bagnoregio",
+      "provincia": "VT"
+    },
+    {
+      "n": 7,
+      "ragioneSociale": "CROCOLI ANNA MARIA",
+      "indirizzo": "VIA DIVINO AMORE 4",
+      "cap": "01022",
+      "comune": "Bagnoregio",
+      "provincia": "VT"
+    },
+    {
+      "n": 8,
+      "ragioneSociale": "MACCHIONI VALENTINA",
+      "indirizzo": "LARGO FIDANZA 4/5",
+      "cap": "01022",
+      "comune": "Bagnoregio",
+      "provincia": "VT"
+    },
+    {
+      "n": 9,
+      "ragioneSociale": "PIERONI SANDRA",
+      "indirizzo": "PIAZZA CAVALIERI DI VITTORIO VENETO 3",
+      "cap": "01022",
+      "comune": "Bagnoregio",
+      "provincia": "VT"
+    },
+    {
+      "n": 10,
+      "ragioneSociale": "COCCHI FRANCESCA",
+      "indirizzo": "VIALE IV NOVEMBRE SNC",
+      "cap": "01010",
+      "comune": "Barbarano Romano",
+      "provincia": "VT"
+    },
+    {
+      "n": 11,
+      "ragioneSociale": "BIGRI SRL",
+      "indirizzo": "STRADA STATALE 675 UMBRO-LAZIALE KM. 40,940 SNC",
+      "cap": "01030",
+      "comune": "Bassano in Teverina",
+      "provincia": "VT"
+    },
+    {
+      "n": 12,
+      "ragioneSociale": "PICCIALUTI ROMINA",
+      "indirizzo": "PIAZZA SAN ROCCO 4",
+      "cap": "01030",
+      "comune": "Bassano in Teverina",
+      "provincia": "VT"
+    },
+    {
+      "n": 13,
+      "ragioneSociale": "ROSA GUERINO",
+      "indirizzo": "VIA SAN VINCENZO 71",
+      "cap": "01030",
+      "comune": "Bassano Romano",
+      "provincia": "VT"
+    },
+    {
+      "n": 14,
+      "ragioneSociale": "ZAVALLONI GIORGIA",
+      "indirizzo": "VIA ROMA 104",
+      "cap": "01030",
+      "comune": "Bassano Romano",
+      "provincia": "VT"
+    },
+    {
+      "n": 15,
+      "ragioneSociale": "MONTINI FIORELLA",
+      "indirizzo": "VIA ROMA 65",
+      "cap": "01010",
+      "comune": "Blera",
+      "provincia": "VT"
+    },
+    {
+      "n": 16,
+      "ragioneSociale": "ANSELMI ROMINA",
+      "indirizzo": "PIAZZA DEI MONALDESCHI 11",
+      "cap": "01023",
+      "comune": "Bolsena",
+      "provincia": "VT"
+    },
+    {
+      "n": 17,
+      "ragioneSociale": "DI MARIO AZZURRA",
+      "indirizzo": "VIA LAZIO 30",
+      "cap": "01030",
+      "comune": "Calcata",
+      "provincia": "VT"
+    },
+    {
+      "n": 18,
+      "ragioneSociale": "FOGLIETTA LEONILDE",
+      "indirizzo": "PIAZZA GIUSEPPE GARIBALDI 11",
+      "cap": "01030",
+      "comune": "Canepina",
+      "provincia": "VT"
+    },
+    {
+      "n": 19,
+      "ragioneSociale": "IMPRODA ENRICO",
+      "indirizzo": "VIA PIAVE 16",
+      "cap": "01011",
+      "comune": "Canino",
+      "provincia": "VT"
+    },
+    {
+      "n": 20,
+      "ragioneSociale": "LORETANI MATTEO",
+      "indirizzo": "VIA GIUSEPPE GARIBALDI 76",
+      "cap": "01011",
+      "comune": "Canino",
+      "provincia": "VT"
+    },
+    {
+      "n": 21,
+      "ragioneSociale": "ROMANI GIANLUIGI",
+      "indirizzo": "VIA GIACOMO MATTEOTTI 17",
+      "cap": "01011",
+      "comune": "Canino",
+      "provincia": "VT"
+    },
+    {
+      "n": 22,
+      "ragioneSociale": "BRACHETTI ANTONELLA",
+      "indirizzo": "VIALE REGINA MARGHERITA 10",
+      "cap": "01010",
+      "comune": "Capodimonte",
+      "provincia": "VT"
+    },
+    {
+      "n": 23,
+      "ragioneSociale": "PANNUCCI MIRIAM",
+      "indirizzo": "VIA GUGLIELMO MARCONI 66",
+      "cap": "01010",
+      "comune": "Capodimonte",
+      "provincia": "VT"
+    },
+    {
+      "n": 24,
+      "ragioneSociale": "LUCARINI FABRIZIO",
+      "indirizzo": "VIALE NARDINI 8",
+      "cap": "01012",
+      "comune": "Capranica",
+      "provincia": "VT"
+    },
+    {
+      "n": 25,
+      "ragioneSociale": "MUSETTI GIUSEPPE",
+      "indirizzo": "VIA GIACOMO MATTEOTTI 18",
+      "cap": "01012",
+      "comune": "Capranica",
+      "provincia": "VT"
+    },
+    {
+      "n": 26,
+      "ragioneSociale": "CECCHINI AMBRA",
+      "indirizzo": "PIAZZA ROMEO ROMEI 2",
+      "cap": "01032",
+      "comune": "Caprarola",
+      "provincia": "VT"
+    },
+    {
+      "n": 27,
+      "ragioneSociale": "NESTA GAIA",
+      "indirizzo": "PIAZZA DEL VIGNOLA 9",
+      "cap": "01032",
+      "comune": "Caprarola",
+      "provincia": "VT"
+    },
+    {
+      "n": 28,
+      "ragioneSociale": "PERNORIO EMANUELA LUCIA",
+      "indirizzo": "PIAZZA MARTIRI DELLA LIBERTA 28",
+      "cap": "01032",
+      "comune": "Caprarola",
+      "provincia": "VT"
+    },
+    {
+      "n": 29,
+      "ragioneSociale": "PULCINELLI ANTONIO",
+      "indirizzo": "VIALE CADUTI SUL LAVORO 15",
+      "cap": "01032",
+      "comune": "Caprarola",
+      "provincia": "VT"
+    },
+    {
+      "n": 30,
+      "ragioneSociale": "CRISTOFARI ANTONIO",
+      "indirizzo": "PIAZZA ROMA 19",
+      "cap": "01030",
+      "comune": "Carbognano",
+      "provincia": "VT"
+    },
+    {
+      "n": 31,
+      "ragioneSociale": "PALANCA SIMONA",
+      "indirizzo": "PIAZZA DEL COMUNE 20",
+      "cap": "01030",
+      "comune": "Carbognano",
+      "provincia": "VT"
+    },
+    {
+      "n": 32,
+      "ragioneSociale": "ROSSI VINCENZO",
+      "indirizzo": "VIA UMBERTO I 37",
+      "cap": "01030",
+      "comune": "Castel Sant'Elia",
+      "provincia": "VT"
+    },
+    {
+      "n": 33,
+      "ragioneSociale": "BARGIACCHI PIETRO",
+      "indirizzo": "VIA ORVIETANA 14/A",
+      "cap": "01024",
+      "comune": "Castiglione in Teverina",
+      "provincia": "VT"
+    },
+    {
+      "n": 34,
+      "ragioneSociale": "CIATONE ELISA",
+      "indirizzo": "VIA XXV APRILE 11B/C",
+      "cap": "01024",
+      "comune": "Castiglione in Teverina",
+      "provincia": "VT"
+    },
+    {
+      "n": 35,
+      "ragioneSociale": "CIBALLI ANNA",
+      "indirizzo": "VIA VITERBO 58",
+      "cap": "01020",
+      "comune": "Celleno",
+      "provincia": "VT"
+    },
+    {
+      "n": 36,
+      "ragioneSociale": "BASSO ZAIRA",
+      "indirizzo": "PIAZZA GIACOMO MATTEOTTI 62",
+      "cap": "01033",
+      "comune": "Civita Castellana",
+      "provincia": "VT"
+    },
+    {
+      "n": 37,
+      "ragioneSociale": "CARRISI ROBERTA",
+      "indirizzo": "VIA VINCENZO FERRETTI 151",
+      "cap": "01033",
+      "comune": "Civita Castellana",
+      "provincia": "VT"
+    },
+    {
+      "n": 38,
+      "ragioneSociale": "DEL PRIORE CHRISTIAN ALDO",
+      "indirizzo": "VIA FALISCA 61/B",
+      "cap": "01033",
+      "comune": "Civita Castellana",
+      "provincia": "VT"
+    },
+    {
+      "n": 39,
+      "ragioneSociale": "FREZZA GIANCARLO",
+      "indirizzo": "VIA FLAMINIA 70",
+      "cap": "01033",
+      "comune": "Civita Castellana",
+      "provincia": "VT"
+    },
+    {
+      "n": 40,
+      "ragioneSociale": "MALTONI MANUEL",
+      "indirizzo": "PIAZZA SANDRO PERTINI 33/34",
+      "cap": "01033",
+      "comune": "Civita Castellana",
+      "provincia": "VT"
+    },
+    {
+      "n": 41,
+      "ragioneSociale": "MASCIOLI MASSIMILIANO",
+      "indirizzo": "VIA NEPESINA 3",
+      "cap": "01033",
+      "comune": "Civita Castellana",
+      "provincia": "VT"
+    },
+    {
+      "n": 42,
+      "ragioneSociale": "NONNI MARCO",
+      "indirizzo": "PIAZZA DEL DUOMO 7",
+      "cap": "01033",
+      "comune": "Civita Castellana",
+      "provincia": "VT"
+    },
+    {
+      "n": 43,
+      "ragioneSociale": "SALINI ALBERTO",
+      "indirizzo": "VIA DELLA STAZIONE 26/28",
+      "cap": "01033",
+      "comune": "Civita Castellana",
+      "provincia": "VT"
+    },
+    {
+      "n": 44,
+      "ragioneSociale": "SCOGNAMIGLIO LORENZA",
+      "indirizzo": "CORSO BRUNO BUOZZI 23",
+      "cap": "01033",
+      "comune": "Civita Castellana",
+      "provincia": "VT"
+    },
+    {
+      "n": 45,
+      "ragioneSociale": "SOLDATELLI LUIGI",
+      "indirizzo": "VIA PAPA GIOVANNI XXIII 47",
+      "cap": "01033",
+      "comune": "Civita Castellana",
+      "provincia": "VT"
+    },
+    {
+      "n": 46,
+      "ragioneSociale": "TRAZZI ITALA",
+      "indirizzo": "VIA FRANCESCO PETRARCA 44",
+      "cap": "01033",
+      "comune": "Civita Castellana",
+      "provincia": "VT"
+    },
+    {
+      "n": 47,
+      "ragioneSociale": "VENTURA FABIO",
+      "indirizzo": "VIA DELLA REPUBBLICA 84",
+      "cap": "01033",
+      "comune": "Civita Castellana",
+      "provincia": "VT"
+    },
+    {
+      "n": 48,
+      "ragioneSociale": "VITTORI MAURO",
+      "indirizzo": "PIAZZA GIACOMO MATTEOTTI 23",
+      "cap": "01033",
+      "comune": "Civita Castellana",
+      "provincia": "VT"
+    },
+    {
+      "n": 49,
+      "ragioneSociale": "MARCUCCI CARLA",
+      "indirizzo": "VIA GIGLIELMO MARCONI 23",
+      "cap": "01020",
+      "comune": "Civitella d'Agliano",
+      "provincia": "VT"
+    },
+    {
+      "n": 50,
+      "ragioneSociale": "PIERGENTILI STEFANIA",
+      "indirizzo": "VIA ROMA 57",
+      "cap": "01030",
+      "comune": "Corchiano",
+      "provincia": "VT"
+    },
+    {
+      "n": 51,
+      "ragioneSociale": "PROSPERI MARIELLA",
+      "indirizzo": "VIA CIVITA CASTELLANA 70",
+      "cap": "01030",
+      "comune": "Corchiano",
+      "provincia": "VT"
+    },
+    {
+      "n": 52,
+      "ragioneSociale": "BASILI ALESSANDRA",
+      "indirizzo": "PIAZZA GIUSEPPE GARIBALDI 12",
+      "cap": "01034",
+      "comune": "Fabrica di Roma",
+      "provincia": "VT"
+    },
+    {
+      "n": 53,
+      "ragioneSociale": "BELLONI MAURO",
+      "indirizzo": "VIA FALERI NOVI 1",
+      "cap": "01034",
+      "comune": "Fabrica di Roma",
+      "provincia": "VT"
+    },
+    {
+      "n": 54,
+      "ragioneSociale": "EVANGELISTI FLORA",
+      "indirizzo": "VIALE DEGLI EROI 97",
+      "cap": "01034",
+      "comune": "Fabrica di Roma",
+      "provincia": "VT"
+    },
+    {
+      "n": 55,
+      "ragioneSociale": "MASTROGREGORI ANNA MARIA",
+      "indirizzo": "VIA ROMA 72",
+      "cap": "01034",
+      "comune": "Fabrica di Roma",
+      "provincia": "VT"
+    },
+    {
+      "n": 56,
+      "ragioneSociale": "PAESANI ALESSIO",
+      "indirizzo": "LARGO DONATORI DEL SANGUE SNC",
+      "cap": "01034",
+      "comune": "Fabrica di Roma",
+      "provincia": "VT"
+    },
+    {
+      "n": 57,
+      "ragioneSociale": "PEGASO SAS DI SCIARRINI SIGISMONDO E C.",
+      "indirizzo": "LOCALITA' QUARTACCIO SNC",
+      "cap": "01034",
+      "comune": "Fabrica di Roma",
+      "provincia": "VT"
+    },
+    {
+      "n": 58,
+      "ragioneSociale": "SOCIO BAR DI GIARRANTE DAIANA & C. SAS",
+      "indirizzo": "STRADA PROVINCIALE FALERIENSE KM. 7,844 SNC",
+      "cap": "01034",
+      "comune": "Fabrica di Roma",
+      "provincia": "VT"
+    },
+    {
+      "n": 59,
+      "ragioneSociale": "GRILLI GIULIANO",
+      "indirizzo": "PIAZZA GIUSEPPE GARIBALDI 12",
+      "cap": "01030",
+      "comune": "Faleria",
+      "provincia": "VT"
+    },
+    {
+      "n": 60,
+      "ragioneSociale": "FABI GIUSEPPE",
+      "indirizzo": "CORSO VITTORIO EMANUELE 49",
+      "cap": "01010",
+      "comune": "Farnese",
+      "provincia": "VT"
+    },
+    {
+      "n": 61,
+      "ragioneSociale": "D & L DI DURASTANTI CLAUDIO SNC",
+      "indirizzo": "STRADA STATALE 315 KM. 3,680 SNC",
+      "cap": "01035",
+      "comune": "Gallese",
+      "provincia": "VT"
+    },
+    {
+      "n": 62,
+      "ragioneSociale": "DEL SOLE MANILA",
+      "indirizzo": "PIAZZA DANTE 9",
+      "cap": "01035",
+      "comune": "Gallese",
+      "provincia": "VT"
+    },
+    {
+      "n": 63,
+      "ragioneSociale": "MAZZUOLI SNC DI MAZZUOLI AGNESE E C.",
+      "indirizzo": "LOCALITA' CANTONIERA 27",
+      "cap": "01010",
+      "comune": "Gradoli",
+      "provincia": "VT"
+    },
+    {
+      "n": 64,
+      "ragioneSociale": "SBORCHIA FEDERICA",
+      "indirizzo": "PIAZZA VITTORIO EMANUELE 31",
+      "cap": "01010",
+      "comune": "Gradoli",
+      "provincia": "VT"
+    },
+    {
+      "n": 65,
+      "ragioneSociale": "CANNONE MICHELA",
+      "indirizzo": "VIA GUGLIELMO MARCONI 10",
+      "cap": "01020",
+      "comune": "Graffignano",
+      "provincia": "VT"
+    },
+    {
+      "n": 66,
+      "ragioneSociale": "CIATONI SABINA",
+      "indirizzo": "PIAZZA UMBERTO I 15",
+      "cap": "01020",
+      "comune": "Graffignano",
+      "provincia": "VT"
+    },
+    {
+      "n": 67,
+      "ragioneSociale": "CRISTINI NELLO",
+      "indirizzo": "VIA BARDINIANA SNC",
+      "cap": "01025",
+      "comune": "Grotte di Castro",
+      "provincia": "VT"
+    },
+    {
+      "n": 68,
+      "ragioneSociale": "BERSAGLIA ALESSANDRO",
+      "indirizzo": "VIA ALDO MORO 16/18",
+      "cap": "01010",
+      "comune": "Ischia di Castro",
+      "provincia": "VT"
+    },
+    {
+      "n": 69,
+      "ragioneSociale": "CASTIGLIONI SERENA",
+      "indirizzo": "VIA UMBERTO I 18",
+      "cap": "01010",
+      "comune": "Ischia di Castro",
+      "provincia": "VT"
+    },
+    {
+      "n": 70,
+      "ragioneSociale": "GIOVANNONI MARIA GIOVANNA",
+      "indirizzo": "PIAZZA REGINA MARGHERITA 27",
+      "cap": "01010",
+      "comune": "Ischia di Castro",
+      "provincia": "VT"
+    },
+    {
+      "n": 71,
+      "ragioneSociale": "PIZZO ALESSANDRO",
+      "indirizzo": "VIA NAZIONALE SNC",
+      "cap": "01020",
+      "comune": "Lubriano",
+      "provincia": "VT"
+    },
+    {
+      "n": 72,
+      "ragioneSociale": "CATANIA LUISA",
+      "indirizzo": "PIAZZA UMBERTO I 3",
+      "cap": "01010",
+      "comune": "Marta",
+      "provincia": "VT"
+    },
+    {
+      "n": 73,
+      "ragioneSociale": "CIARMATORI EMANUELE",
+      "indirizzo": "VIA TUSCANIA 45",
+      "cap": "01010",
+      "comune": "Marta",
+      "provincia": "VT"
+    },
+    {
+      "n": 74,
+      "ragioneSociale": "NICOLAI ROMINA",
+      "indirizzo": "VIA CAPODIMONTE 27/A",
+      "cap": "01010",
+      "comune": "Marta",
+      "provincia": "VT"
+    },
+    {
+      "n": 75,
+      "ragioneSociale": "AQUILA MIRIAM",
+      "indirizzo": "PIAZZA TARQUINIA 4",
+      "cap": "01014",
+      "comune": "Montalto di Castro",
+      "provincia": "VT"
+    },
+    {
+      "n": 76,
+      "ragioneSociale": "BARILI FABRIZIO",
+      "indirizzo": "PIAZZALE DELLE MIMOSE 10",
+      "cap": "01014",
+      "comune": "Montalto di Castro",
+      "provincia": "VT"
+    },
+    {
+      "n": 77,
+      "ragioneSociale": "BARRECA SERAFINA",
+      "indirizzo": "VIA AURELIA TARQUINIA 4",
+      "cap": "01014",
+      "comune": "Montalto di Castro",
+      "provincia": "VT"
+    },
+    {
+      "n": 78,
+      "ragioneSociale": "BLASI MARIA GABRIELLA",
+      "indirizzo": "VIA AURELIA 38",
+      "cap": "01014",
+      "comune": "Montalto di Castro",
+      "provincia": "VT"
+    },
+    {
+      "n": 79,
+      "ragioneSociale": "PALLOTTARI FRANCA",
+      "indirizzo": "VIA DELLA PACE SNC",
+      "cap": "01014",
+      "comune": "Montalto di Castro",
+      "provincia": "VT"
+    },
+    {
+      "n": 80,
+      "ragioneSociale": "DE GUIDI ANNA",
+      "indirizzo": "VIA VITTORIO EMANUELE 79/81",
+      "cap": "01010",
+      "comune": "Monte Romano",
+      "provincia": "VT"
+    },
+    {
+      "n": 81,
+      "ragioneSociale": "TRIPPANERA ALESSANDRO",
+      "indirizzo": "VIA DI MONTECAVALLO 86",
+      "cap": "01010",
+      "comune": "Monte Romano",
+      "provincia": "VT"
+    },
+    {
+      "n": 82,
+      "ragioneSociale": "BRONZO PAOLO",
+      "indirizzo": "VIA ORVIETANA 1",
+      "cap": "01027",
+      "comune": "Montefiascone",
+      "provincia": "VT"
+    },
+    {
+      "n": 83,
+      "ragioneSociale": "CACALLORO ENRICO",
+      "indirizzo": "VIA TARTAROLA 88",
+      "cap": "01027",
+      "comune": "Montefiascone",
+      "provincia": "VT"
+    },
+    {
+      "n": 84,
+      "ragioneSociale": "DI TOMMASO ALESSANDRA",
+      "indirizzo": "VIA DANTE ALIGHIERI 43/D",
+      "cap": "01027",
+      "comune": "Montefiascone",
+      "provincia": "VT"
+    },
+    {
+      "n": 85,
+      "ragioneSociale": "FRISSI GIANPAOLO",
+      "indirizzo": "VIA DANTE ALIGHIERI 2",
+      "cap": "01027",
+      "comune": "Montefiascone",
+      "provincia": "VT"
+    },
+    {
+      "n": 86,
+      "ragioneSociale": "LAURA ANDREA",
+      "indirizzo": "VIA CARDINALE CARLO SALOTTI SNC",
+      "cap": "01027",
+      "comune": "Montefiascone",
+      "provincia": "VT"
+    },
+    {
+      "n": 87,
+      "ragioneSociale": "MARENGHI ELEONORA",
+      "indirizzo": "CORSO CAMILLO BENSO DI CAVOUR 76",
+      "cap": "01027",
+      "comune": "Montefiascone",
+      "provincia": "VT"
+    },
+    {
+      "n": 88,
+      "ragioneSociale": "PAPPALARDO FABRIZIO",
+      "indirizzo": "VIA CARDINAL SALOTTI 52/A",
+      "cap": "01027",
+      "comune": "Montefiascone",
+      "provincia": "VT"
+    },
+    {
+      "n": 89,
+      "ragioneSociale": "PASCUCCI ALBERTO",
+      "indirizzo": "VIA ZEPPONAMI 263",
+      "cap": "01027",
+      "comune": "Montefiascone",
+      "provincia": "VT"
+    },
+    {
+      "n": 90,
+      "ragioneSociale": "PEZZATO CARLO",
+      "indirizzo": "VIA CANNELLE 111",
+      "cap": "01027",
+      "comune": "Montefiascone",
+      "provincia": "VT"
+    },
+    {
+      "n": 91,
+      "ragioneSociale": "RANUCCI GIOVANNI",
+      "indirizzo": "VIA TEVERINA 2",
+      "cap": "01027",
+      "comune": "Montefiascone",
+      "provincia": "VT"
+    },
+    {
+      "n": 92,
+      "ragioneSociale": "SULPIZI CLAUDIA",
+      "indirizzo": "VIA ZEPPONAMI 50",
+      "cap": "01027",
+      "comune": "Montefiascone",
+      "provincia": "VT"
+    },
+    {
+      "n": 93,
+      "ragioneSociale": "BOMARSI ANDREA",
+      "indirizzo": "VIA ROMA 48",
+      "cap": "01030",
+      "comune": "Monterosi",
+      "provincia": "VT"
+    },
+    {
+      "n": 94,
+      "ragioneSociale": "ANGELINI TIZIANO",
+      "indirizzo": "PIAZZA DEL COMUNE 26",
+      "cap": "01036",
+      "comune": "Nepi",
+      "provincia": "VT"
+    },
+    {
+      "n": 95,
+      "ragioneSociale": "PALLOTTI LUCIA",
+      "indirizzo": "VIA MONSIGNOR GIUSEPPE GORI 38",
+      "cap": "01036",
+      "comune": "Nepi",
+      "provincia": "VT"
+    },
+    {
+      "n": 96,
+      "ragioneSociale": "PIGLIARU VALENTINA",
+      "indirizzo": "VIA ROMA 63",
+      "cap": "01036",
+      "comune": "Nepi",
+      "provincia": "VT"
+    },
+    {
+      "n": 97,
+      "ragioneSociale": "MANGELI ANNA",
+      "indirizzo": "VIA CAMILLO BENSO CONTE DI CAVOUR 32",
+      "cap": "01010",
+      "comune": "Onano",
+      "provincia": "VT"
+    },
+    {
+      "n": 98,
+      "ragioneSociale": "DELICATI ADELE",
+      "indirizzo": "VIA BORGO GIUSEPPE GARIBALDI 3",
+      "cap": "01010",
+      "comune": "Oriolo Romano",
+      "provincia": "VT"
+    },
+    {
+      "n": 99,
+      "ragioneSociale": "MORICONI ALESSANDRO",
+      "indirizzo": "VIA DELLA STAZIONE SNC",
+      "cap": "01010",
+      "comune": "Oriolo Romano",
+      "provincia": "VT"
+    },
+    {
+      "n": 100,
+      "ragioneSociale": "BERTI RITA",
+      "indirizzo": "CORSO GIUSEPPE GARIBALDI 27",
+      "cap": "01028",
+      "comune": "Orte",
+      "provincia": "VT"
+    },
+    {
+      "n": 101,
+      "ragioneSociale": "CAPORUSCIO SABRINA",
+      "indirizzo": "VIA CAMPO SPORTIVO 6",
+      "cap": "01028",
+      "comune": "Orte",
+      "provincia": "VT"
+    },
+    {
+      "n": 102,
+      "ragioneSociale": "GIAMBRONE MARGHERITA",
+      "indirizzo": "VIA DEI PORTOLANI SNC",
+      "cap": "01028",
+      "comune": "Orte",
+      "provincia": "VT"
+    },
+    {
+      "n": 103,
+      "ragioneSociale": "MARIANI EMANUELE",
+      "indirizzo": "CORSO GIUSEPPE GARIBALDI SNC",
+      "cap": "01028",
+      "comune": "Orte",
+      "provincia": "VT"
+    },
+    {
+      "n": 104,
+      "ragioneSociale": "PECIAROLO FEDERICO",
+      "indirizzo": "VIA AMERINA 1",
+      "cap": "01028",
+      "comune": "Orte",
+      "provincia": "VT"
+    },
+    {
+      "n": 105,
+      "ragioneSociale": "PIERI CARLA",
+      "indirizzo": "PIAZZA DELLA LIBERTA' 11/12",
+      "cap": "01028",
+      "comune": "Orte",
+      "provincia": "VT"
+    },
+    {
+      "n": 106,
+      "ragioneSociale": "SABATINI DANIELE",
+      "indirizzo": "VIA DEL RIFUGIO 2",
+      "cap": "01028",
+      "comune": "Orte",
+      "provincia": "VT"
+    },
+    {
+      "n": 107,
+      "ragioneSociale": "FALESIEDI RITA",
+      "indirizzo": "VIALE SANTA LUCIA 125",
+      "cap": "01010",
+      "comune": "Piansano",
+      "provincia": "VT"
+    },
+    {
+      "n": 108,
+      "ragioneSociale": "MECORIO ANGELO",
+      "indirizzo": "VIALE SANTA LUCIA 17",
+      "cap": "01010",
+      "comune": "Piansano",
+      "provincia": "VT"
+    },
+    {
+      "n": 109,
+      "ragioneSociale": "SPADA ROBERTA",
+      "indirizzo": "CORSO REGINA MARGHERITA 14",
+      "cap": "01020",
+      "comune": "Proceno",
+      "provincia": "VT"
+    },
+    {
+      "n": 110,
+      "ragioneSociale": "DEL FANTE MARCO",
+      "indirizzo": "PIAZZA CADUTI DI NASSIRYA SNC",
+      "cap": "01037",
+      "comune": "Ronciglione",
+      "provincia": "VT"
+    },
+    {
+      "n": 111,
+      "ragioneSociale": "FERRARI ALESSANDRO",
+      "indirizzo": "VIA CAPRANICA 14/G",
+      "cap": "01037",
+      "comune": "Ronciglione",
+      "provincia": "VT"
+    },
+    {
+      "n": 112,
+      "ragioneSociale": "MORDACCHINI DOMENICO",
+      "indirizzo": "PIAZZA PRINCIPE DI NAPOLI 22",
+      "cap": "01037",
+      "comune": "Ronciglione",
+      "provincia": "VT"
+    },
+    {
+      "n": 113,
+      "ragioneSociale": "NICOLETTI DANIELE",
+      "indirizzo": "VIA ROMA 48",
+      "cap": "01037",
+      "comune": "Ronciglione",
+      "provincia": "VT"
+    },
+    {
+      "n": 114,
+      "ragioneSociale": "PERONE GIOVANNA",
+      "indirizzo": "VIA DELLA RESISTENZA 2/A-2/B",
+      "cap": "01037",
+      "comune": "Ronciglione",
+      "provincia": "VT"
+    },
+    {
+      "n": 115,
+      "ragioneSociale": "PIGNATIELLO PAOLA",
+      "indirizzo": "CORSO UMBERTO I 57",
+      "cap": "01037",
+      "comune": "Ronciglione",
+      "provincia": "VT"
+    },
+    {
+      "n": 116,
+      "ragioneSociale": "QUATRINI ANNA",
+      "indirizzo": "VIA CASSIA CIMINA KM. 19,100 SNC",
+      "cap": "01037",
+      "comune": "Ronciglione",
+      "provincia": "VT"
+    },
+    {
+      "n": 117,
+      "ragioneSociale": "SCIALANCA MAURO",
+      "indirizzo": "PIAZZA VITTORIO EMANUELE 19",
+      "cap": "01037",
+      "comune": "Ronciglione",
+      "provincia": "VT"
+    },
+    {
+      "n": 118,
+      "ragioneSociale": "GROSSI VALERIO",
+      "indirizzo": "PIAZZA EUROPA 25",
+      "cap": "01020",
+      "comune": "San Lorenzo Nuovo",
+      "provincia": "VT"
+    },
+    {
+      "n": 119,
+      "ragioneSociale": "ZANONI CHIARA",
+      "indirizzo": "PIAZZA EUROPA 12",
+      "cap": "01020",
+      "comune": "San Lorenzo Nuovo",
+      "provincia": "VT"
+    },
+    {
+      "n": 120,
+      "ragioneSociale": "CARBONARI SILVIA",
+      "indirizzo": "VIA ERNESTO MONACI 113",
+      "cap": "01038",
+      "comune": "Soriano nel Cimino",
+      "provincia": "VT"
+    },
+    {
+      "n": 121,
+      "ragioneSociale": "CASCIANI PATRIZIA",
+      "indirizzo": "PIAZZA UMBERTO I 6",
+      "cap": "01038",
+      "comune": "Soriano nel Cimino",
+      "provincia": "VT"
+    },
+    {
+      "n": 122,
+      "ragioneSociale": "FIDENZI VALERIA",
+      "indirizzo": "VIA VITTORIO EMANUELE III 21",
+      "cap": "01038",
+      "comune": "Soriano nel Cimino",
+      "provincia": "VT"
+    },
+    {
+      "n": 123,
+      "ragioneSociale": "LA SOSTA SRL",
+      "indirizzo": "STRADA STATALE 675 UMBRO LAZIALE KM. 44,380 SNC",
+      "cap": "01038",
+      "comune": "Soriano nel Cimino",
+      "provincia": "VT"
+    },
+    {
+      "n": 124,
+      "ragioneSociale": "TERZOLI MARIA",
+      "indirizzo": "PIAZZA VITTORIO EMANUELE II 14",
+      "cap": "01038",
+      "comune": "Soriano nel Cimino",
+      "provincia": "VT"
+    },
+    {
+      "n": 125,
+      "ragioneSociale": "BOMARSI DOLCISSIMA",
+      "indirizzo": "VIA DELLA STAZIONE 53",
+      "cap": "01015",
+      "comune": "Sutri",
+      "provincia": "VT"
+    },
+    {
+      "n": 126,
+      "ragioneSociale": "CACCHIARELLI LUCIANA",
+      "indirizzo": "PIAZZA DEL COMUNE 24",
+      "cap": "01015",
+      "comune": "Sutri",
+      "provincia": "VT"
+    },
+    {
+      "n": 127,
+      "ragioneSociale": "BELLUCCI MONICA",
+      "indirizzo": "VIA DI RIPAGRETTA 36/E",
+      "cap": "01016",
+      "comune": "Tarquinia",
+      "provincia": "VT"
+    },
+    {
+      "n": 128,
+      "ragioneSociale": "CASTRA ELENA",
+      "indirizzo": "VIALE DEI NAVIGATORI 63/B",
+      "cap": "01016",
+      "comune": "Tarquinia",
+      "provincia": "VT"
+    },
+    {
+      "n": 129,
+      "ragioneSociale": "CENTINI DORIANA",
+      "indirizzo": "VIA UMBERTO I 24",
+      "cap": "01016",
+      "comune": "Tarquinia",
+      "provincia": "VT"
+    },
+    {
+      "n": 130,
+      "ragioneSociale": "DE CRESCENZO ERSILIA",
+      "indirizzo": "VIALE DEI TRITONI 52",
+      "cap": "01016",
+      "comune": "Tarquinia",
+      "provincia": "VT"
+    },
+    {
+      "n": 131,
+      "ragioneSociale": "MINNICI FRANCESCO ANTONIO",
+      "indirizzo": "PIAZZA CAMILLO BENSO CONTE DI CAVOUR 12",
+      "cap": "01016",
+      "comune": "Tarquinia",
+      "provincia": "VT"
+    },
+    {
+      "n": 132,
+      "ragioneSociale": "RENZI MASSIMO",
+      "indirizzo": "PIAZZA GIACOMO MATTEOTTI 3",
+      "cap": "01016",
+      "comune": "Tarquinia",
+      "provincia": "VT"
+    },
+    {
+      "n": 133,
+      "ragioneSociale": "STEFANI STEFANIA MARIA",
+      "indirizzo": "VIA PIETRO NENNI 13",
+      "cap": "01016",
+      "comune": "Tarquinia",
+      "provincia": "VT"
+    },
+    {
+      "n": 134,
+      "ragioneSociale": "TIMPERI MARIO",
+      "indirizzo": "PIAZZA GIACOMO MATTEOTTI 10",
+      "cap": "01016",
+      "comune": "Tarquinia",
+      "provincia": "VT"
+    },
+    {
+      "n": 135,
+      "ragioneSociale": "CONTI SABRINA",
+      "indirizzo": "VIA VI FEBBRAIO 1971 SNC",
+      "cap": "01017",
+      "comune": "Tuscania",
+      "provincia": "VT"
+    },
+    {
+      "n": 136,
+      "ragioneSociale": "GELUARDI FRANCESCA",
+      "indirizzo": "VIA TARQUINIA 96",
+      "cap": "01017",
+      "comune": "Tuscania",
+      "provincia": "VT"
+    },
+    {
+      "n": 137,
+      "ragioneSociale": "LEONARDI GIUSEPPE",
+      "indirizzo": "VIA TARQUINIA 69",
+      "cap": "01017",
+      "comune": "Tuscania",
+      "provincia": "VT"
+    },
+    {
+      "n": 138,
+      "ragioneSociale": "RINALDI ENRICO",
+      "indirizzo": "PIAZZALE TRIESTE SNC",
+      "cap": "01017",
+      "comune": "Tuscania",
+      "provincia": "VT"
+    },
+    {
+      "n": 139,
+      "ragioneSociale": "CARDARELLI MIRELLA",
+      "indirizzo": "VIA ROMA 4",
+      "cap": "01018",
+      "comune": "Valentano",
+      "provincia": "VT"
+    },
+    {
+      "n": 140,
+      "ragioneSociale": "RONCA SILVIA",
+      "indirizzo": "PIAZZA CAMILLO BENSO DI CAVOUR 2",
+      "cap": "01018",
+      "comune": "Valentano",
+      "provincia": "VT"
+    },
+    {
+      "n": 141,
+      "ragioneSociale": "BURLA LAURA",
+      "indirizzo": "VIA DON GIOVANNI MINZONI 2",
+      "cap": "01030",
+      "comune": "Vallerano",
+      "provincia": "VT"
+    },
+    {
+      "n": 142,
+      "ragioneSociale": "CIUCHI MARIA LUISA",
+      "indirizzo": "VIA DEL GROTTONE 89/91",
+      "cap": "01030",
+      "comune": "Vasanello",
+      "provincia": "VT"
+    },
+    {
+      "n": 143,
+      "ragioneSociale": "INNOCENZI LIVIO",
+      "indirizzo": "VIA SAN LANNO 1",
+      "cap": "01030",
+      "comune": "Vasanello",
+      "provincia": "VT"
+    },
+    {
+      "n": 144,
+      "ragioneSociale": "FEDERICI ANDREINA",
+      "indirizzo": "PIAZZA GENERALE ARMANDO DIAZ 2",
+      "cap": "01010",
+      "comune": "Vejano",
+      "provincia": "VT"
+    },
+    {
+      "n": 145,
+      "ragioneSociale": "ANDREINI SIMONE",
+      "indirizzo": "VIA ALESSANDRO LAMARMORA SNC",
+      "cap": "01019",
+      "comune": "Vetralla",
+      "provincia": "VT"
+    },
+    {
+      "n": 146,
+      "ragioneSociale": "CIPRIANI STEFANO",
+      "indirizzo": "VIA CASSIA 15",
+      "cap": "01019",
+      "comune": "Vetralla",
+      "provincia": "VT"
+    },
+    {
+      "n": 147,
+      "ragioneSociale": "DE ANGELIS MARCO",
+      "indirizzo": "VIA DELLA PENTOLA 7",
+      "cap": "01019",
+      "comune": "Vetralla",
+      "provincia": "VT"
+    },
+    {
+      "n": 148,
+      "ragioneSociale": "EGIDI GIUSEPPINA",
+      "indirizzo": "VIA CASSIA 13/A",
+      "cap": "01019",
+      "comune": "Vetralla",
+      "provincia": "VT"
+    },
+    {
+      "n": 149,
+      "ragioneSociale": "GRASSI LORENZO MARIA",
+      "indirizzo": "VIA CASSIA 149",
+      "cap": "01019",
+      "comune": "Vetralla",
+      "provincia": "VT"
+    },
+    {
+      "n": 150,
+      "ragioneSociale": "GUTLING GIANLUCA",
+      "indirizzo": "VIA DEL GIARDINO 7",
+      "cap": "01019",
+      "comune": "Vetralla",
+      "provincia": "VT"
+    },
+    {
+      "n": 151,
+      "ragioneSociale": "LATTANZI RICCARDO",
+      "indirizzo": "VIA BLERA 55",
+      "cap": "01019",
+      "comune": "Vetralla",
+      "provincia": "VT"
+    },
+    {
+      "n": 152,
+      "ragioneSociale": "LUZIATELLI MAURIZIO",
+      "indirizzo": "VIA CASSIA 112",
+      "cap": "01019",
+      "comune": "Vetralla",
+      "provincia": "VT"
+    },
+    {
+      "n": 153,
+      "ragioneSociale": "POLINO CARMELA",
+      "indirizzo": "VIA CASSIA 156",
+      "cap": "01019",
+      "comune": "Vetralla",
+      "provincia": "VT"
+    },
+    {
+      "n": 154,
+      "ragioneSociale": "SANETTI ANGELO ANTONIO",
+      "indirizzo": "VIA ROMA 92/A",
+      "cap": "01019",
+      "comune": "Vetralla",
+      "provincia": "VT"
+    },
+    {
+      "n": 155,
+      "ragioneSociale": "CHIRICOZZI ELISABETTA",
+      "indirizzo": "STRADA PROVINCIALE SANT' EUTIZIO 16",
+      "cap": "01039",
+      "comune": "Vignanello",
+      "provincia": "VT"
+    },
+    {
+      "n": 156,
+      "ragioneSociale": "GASBARRI FRANCESCO",
+      "indirizzo": "VIA XXIV MAGGIO 8",
+      "cap": "01010",
+      "comune": "Villa San Giovanni in Tuscia",
+      "provincia": "VT"
+    },
+    {
+      "n": 157,
+      "ragioneSociale": "BELLISARIO PASQUALE",
+      "indirizzo": "VIA DELL'INDUSTRIA 17",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 158,
+      "ragioneSociale": "BERTOLLINI LUCA",
+      "indirizzo": "VIALE FIUME 99",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 159,
+      "ragioneSociale": "BOCCHETTI CRISTIANA",
+      "indirizzo": "VIA MARIA SANTISSIMA LIBERATRICE 26/B",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 160,
+      "ragioneSociale": "CADIN MARCO",
+      "indirizzo": "PIAZZA FRANCESCO CRISPI 6",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 161,
+      "ragioneSociale": "CASTI CLAUDIA",
+      "indirizzo": "VIA DELLA PALAZZINA 123",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 162,
+      "ragioneSociale": "CATANIA GIUSEPPE",
+      "indirizzo": "VIA DELLA CAVA 2",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 163,
+      "ragioneSociale": "CECCARELLI SONIA",
+      "indirizzo": "VIA DELLE FABBRICHE 36",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 164,
+      "ragioneSociale": "CECCHETTI DANIELA",
+      "indirizzo": "STRADA MARTANA 46",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 165,
+      "ragioneSociale": "CECCHINI MARIO",
+      "indirizzo": "VIA TOBIA 113",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 166,
+      "ragioneSociale": "CECCOBELLI DANIELE",
+      "indirizzo": "VIA IPPOLITO NIEVO 25",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 167,
+      "ragioneSociale": "CIANCOLINI GIANLUCA",
+      "indirizzo": "VIA AURELIO SAFFI 97",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 168,
+      "ragioneSociale": "DE LUCA RAFFAELE DI CROCICCHIA MARIA LETIZIA E C. SNC",
+      "indirizzo": "PIAZZA GIUSEPPE VERDI 2",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 169,
+      "ragioneSociale": "DE SANTIS ANDREA",
+      "indirizzo": "VIA AURELIO SAFFI 142",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 170,
+      "ragioneSociale": "FERRAZZANI FEDERICO",
+      "indirizzo": "VIA BELLUNO 14",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 171,
+      "ragioneSociale": "FOODMATICA SRL",
+      "indirizzo": "VIA CASSIA SUD 11",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 172,
+      "ragioneSociale": "GALLIANI TANIA",
+      "indirizzo": "VIA IGINO GARBINI 82/B",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 173,
+      "ragioneSociale": "GNIGNERA FERNANDO",
+      "indirizzo": "CORSO ITALIA 41",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 174,
+      "ragioneSociale": "LA SOSTA SRL",
+      "indirizzo": "VIA TANGENZIALE OVEST 15",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 175,
+      "ragioneSociale": "LEONARDI SERGIO",
+      "indirizzo": "VIA CASSIA NORD KM. 86,400 SNC",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 176,
+      "ragioneSociale": "MARCONI MICHELA",
+      "indirizzo": "VIA GIUSEPPE MAZZINI 108",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 177,
+      "ragioneSociale": "MATTIELLI DUILIO",
+      "indirizzo": "VIA BRUNO BUOZZI 17",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 178,
+      "ragioneSociale": "MAZZOCCO ARIANNA",
+      "indirizzo": "PIAZZA DELL'ORTIGARA 13/14",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 179,
+      "ragioneSociale": "MITIDIERI SALVATORE",
+      "indirizzo": "VIA LEONARDO MURIALDO 45/47",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 180,
+      "ragioneSociale": "MORELLI MATTEO",
+      "indirizzo": "PIAZZA DEL SANTUARIO 8",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 181,
+      "ragioneSociale": "MORETTI GABRIELLA",
+      "indirizzo": "VIA GIOVANNI AMENDOLA 3",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 182,
+      "ragioneSociale": "MORETTI MARIA CHIARA",
+      "indirizzo": "STRADA TEVERINA 36/C",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 183,
+      "ragioneSociale": "MORETTI TOMMASO",
+      "indirizzo": "PIAZZALE PORSENNA SNC",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 184,
+      "ragioneSociale": "NERI ANDREA",
+      "indirizzo": "VIA DELLA STAZIONE 112/A",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 185,
+      "ragioneSociale": "PAIOLO MAURIZIO",
+      "indirizzo": "VIALE FRANCESCO BARACCA 51",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 186,
+      "ragioneSociale": "PALLOTTA SERENA",
+      "indirizzo": "VIA CAIROLI 5",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 187,
+      "ragioneSociale": "PALMIERI REMO",
+      "indirizzo": "STRADA TUSCANESE KM. 1,700 SNC",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 188,
+      "ragioneSociale": "PELIZZARI ANDREINA",
+      "indirizzo": "VIA SANTA MARIA DELLA GROTTICELLA 6/6-A",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 189,
+      "ragioneSociale": "PETROSELLI SERGIO",
+      "indirizzo": "VIA DEL MACEL MAGGIORE 2/4",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 190,
+      "ragioneSociale": "PIERGENTILI FRANCESCA",
+      "indirizzo": "VIA ENRICO FERMI SNC",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 191,
+      "ragioneSociale": "PIT STOP CAFE' SRL",
+      "indirizzo": "STRADA SAMMARTINESE KM. 4,800 SNC",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 192,
+      "ragioneSociale": "PIT STOP SRL",
+      "indirizzo": "PIAZZA GIORDANO BRUNO 1",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 193,
+      "ragioneSociale": "PROIETTI BELLI LUIGI",
+      "indirizzo": "PIAZZA XX SETTEMBRE 15",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 194,
+      "ragioneSociale": "PROIETTI MANUELA",
+      "indirizzo": "VIA MONTE BIANCO 109",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 195,
+      "ragioneSociale": "ROCCHI LUCA",
+      "indirizzo": "VIA VICENZA 1/A",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 196,
+      "ragioneSociale": "SALSETTA GIUSEPPA",
+      "indirizzo": "VIA TANGENZIALE OVEST 23",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 197,
+      "ragioneSociale": "SALVUCCELLI GIANLUCA",
+      "indirizzo": "VIA GIUSEPPE GARIBALDI 65",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 198,
+      "ragioneSociale": "SEGATORI LUIGINA",
+      "indirizzo": "VIA ANDREA DORIA 12",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 199,
+      "ragioneSociale": "SELVAGGINI FRANCESCO",
+      "indirizzo": "VIA DELLA FERROVIA 4",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 200,
+      "ragioneSociale": "SENSI FRANCESCA",
+      "indirizzo": "VIA VITTORIO VENETO 6",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 201,
+      "ragioneSociale": "SEVERINI RENZO",
+      "indirizzo": "VIA VICO SQUARANO 47/A",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 202,
+      "ragioneSociale": "SOCIETA' FAMIGLIA GRASSI SAS DI GRASSI ZEFFERINO E C.",
+      "indirizzo": "VIA MARIANO ROMITI 12",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 203,
+      "ragioneSociale": "SPAGNOLI ROBERTO",
+      "indirizzo": "VIA VILLANOVA 10",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 204,
+      "ragioneSociale": "SPERANZA ROBERTO",
+      "indirizzo": "VIA LEONARDO DA VINCI 2",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 205,
+      "ragioneSociale": "STARNA SILVIA",
+      "indirizzo": "VIA DELLA STAZIONE 19",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 206,
+      "ragioneSociale": "TERRIBILI MARCELLA",
+      "indirizzo": "PIAZZA DEL PLEBISCITO 5",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 207,
+      "ragioneSociale": "TOSINI MARCO",
+      "indirizzo": "PIAZZA CASTELLO 18",
+      "cap": "01100",
+      "comune": "Viterbo",
+      "provincia": "VT"
+    },
+    {
+      "n": 208,
+      "ragioneSociale": "CHIARIONI SILVIO",
+      "indirizzo": "PIAZZA UMBERTO I 1",
+      "cap": "01030",
+      "comune": "Vitorchiano",
+      "provincia": "VT"
+    },
+    {
+      "n": 209,
+      "ragioneSociale": "CRI.MAR. SAS DI SEMPRONI CRISTINA E MARCO",
+      "indirizzo": "STRADA STATALE 675 UMBRO-LAZIALE KM. 5,467 SNC",
+      "cap": "01030",
+      "comune": "Vitorchiano",
+      "provincia": "VT"
+    },
+    {
+      "n": 210,
+      "ragioneSociale": "LA STELLA DI VITORCHIANO SRL",
+      "indirizzo": "STRADA STATALE 675 UMBRO/LAZIALE KM. 53,189 SNC",
+      "cap": "01030",
+      "comune": "Vitorchiano",
+      "provincia": "VT"
+    }
+  ]
+}
