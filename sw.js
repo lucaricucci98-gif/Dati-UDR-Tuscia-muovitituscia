@@ -1,41 +1,72 @@
-const CACHE_NAME = "muoviti-tuscia-v2";
-const CORE_ASSETS = [
+const CACHE_NAME = "muoviti-tuscia-v20261130-2";
+const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./manifest.json"
+  "./manifest.json",
+  "./dati-udr6.json",
+  "./punti-vendita-vt.json"
 ];
 
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(PRECACHE_URLS).catch(() => {}))
+      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then(keys => Promise.all(
+        keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
   );
 });
 
-self.addEventListener("fetch", event => {
-  const req = event.request;
-  if (req.method !== "GET") return;
+function isDynamicDataOrHtml(urlObj, request) {
+  const path = urlObj.pathname.toLowerCase();
+  return (
+    request.mode === "navigate" ||
+    path.endsWith("/") ||
+    path.endsWith("/index.html") ||
+    path.endsWith(".json")
+  );
+}
 
-  const url = new URL(req.url);
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first per JSON e HTML così gli aggiornamenti su GitHub arrivano subito, con fallback offline
+  if (isDynamicDataOrHtml(url, request)) {
+    event.respondWith(
+      fetch(new Request(request, { cache: "no-store" }))
+        .then(networkResponse => {
+          if (networkResponse && networkResponse.ok) {
+            const copy = networkResponse.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(request, copy)).catch(() => {});
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match(request).then(cached => cached || caches.match("./index.html")))
+    );
+    return;
+  }
+
   event.respondWith(
-    fetch(req)
-      .then(networkRes => {
-        if (networkRes && networkRes.ok) {
-          const clone = networkRes.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(req, clone));
+    caches.match(request).then(cached => {
+      if (cached) return cached;
+      return fetch(request).then(networkResponse => {
+        if (networkResponse && networkResponse.ok) {
+          const copy = networkResponse.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(request, copy)).catch(() => {});
         }
-        return networkRes;
-      })
-      .catch(() => caches.match(req).then(cached => cached || caches.match("./index.html")))
+        return networkResponse;
+      });
+    })
   );
 });
