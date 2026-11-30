@@ -1,4 +1,4 @@
-const CACHE_NAME = "muoviti-tuscia-v20261130-2";
+const CACHE_NAME = "muoviti-tuscia-v20261130-3";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -10,7 +10,7 @@ const PRECACHE_URLS = [
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(PRECACHE_URLS).catch(() => {}))
+      .then(cache => Promise.allSettled(PRECACHE_URLS.map(url => cache.add(url))))
       .then(() => self.skipWaiting())
   );
 });
@@ -44,7 +44,7 @@ self.addEventListener("fetch", event => {
 
   if (isDynamicDataOrHtml(url, request)) {
     event.respondWith(
-      fetch(new Request(request, { cache: "no-store" }))
+      fetch(request, { cache: "no-store" })
         .then(networkResponse => {
           if (networkResponse && networkResponse.ok) {
             const copy = networkResponse.clone();
@@ -52,7 +52,11 @@ self.addEventListener("fetch", event => {
           }
           return networkResponse;
         })
-        .catch(() => caches.match(request).then(cached => cached || caches.match("./index.html")))
+        .catch(() =>
+          caches.match(request, { ignoreSearch: true }).then(
+            cached => cached || caches.match("./index.html") || caches.match("./")
+          )
+        )
     );
     return;
   }
