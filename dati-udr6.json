@@ -1,371 +1,74 @@
 {
+  "orarioPeriodo": "Orario dal 30 nov 2026 al 8 giu 2027",
   "avviso": {
     "attivo": false,
-    "titolo": "Avviso di servizio UDR 6",
-    "testo": "Verifica eventuali variazioni stagionali o rivendite abilitate sui canali ufficiali Astral."
+    "titolo": "",
+    "testo": ""
   },
-  "orarioPeriodo": "Orario dal 30 nov 2026 al 8 giu 2027",
-  "comuni": [
+  "fermateDettaglio": [
     {
-      "comune": "Acquapendente",
-      "cap": "01021",
-      "lat": 42.7458,
-      "lng": 11.8644,
-      "linee": [
-        { "id": "TU117", "badge": "117", "color": "#671FAD", "tratta": "Acquapendente – Valentano", "corse": 22 }
-      ]
+      "id": "f2064",
+      "fermata": "Via Roma Via Menghini",
+      "comune": "Nepi",
+      "lato": "fermata su 4 lati",
+      "lat": 42.2458,
+      "lng": 12.3512,
+      "alias": ["via roma", "via menghini", "via roma via menghini", "nepi via roma"],
+      "lineeIds": ["TU230"]
     },
     {
-      "comune": "Arlena di Castro",
-      "cap": "01010",
-      "lat": 42.4731,
-      "lng": 11.8167,
-      "linee": [
-        { "id": "TU203", "badge": "203", "color": "#AD1F6C", "tratta": "Arlena di Castro – Tuscia Nord", "corse": 8 }
-      ]
+      "id": "f2080",
+      "fermata": "Via Roma Via Cesaroni",
+      "comune": "Nepi",
+      "lato": "direzione Piazza Bottata",
+      "lat": 42.2449,
+      "lng": 12.3485,
+      "alias": ["via cesaroni", "via roma via cesaroni"],
+      "lineeIds": ["TU230"]
     },
     {
-      "comune": "Attigliano",
-      "cap": "05012",
-      "lat": 42.5153,
-      "lng": 12.2947,
-      "linee": [
-        { "id": "TU109", "badge": "109", "color": "#1FAD8A", "tratta": "Vitorchiano – Soriano – Attigliano", "corse": 14 }
-      ]
+      "id": "f2001",
+      "fermata": "Piazza Bottata",
+      "comune": "Nepi",
+      "lato": "capolinea",
+      "lat": 42.2439,
+      "lng": 12.3458,
+      "alias": ["piazza bottata", "bottata", "nepi centro"],
+      "lineeIds": ["TU230"]
     },
     {
-      "comune": "Bagnoregio",
-      "cap": "01022",
-      "lat": 42.6289,
-      "lng": 12.0889,
-      "linee": [
-        { "id": "TU280", "badge": "80", "color": "#1FADA8", "tratta": "Bagnoregio", "corse": 38 },
-        { "id": "TU282", "badge": "82", "color": "#AD1F89", "tratta": "Bagnoregio – Lubriano – Bagnoregio", "corse": 4 },
-        { "id": "TU107", "badge": "107", "color": "#30AD1F", "tratta": "Bagnoregio – Bolsena", "corse": 4 },
-        { "id": "TU108", "badge": "108", "color": "#371FAD", "tratta": "Bagnoregio – Montefiascone", "corse": 18 }
-      ]
+      "id": "f2012",
+      "fermata": "Via Nepesina Via Sutrina",
+      "comune": "Nepi",
+      "lato": "fermata su 2 lati",
+      "lat": 42.2402,
+      "lng": 12.3385,
+      "alias": ["via nepesina", "via sutrina", "nepesina sutrina"],
+      "lineeIds": ["TU230"]
     },
     {
-      "comune": "Barbarano Romano",
-      "cap": "01010",
-      "lat": 42.3456,
-      "lng": 12.0678,
-      "linee": [
-        { "id": "TU119", "badge": "119", "color": "#AD901F", "tratta": "Monte Romano – Blera – Barbarano – Vejano – Oriolo", "corse": 14 }
-      ]
-    },
-    {
-      "comune": "Bassano in Teverina",
-      "cap": "01020",
-      "lat": 42.4714,
-      "lng": 12.3136,
-      "linee": [
-        { "id": "TU110", "badge": "110", "color": "#AD1FA7", "tratta": "Orte – Bassano in T. – Vasanello", "corse": 7 }
-      ]
-    },
-    {
-      "comune": "Bassano Romano",
-      "cap": "01030",
-      "lat": 42.2233,
-      "lng": 12.1872,
-      "linee": [
-        { "id": "TU242", "badge": "42", "color": "#541FAD", "tratta": "Capranica", "corse": 1 },
-        { "id": "TU293", "badge": "93", "color": "#1FAD5B", "tratta": "Sutri", "corse": 9 },
-        { "id": "TU116", "badge": "116", "color": "#1FAD3D", "tratta": "Ronciglione – Capranica – Bassano", "corse": 15 },
-        { "id": "TU121", "badge": "121", "color": "#AD1F77", "tratta": "Bassano – Sutri – Trevignano", "corse": 16 }
-      ]
-    },
-    {
-      "comune": "Blera",
-      "cap": "01010",
-      "lat": 42.2731,
-      "lng": 12.0256,
-      "linee": [
-        { "id": "TU111", "badge": "111", "color": "#7DAD1F", "tratta": "Vetralla – Villa San Giovanni – Blera", "corse": 8 },
-        { "id": "TU119", "badge": "119", "color": "#AD901F", "tratta": "Monte Romano – Blera – Barbarano – Vejano – Oriolo", "corse": 14 }
-      ]
-    },
-    {
-      "comune": "Bolsena",
-      "cap": "01023",
-      "lat": 42.6442,
-      "lng": 11.9869,
-      "linee": [
-        { "id": "TU280", "badge": "80", "color": "#1FADA8", "tratta": "Bagnoregio", "corse": 38 },
-        { "id": "TU107", "badge": "107", "color": "#30AD1F", "tratta": "Bagnoregio – Bolsena", "corse": 4 }
-      ]
-    },
-    {
-      "comune": "Bomarzo",
-      "cap": "01020",
-      "lat": 42.4878,
-      "lng": 12.2489,
-      "linee": [
-        { "id": "TU109", "badge": "109", "color": "#1FAD8A", "tratta": "Vitorchiano – Soriano – Attigliano", "corse": 14 }
-      ]
-    },
-    {
-      "comune": "Calcata",
-      "cap": "01030",
-      "lat": 42.2169,
-      "lng": 12.4239,
-      "linee": [
-        { "id": "TU114", "badge": "114", "color": "#1F54AD", "tratta": "Calcata – Faleria – Rignano – Civita", "corse": 18 }
-      ]
-    },
-    {
-      "comune": "Canepina",
-      "cap": "01030",
-      "lat": 42.3822,
-      "lng": 12.2314,
-      "linee": [
-        { "id": "VT108", "badge": "108", "color": "#AD611F", "tratta": "Canepina – Vallerano – Vignanello", "corse": 7 }
-      ]
-    },
-    {
-      "comune": "Capranica",
-      "cap": "01012",
-      "lat": 42.2564,
-      "lng": 12.1694,
-      "linee": [
-        { "id": "TU240", "badge": "40", "color": "#AD1F3C", "tratta": "Capranica", "corse": 14 },
-        { "id": "TU241", "badge": "41", "color": "#1FAD2B", "tratta": "Capranica", "corse": 2 },
-        { "id": "TU242", "badge": "42", "color": "#541FAD", "tratta": "Capranica", "corse": 1 },
-        { "id": "TU293", "badge": "93", "color": "#1FAD5B", "tratta": "Sutri", "corse": 9 },
-        { "id": "TU104", "badge": "104", "color": "#AD1F5A", "tratta": "Sutri – Capranica", "corse": 22 },
-        { "id": "TU116", "badge": "116", "color": "#1FAD3D", "tratta": "Ronciglione – Capranica – Bassano", "corse": 15 }
-      ]
-    },
-    {
-      "comune": "Caprarola",
-      "cap": "01032",
-      "lat": 42.3289,
-      "lng": 12.2367,
-      "linee": [
-        { "id": "TU103", "badge": "103", "color": "#1F83AD", "tratta": "Circolare Sutri – Ronciglione", "corse": 12 },
-        { "id": "TU115", "badge": "115", "color": "#AD1F2A", "tratta": "Ronciglione – Caprarola – Fabrica – Corchiano – Civita Castellana – Borghetto", "corse": 19 },
-        { "id": "TU275", "badge": "B", "color": "#1F71AD", "tratta": "Caprarola", "corse": 8 }
-      ]
-    },
-    {
-      "comune": "Carbognano",
-      "cap": "01030",
-      "lat": 42.3347,
-      "lng": 12.3036,
-      "linee": [
-        { "id": "TU115", "badge": "115", "color": "#AD1F2A", "tratta": "Ronciglione – Caprarola – Fabrica – Corchiano – Civita Castellana – Borghetto", "corse": 19 }
-      ]
-    },
-    {
-      "comune": "Castel Sant'Elia",
-      "cap": "01030",
-      "lat": 42.2539,
-      "lng": 12.3711,
-      "linee": [
-        {
-          "id": "TU230",
-          "badge": "30",
-          "color": "#1F66AD",
-          "tratta": "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano",
-          "corse": 25,
-          "orari": ["06:46", "07:27", "08:23", "09:33", "10:13", "15:21", "19:24"]
-        }
-      ]
-    },
-    {
-      "comune": "Castiglione in Teverina",
-      "cap": "01024",
-      "lat": 42.6339,
-      "lng": 12.1642,
-      "linee": [
-        { "id": "TU284", "badge": "B", "color": "#AD1F47", "tratta": "Graffignano – Castiglione in Teverina", "corse": 10 }
-      ]
-    },
-    {
-      "comune": "Celleno",
-      "cap": "01020",
-      "lat": 42.5597,
-      "lng": 12.1422,
-      "linee": [
-        { "id": "TU108", "badge": "108", "color": "#371FAD", "tratta": "Bagnoregio – Montefiascone", "corse": 18 }
-      ]
-    },
-    {
-      "comune": "Civita Castellana",
-      "cap": "01033",
-      "lat": 42.2939,
-      "lng": 12.4097,
-      "linee": [
-        { "id": "TU270", "badge": "1", "color": "#1FAD48", "tratta": "Civita Castellana (Centro – Ospedale – Stazione)", "corse": 29 },
-        { "id": "TU271", "badge": "2", "color": "#AD9C1F", "tratta": "Civita Castellana (Quartieri – Catalano)", "corse": 5 },
-        { "id": "TU272", "badge": "2B", "color": "#1F96AD", "tratta": "Civita Castellana (Sassacci – Stazione)", "corse": 18 },
-        { "id": "TU273", "badge": "3", "color": "#42AD1F", "tratta": "Civita Castellana – Borghetto Stazione – Gallese", "corse": 12 },
-        { "id": "TU210", "badge": "10", "color": "#1FAD78", "tratta": "Civita Castellana – Fabrica di Roma", "corse": 5 },
-        { "id": "TU220", "badge": "20", "color": "#8FAD1F", "tratta": "Civita Castellana – Corchiano", "corse": 14 },
-        { "id": "TU250", "badge": "50", "color": "#AD7E1F", "tratta": "Civita Castellana – Gallese", "corse": 9 },
-        { "id": "TU114", "badge": "114", "color": "#1F54AD", "tratta": "Calcata – Faleria – Rignano – Civita", "corse": 18 },
-        { "id": "TU115", "badge": "115", "color": "#AD1F2A", "tratta": "Ronciglione – Caprarola – Fabrica – Corchiano – Civita Castellana – Borghetto", "corse": 19 },
-        { "id": "TU255", "badge": "A", "color": "#1F24AD", "tratta": "Civita Castellana – Magliano Sabina", "corse": 4 },
-        { "id": "TU256", "badge": "B", "color": "#961FAD", "tratta": "Civita Castellana – Magliano Sabina", "corse": 4 },
-        { "id": "TU257", "badge": "F.S.", "color": "#AD731F", "tratta": "Civita Castellana – Borghetto Stazione FS – Magliano Sabina", "corse": 18 }
-      ]
-    },
-    {
-      "comune": "Civitella d'Agliano",
-      "cap": "01020",
-      "lat": 42.6033,
-      "lng": 12.1869,
-      "linee": [
-        { "id": "TU284", "badge": "B", "color": "#AD1F47", "tratta": "Graffignano – Castiglione in Teverina", "corse": 10 }
-      ]
-    },
-    {
-      "comune": "Corchiano",
-      "cap": "01030",
-      "lat": 42.3453,
-      "lng": 12.3575,
-      "linee": [
-        { "id": "TU220", "badge": "20", "color": "#8FAD1F", "tratta": "Civita Castellana – Corchiano", "corse": 14 },
-        { "id": "TU101", "badge": "101", "color": "#ADAD1F", "tratta": "Corchiano – Vignanello", "corse": 16 },
-        { "id": "TU115", "badge": "115", "color": "#AD1F2A", "tratta": "Ronciglione – Caprarola – Fabrica – Corchiano – Civita Castellana – Borghetto", "corse": 19 }
-      ]
-    },
-    {
-      "comune": "Fabrica di Roma",
-      "cap": "01034",
-      "lat": 42.3336,
-      "lng": 12.3014,
-      "linee": [
-        { "id": "TU210", "badge": "10", "color": "#1FAD78", "tratta": "Civita Castellana – Fabrica di Roma", "corse": 5 },
-        { "id": "TU211", "badge": "11", "color": "#A21FAD", "tratta": "Fabrica di Roma", "corse": 11 },
-        { "id": "TU115", "badge": "115", "color": "#AD1F2A", "tratta": "Ronciglione – Caprarola – Fabrica – Corchiano – Civita Castellana – Borghetto", "corse": 19 }
-      ]
-    },
-    {
-      "comune": "Faleria",
-      "cap": "01030",
-      "lat": 42.2267,
-      "lng": 12.4089,
-      "linee": [
-        { "id": "TU114", "badge": "114", "color": "#1F54AD", "tratta": "Calcata – Faleria – Rignano – Civita", "corse": 18 }
-      ]
-    },
-    {
-      "comune": "Gallese",
-      "cap": "01035",
-      "lat": 42.3622,
-      "lng": 12.3986,
-      "linee": [
-        { "id": "TU273", "badge": "3", "color": "#42AD1F", "tratta": "Civita Castellana – Borghetto Stazione – Gallese", "corse": 12 },
-        { "id": "TU250", "badge": "50", "color": "#AD7E1F", "tratta": "Civita Castellana – Gallese", "corse": 9 }
-      ]
-    },
-    {
-      "comune": "Gradoli",
-      "cap": "01010",
-      "lat": 42.6514,
-      "lng": 11.8606,
-      "linee": [
-        { "id": "TU117", "badge": "117", "color": "#671FAD", "tratta": "Acquapendente – Valentano", "corse": 22 }
-      ]
-    },
-    {
-      "comune": "Graffignano",
-      "cap": "01020",
-      "lat": 42.5736,
-      "lng": 12.1981,
-      "linee": [
-        { "id": "TU283", "badge": "A", "color": "#1FAD6D", "tratta": "Graffignano", "corse": 6 },
-        { "id": "TU284", "badge": "B", "color": "#AD1F47", "tratta": "Graffignano – Castiglione in Teverina", "corse": 10 }
-      ]
-    },
-    {
-      "comune": "Grotte di Castro",
-      "cap": "01025",
-      "lat": 42.6758,
-      "lng": 11.8747,
-      "linee": [
-        { "id": "TU117", "badge": "117", "color": "#671FAD", "tratta": "Acquapendente – Valentano", "corse": 22 }
-      ]
-    },
-    {
-      "comune": "Latera",
-      "cap": "01010",
-      "lat": 42.6433,
-      "lng": 11.8253,
-      "linee": [
-        { "id": "TU117", "badge": "117", "color": "#671FAD", "tratta": "Acquapendente – Valentano", "corse": 22 }
-      ]
-    },
-    {
-      "comune": "Lubriano",
-      "cap": "01020",
-      "lat": 42.6331,
-      "lng": 12.1047,
-      "linee": [
-        { "id": "TU280", "badge": "80", "color": "#1FADA8", "tratta": "Bagnoregio", "corse": 38 },
-        { "id": "TU282", "badge": "82", "color": "#AD1F89", "tratta": "Bagnoregio – Lubriano – Bagnoregio", "corse": 4 }
-      ]
-    },
-    {
-      "comune": "Magliano Sabina",
-      "cap": "02046",
-      "lat": 42.3622,
-      "lng": 12.4828,
-      "linee": [
-        { "id": "TU255", "badge": "A", "color": "#1F24AD", "tratta": "Civita Castellana – Magliano Sabina", "corse": 4 },
-        { "id": "TU256", "badge": "B", "color": "#961FAD", "tratta": "Civita Castellana – Magliano Sabina", "corse": 4 },
-        { "id": "TU257", "badge": "F.S.", "color": "#AD731F", "tratta": "Civita Castellana – Borghetto Stazione FS – Magliano Sabina", "corse": 18 }
-      ]
-    },
-    {
-      "comune": "Mazzano Romano",
-      "cap": "00060",
-      "lat": 42.2056,
-      "lng": 12.3992,
-      "linee": [
-        { "id": "TU114", "badge": "114", "color": "#1F54AD", "tratta": "Calcata – Faleria – Rignano – Civita", "corse": 18 }
-      ]
-    },
-    {
-      "comune": "Monte Romano",
-      "cap": "01010",
-      "lat": 42.2647,
-      "lng": 11.8942,
-      "linee": [
-        { "id": "TU119", "badge": "119", "color": "#AD901F", "tratta": "Monte Romano – Blera – Barbarano – Vejano – Oriolo", "corse": 14 }
-      ]
-    },
-    {
-      "comune": "Montefiascone",
-      "cap": "01027",
-      "lat": 42.5364,
-      "lng": 12.0333,
-      "linee": [
-        { "id": "TU201", "badge": "1", "color": "#AD1F1F", "tratta": "Montefiascone Grazie", "corse": 13 },
-        { "id": "TU202", "badge": "2", "color": "#721FAD", "tratta": "Montefiascone Zepponami", "corse": 21 },
-        { "id": "TU203-MF", "badge": "3", "color": "#AD1F6C", "tratta": "Montefiascone Mosse", "corse": 14 },
-        { "id": "TU204", "badge": "4", "color": "#251FAD", "tratta": "Montefiascone Coste", "corse": 9 },
-        { "id": "TU205", "badge": "5", "color": "#AD4E1F", "tratta": "Montefiascone – Viterbo – Montefiascone", "corse": 7 },
-        { "id": "TU108", "badge": "108", "color": "#371FAD", "tratta": "Bagnoregio – Montefiascone", "corse": 18 }
-      ]
-    },
-    {
+      "id": "f2035",
+      "fermata": "Piazzale Varisco",
       "comune": "Monterosi",
-      "cap": "01030",
+      "lato": "fermata centrale",
       "lat": 42.1931,
       "lng": 12.3097,
-      "linee": [
-        {
-          "id": "TU230",
-          "badge": "30",
-          "color": "#1F66AD",
-          "tratta": "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano",
-          "corse": 25,
-          "orari": ["05:52", "07:09", "08:12", "09:12", "11:52", "12:42", "16:32", "19:42"]
-        }
-      ]
+      "alias": ["piazzale varisco", "varisco", "monterosi"],
+      "lineeIds": ["TU230"]
     },
+    {
+      "id": "f2099",
+      "fermata": "Stazione di Cesano",
+      "comune": "Roma",
+      "lato": "piazzale stazione FS",
+      "interscambioTreno": "FL3 Roma–Viterbo",
+      "lat": 42.0650,
+      "lng": 12.3900,
+      "alias": ["cesano", "stazione di cesano", "stazione cesano"],
+      "lineeIds": ["TU230"]
+    }
+  ],
+  "comuni": [
     {
       "comune": "Nepi",
       "cap": "01036",
@@ -378,74 +81,97 @@
           "color": "#1F66AD",
           "tratta": "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano",
           "corse": 25,
-          "orari": ["05:40", "06:20", "06:55", "08:00", "09:00", "12:30", "16:20", "19:30"],
-          "percorsi": [
-            { "gruppo": "NEPI / PIAZZA BOTTATA & SCUOLE", "code": "A", "titolo": "da Piazza Bottata a Piazza Bottata", "note": "Percorso principale · 5 corse nel giorno · 58,7 km", "principale": true },
-            { "gruppo": "NEPI / PIAZZA BOTTATA & SCUOLE", "code": "B", "titolo": "da Piazza Bottata a Piazza Bottata", "note": "Passa anche da Via Marconi Via Gori, Via Roma Via Galilei, Via Roma Via Matteotti e altre 3; non passa da Stazione di Cesano · variante · 3 corse nel giorno · 25,5 km" },
-            { "gruppo": "NEPI / PIAZZA BOTTATA & SCUOLE", "code": "C", "titolo": "da Piazza Bottata a Piazza Bottata", "note": "Non passa da Stazione di Cesano · variante · 3 corse nel giorno · 20 km" },
-            { "gruppo": "NEPI / PIAZZA BOTTATA & SCUOLE", "code": "D", "titolo": "da Liceo a Scuole Medie", "note": "Passa anche da Via Gori Via Mazzini, Via Cadorna, Via Mazzanese (Settevene) e altre 1; non passa da Via Umiltà Via del Concio, Via Umiltà Via S. Marcello · variante · 2 corse nel giorno · 31,9 km" },
-            { "gruppo": "NEPI / PIAZZA BOTTATA & SCUOLE", "code": "E", "titolo": "da Scuole Medie a Piazza Bottata", "note": "Passa anche da Via Cadorna, Via Gori Via Mazzini, Liceo e altre 5; non passa da Via Umiltà Via del Concio, Via Umiltà Via S. Marcello · variante · 2 corse nel giorno · 7,2 km" },
-            { "gruppo": "NEPI / PIAZZA BOTTATA & SCUOLE", "code": "F", "titolo": "da Piazza Bottata a Piazzale Varisco", "note": "Passa anche da Via Cadorna, Via Marconi Via Gori, Via Roma Via Galilei e altre 3; non passa da Stazione di Cesano · variante · 1 corsa nel giorno · 30 km" },
-            { "gruppo": "NEPI / PIAZZA BOTTATA & SCUOLE", "code": "G", "titolo": "da Piazza Bottata a Piazza Bottata", "note": "Passa anche da Via Cadorna, Via Marconi Via Gori, Via Roma Via Galilei e altre 6; non passa da Via Umiltà Via del Concio, Via Umiltà Via S. Marcello · variante · 1 corsa nel giorno · 24,1 km" },
-            { "gruppo": "NEPI / PIAZZA BOTTATA & SCUOLE", "code": "H", "titolo": "da Piazza Bottata a Piazza Bottata", "note": "Passa anche da Via Marconi Via Gori, Via Roma Via Galilei, Via Roma Via Matteotti e altre 3; non passa da Via Umiltà Via del Concio · variante · 1 corsa nel giorno · 30,8 km" },
-            { "gruppo": "NEPI / PIAZZA BOTTATA & SCUOLE", "code": "I", "titolo": "da Piazza Bottata a Piazza Bottata", "note": "Passa anche da Via Gori Via Mazzini, Liceo, Via Marconi Via Gori e altre 4; non passa da Via Umiltà Via del Concio · variante · 1 corsa nel giorno · 6,2 km" },
-            { "gruppo": "NEPI / PIAZZA BOTTATA & SCUOLE", "code": "J", "titolo": "da Piazza Bottata a Piazza Bottata", "note": "Passa anche da Via Marconi Via Gori, Via Roma Via Galilei, Via Roma Via Matteotti e altre 3; non passa da Stazione di Cesano · variante · 1 corsa nel giorno · 25,4 km" },
-            { "gruppo": "NEPI / PIAZZA BOTTATA & SCUOLE", "code": "K", "titolo": "da Piazza Bottata a Piazza Bottata", "note": "Non passa da Via Umiltà Via del Concio, Via Umiltà Via S. Marcello e altre 8 · variante · 1 corsa nel giorno · 14,9 km" },
-            { "gruppo": "NEPI / PIAZZA BOTTATA & SCUOLE", "code": "L", "titolo": "da Piazza Bottata a Piazza Bottata", "note": "Passa anche da Via Mazzanese (Settevene), Grezzano Pian delle Rose, Via Cadorna e altre 5; non passa da Via Umiltà, Stazione di Cesano · variante · 1 corsa nel giorno · 37 km" },
-            { "gruppo": "NEPI / PIAZZA BOTTATA & SCUOLE", "code": "M", "titolo": "da Piazza Bottata a Piazza Bottata", "note": "Passa anche da Via Mazzanese (Settevene), Via Cadorna, Via Marconi Via Gori e altre 4; non passa da Via Umiltà Via del Concio · variante · 1 corsa nel giorno · 31,2 km" },
-            { "gruppo": "NEPI / PIAZZA BOTTATA & SCUOLE", "code": "N", "titolo": "da Piazza Bottata a Piazza Bottata", "note": "Passa anche da Via Cadorna, Via Marconi Via Gori, Via Roma Via Galilei e altre 3; non passa da Via Umiltà Via del Concio · variante · 1 corsa nel giorno · 17,2 km" },
-            { "gruppo": "NEPI / VIA MAZZANESE (SETTEVENE)", "code": "A", "titolo": "da Via Mazzanese (Settevene) a Piazza Bottata", "note": "1 corsa in totale, 1 nel giorno · 17,4 km", "principale": true }
+          "kmMax": "58,7 km",
+          "colonneOrari": ["Corsa 1", "Corsa 2", "Corsa 3"],
+          "fermate": [
+            { "fermata": "Piazza Bottata", "comune": "Nepi", "lat": 42.2439, "lng": 12.3458, "orari": ["05:40", "11:40", "12:30"] },
+            { "fermata": "Via Umiltà Via del Concio", "comune": "Nepi", "lat": 42.2422, "lng": 12.3420, "orari": ["05:42", "11:42", "12:32"] },
+            { "fermata": "Via Umiltà Via S. Marcello", "comune": "Nepi", "lat": 42.2418, "lng": 12.3412, "orari": ["05:45", "11:45", "12:35"] },
+            { "fermata": "Via Umiltà", "comune": "Nepi", "lat": 42.2410, "lng": 12.3401, "orari": ["05:48", "11:50", "12:38"] },
+            { "fermata": "Piazzale Varisco", "comune": "Monterosi", "lat": 42.1931, "lng": 12.3097, "orari": ["05:52", "11:52", "12:42"] },
+            { "fermata": "Gabelletta", "comune": "Nepi", "lat": 42.2260, "lng": 12.3360, "orari": ["05:55", "11:55", "12:45"] },
+            { "fermata": "Belvedere Lidia", "comune": "Nepi", "lat": 42.2310, "lng": 12.3372, "orari": ["05:57", "11:57", "12:47"] },
+            { "fermata": "Via Nepesina Via Cimina", "comune": "Nepi", "lat": 42.2355, "lng": 12.3380, "orari": ["05:58", "11:57", "12:48"] },
+            { "fermata": "Colle Farnese", "comune": "Nepi", "lat": 42.2382, "lng": 12.3383, "orari": ["05:59", "11:58", "12:49"] },
+            { "fermata": "Via Nepesina Via Sutrina", "comune": "Nepi", "lat": 42.2402, "lng": 12.3385, "orari": ["06:00", "12:00", "12:50"] },
+            { "fermata": "Via Roma Via Menghini", "comune": "Nepi", "lat": 42.2458, "lng": 12.3512, "orari": ["06:03", "12:03", "12:53"] },
+            { "fermata": "Via Roma Via Cesaroni", "comune": "Nepi", "lat": 42.2449, "lng": 12.3485, "orari": ["06:04", "12:04", "12:54"] },
+            { "fermata": "Piazza Bottata", "comune": "Nepi", "lat": 42.2439, "lng": 12.3458, "orari": ["06:05", "12:05", "12:55"] }
+          ],
+          "corseDettaglio": [
+            {
+              "idCorsa": "TU230-1140",
+              "direzione": "verso NEPI / Piazza Bottata",
+              "lato": "lato verso NEPI / Piazza Bottata",
+              "palina": "NEPI | Via Roma Via Menghini # f2064",
+              "giorni": "Lun–Sab",
+              "capolineaArrivo": "NEPI / Piazza Bottata",
+              "tappe": [
+                { "fermata": "NEPI / Piazza Bottata", "ora": "11:40", "stopId": "f2001" },
+                { "fermata": "NEPI / Via Umiltà Via del Concio", "ora": "11:42" },
+                { "fermata": "NEPI / Via Umiltà Via S. Marcello", "ora": "11:45" },
+                { "fermata": "NEPI / Via Umiltà", "ora": "11:50" },
+                { "fermata": "MONTEROSI / Piazzale Varisco", "ora": "11:52", "stopId": "f2035" },
+                { "fermata": "NEPI / Gabelletta", "ora": "11:55" },
+                { "fermata": "NEPI / Belvedere Lidia", "ora": "11:57" },
+                { "fermata": "NEPI / Via Nepesina Via Cimina", "ora": "11:57" },
+                { "fermata": "NEPI / Colle Farnese", "ora": "11:58" },
+                { "fermata": "NEPI / Via Nepesina Via Sutrina", "ora": "12:00", "stopId": "f2012" },
+                { "fermata": "NEPI / Via Roma Via Menghini", "ora": "12:03", "stopId": "f2064" },
+                { "fermata": "NEPI / Via Roma Via Cesaroni", "ora": "12:04", "stopId": "f2080" },
+                { "fermata": "NEPI / Piazza Bottata", "ora": "12:05", "stopId": "f2001" }
+              ]
+            },
+            {
+              "idCorsa": "TU230-1250",
+              "direzione": "verso NEPI / Liceo",
+              "lato": "lato verso NEPI / Piazza Bottata",
+              "palina": "NEPI | Via Roma Via Menghini # f2080",
+              "giorni": "Lun–Sab",
+              "capolineaArrivo": "NEPI / Liceo",
+              "tappe": [
+                { "fermata": "NEPI / Piazza Bottata", "ora": "12:50", "stopId": "f2001" },
+                { "fermata": "NEPI / Via Nepesina Via Sutrina", "ora": "12:58", "stopId": "f2012" },
+                { "fermata": "NEPI / Via Roma Via Menghini", "ora": "13:13", "stopId": "f2064" },
+                { "fermata": "NEPI / Via Roma Via Cesaroni", "ora": "13:15", "stopId": "f2080" },
+                { "fermata": "NEPI / Liceo", "ora": "13:20" }
+              ]
+            },
+            {
+              "idCorsa": "TU230-0540",
+              "direzione": "verso ROMA / Stazione di Cesano",
+              "lato": "direzione Roma Cesano",
+              "palina": "NEPI | Via Roma Via Menghini # f2064",
+              "giorni": "Lun–Sab",
+              "capolineaArrivo": "ROMA / Stazione di Cesano",
+              "tappe": [
+                { "fermata": "NEPI / Piazza Bottata", "ora": "05:40", "stopId": "f2001" },
+                { "fermata": "NEPI / Via Roma Via Menghini", "ora": "05:44", "stopId": "f2064" },
+                { "fermata": "NEPI / Via Nepesina Via Sutrina", "ora": "05:48", "stopId": "f2012" },
+                { "fermata": "MONTEROSI / Piazzale Varisco", "ora": "05:55", "stopId": "f2035" },
+                { "fermata": "ROMA / Stazione di Cesano", "ora": "06:17", "stopId": "f2099" }
+              ]
+            }
           ]
         }
       ]
     },
     {
-      "comune": "Onano",
-      "cap": "01010",
-      "lat": 42.6889,
-      "lng": 11.8153,
-      "linee": [
-        { "id": "TU117", "badge": "117", "color": "#671FAD", "tratta": "Acquapendente – Valentano", "corse": 22 }
-      ]
-    },
-    {
-      "comune": "Oriolo Romano",
-      "cap": "01010",
-      "lat": 42.1603,
-      "lng": 12.1422,
-      "linee": [
-        { "id": "TU119", "badge": "119", "color": "#AD901F", "tratta": "Monte Romano – Blera – Barbarano – Vejano – Oriolo", "corse": 14 }
-      ]
-    },
-    {
-      "comune": "Orte",
-      "cap": "01028",
-      "lat": 42.4597,
-      "lng": 12.3856,
-      "linee": [
-        { "id": "TU110", "badge": "110", "color": "#AD1FA7", "tratta": "Orte – Bassano in T. – Vasanello", "corse": 7 },
-        { "id": "TU260", "badge": "A", "color": "#AD431F", "tratta": "Orte (Stazione FS – Centro)", "corse": 9 },
-        { "id": "TU261", "badge": "B", "color": "#9BAD1F", "tratta": "Orte (Petignano – Stazione FS)", "corse": 9 },
-        { "id": "TU262", "badge": "C", "color": "#1FAD20", "tratta": "Orte", "corse": 8 },
-        { "id": "TU263", "badge": "D", "color": "#491FAD", "tratta": "Orte", "corse": 8 }
-      ]
-    },
-    {
-      "comune": "Proceno",
+      "comune": "Castel Sant'Elia",
       "cap": "01030",
-      "lat": 42.7586,
-      "lng": 11.8322,
+      "lat": 42.2539,
+      "lng": 12.3711,
       "linee": [
-        { "id": "TU117", "badge": "117", "color": "#671FAD", "tratta": "Acquapendente – Valentano", "corse": 22 }
+        { "id": "TU230", "badge": "30", "color": "#1F66AD", "tratta": "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano", "corse": 25, "kmMax": "58,7 km" }
       ]
     },
     {
-      "comune": "Rignano Flaminio",
-      "cap": "00068",
-      "lat": 42.2078,
-      "lng": 12.4858,
+      "comune": "Monterosi",
+      "cap": "01030",
+      "lat": 42.1931,
+      "lng": 12.3097,
       "linee": [
-        { "id": "TU114", "badge": "114", "color": "#1F54AD", "tratta": "Calcata – Faleria – Rignano – Civita", "corse": 18 }
+        { "id": "TU230", "badge": "30", "color": "#1F66AD", "tratta": "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano", "corse": 25, "kmMax": "58,7 km" }
       ]
     },
     {
@@ -454,158 +180,7 @@
       "lat": 42.0650,
       "lng": 12.3900,
       "linee": [
-        {
-          "id": "TU230",
-          "badge": "30",
-          "color": "#1F66AD",
-          "tratta": "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano",
-          "corse": 25,
-          "orari": ["06:17", "08:37", "09:57", "13:07", "20:07"]
-        }
-      ]
-    },
-    {
-      "comune": "Ronciglione",
-      "cap": "01037",
-      "lat": 42.2889,
-      "lng": 12.2169,
-      "linee": [
-        { "id": "TU103", "badge": "103", "color": "#1F83AD", "tratta": "Circolare Sutri – Ronciglione", "corse": 12 },
-        { "id": "TU115", "badge": "115", "color": "#AD1F2A", "tratta": "Ronciglione – Caprarola – Fabrica – Corchiano – Civita Castellana – Borghetto", "corse": 19 },
-        { "id": "TU116", "badge": "116", "color": "#1FAD3D", "tratta": "Ronciglione – Capranica – Bassano", "corse": 15 }
-      ]
-    },
-    {
-      "comune": "San Lorenzo Nuovo",
-      "cap": "01020",
-      "lat": 42.6872,
-      "lng": 11.9050,
-      "linee": [
-        { "id": "TU117", "badge": "117", "color": "#671FAD", "tratta": "Acquapendente – Valentano", "corse": 22 }
-      ]
-    },
-    {
-      "comune": "Soriano nel Cimino",
-      "cap": "01038",
-      "lat": 42.4189,
-      "lng": 12.2344,
-      "linee": [
-        { "id": "TU109", "badge": "109", "color": "#1FAD8A", "tratta": "Vitorchiano – Soriano – Attigliano", "corse": 14 },
-        { "id": "TU245", "badge": "245", "color": "#4DAD1F", "tratta": "Soriano", "corse": 13 }
-      ]
-    },
-    {
-      "comune": "Sutri",
-      "cap": "01015",
-      "lat": 42.2439,
-      "lng": 12.2186,
-      "linee": [
-        { "id": "TU290", "badge": "90", "color": "#60AD1F", "tratta": "Sutri", "corse": 8 },
-        { "id": "TU291", "badge": "91", "color": "#1F36AD", "tratta": "Sutri", "corse": 3 },
-        { "id": "TU292", "badge": "92", "color": "#AD311F", "tratta": "Sutri", "corse": 3 },
-        { "id": "TU293", "badge": "93", "color": "#1FAD5B", "tratta": "Sutri", "corse": 9 },
-        { "id": "TU103", "badge": "103", "color": "#1F83AD", "tratta": "Circolare Sutri – Ronciglione", "corse": 12 },
-        { "id": "TU104", "badge": "104", "color": "#AD1F5A", "tratta": "Sutri – Capranica", "corse": 22 },
-        { "id": "TU116", "badge": "116", "color": "#1FAD3D", "tratta": "Ronciglione – Capranica – Bassano", "corse": 15 },
-        { "id": "TU121", "badge": "121", "color": "#AD1F77", "tratta": "Bassano – Sutri – Trevignano", "corse": 16 }
-      ]
-    },
-    {
-      "comune": "Trevignano Romano",
-      "cap": "00069",
-      "lat": 42.1558,
-      "lng": 12.2450,
-      "linee": [
-        { "id": "TU121", "badge": "121", "color": "#AD1F77", "tratta": "Bassano – Sutri – Trevignano", "corse": 16 }
-      ]
-    },
-    {
-      "comune": "Valentano",
-      "cap": "01018",
-      "lat": 42.5675,
-      "lng": 11.8250,
-      "linee": [
-        { "id": "TU117", "badge": "117", "color": "#671FAD", "tratta": "Acquapendente – Valentano", "corse": 22 }
-      ]
-    },
-    {
-      "comune": "Vallerano",
-      "cap": "01030",
-      "lat": 42.3850,
-      "lng": 12.2636,
-      "linee": [
-        { "id": "TU101", "badge": "101", "color": "#ADAD1F", "tratta": "Corchiano – Vignanello", "corse": 16 },
-        { "id": "VT108", "badge": "108", "color": "#AD611F", "tratta": "Canepina – Vallerano – Vignanello", "corse": 7 }
-      ]
-    },
-    {
-      "comune": "Vasanello",
-      "cap": "01030",
-      "lat": 42.4119,
-      "lng": 12.3450,
-      "linee": [
-        { "id": "TU110", "badge": "110", "color": "#AD1FA7", "tratta": "Orte – Bassano in T. – Vasanello", "corse": 7 }
-      ]
-    },
-    {
-      "comune": "Vejano",
-      "cap": "01010",
-      "lat": 42.2122,
-      "lng": 12.0942,
-      "linee": [
-        { "id": "TU119", "badge": "119", "color": "#AD901F", "tratta": "Monte Romano – Blera – Barbarano – Vejano – Oriolo", "corse": 14 }
-      ]
-    },
-    {
-      "comune": "Vetralla",
-      "cap": "01019",
-      "lat": 42.3133,
-      "lng": 12.0789,
-      "linee": [
-        { "id": "TU111", "badge": "111", "color": "#7DAD1F", "tratta": "Vetralla – Villa San Giovanni – Blera", "corse": 8 },
-        { "id": "TU119", "badge": "119", "color": "#AD901F", "tratta": "Monte Romano – Blera – Barbarano – Vejano – Oriolo", "corse": 14 },
-        { "id": "TU120", "badge": "120", "color": "#1FA1AD", "tratta": "Circolare Vetralla", "corse": 7 }
-      ]
-    },
-    {
-      "comune": "Vignanello",
-      "cap": "01039",
-      "lat": 42.3831,
-      "lng": 12.2781,
-      "linee": [
-        { "id": "TU101", "badge": "101", "color": "#ADAD1F", "tratta": "Corchiano – Vignanello", "corse": 16 },
-        { "id": "VT108", "badge": "108", "color": "#AD611F", "tratta": "Canepina – Vallerano – Vignanello", "corse": 7 }
-      ]
-    },
-    {
-      "comune": "Villa San Giovanni in Tuscia",
-      "cap": "01010",
-      "lat": 42.2994,
-      "lng": 12.0369,
-      "linee": [
-        { "id": "TU111", "badge": "111", "color": "#7DAD1F", "tratta": "Vetralla – Villa San Giovanni – Blera", "corse": 8 }
-      ]
-    },
-    {
-      "comune": "Viterbo",
-      "cap": "01100",
-      "lat": 42.4174,
-      "lng": 12.1047,
-      "linee": [
-        { "id": "TU205", "badge": "5", "color": "#AD4E1F", "tratta": "Montefiascone – Viterbo – Montefiascone", "corse": 7 },
-        { "id": "TU100", "badge": "100", "color": "#841FAD", "tratta": "Vitorchiano – Viterbo", "corse": 8 },
-        { "id": "TU108", "badge": "108", "color": "#371FAD", "tratta": "Bagnoregio – Montefiascone", "corse": 18 },
-        { "id": "TU120", "badge": "120", "color": "#1FA1AD", "tratta": "Circolare Vetralla", "corse": 7 }
-      ]
-    },
-    {
-      "comune": "Vitorchiano",
-      "cap": "01030",
-      "lat": 42.4644,
-      "lng": 12.1711,
-      "linee": [
-        { "id": "TU100", "badge": "100", "color": "#841FAD", "tratta": "Vitorchiano – Viterbo", "corse": 8 },
-        { "id": "TU109", "badge": "109", "color": "#1FAD8A", "tratta": "Vitorchiano – Soriano – Attigliano", "corse": 14 }
+        { "id": "TU230", "badge": "30", "color": "#1F66AD", "tratta": "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano", "corse": 25, "kmMax": "58,7 km" }
       ]
     }
   ]
