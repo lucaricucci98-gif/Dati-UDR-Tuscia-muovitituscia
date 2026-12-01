@@ -974,6 +974,22 @@
       padding: 16px;
     }
 
+    
+    .sheet-handle {
+      width: 42px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      margin: 0 auto 12px;
+    }
+    .trip-depart-heading {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 8px 0 12px;
+      line-height: 1.35;
+    }
+
     .modal-dialog {
       width: 100%;
       max-width: 500px;
@@ -1425,6 +1441,7 @@
 
   <div id="tripModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tripModalTitle">
     <div class="modal-dialog">
+      <div class="sheet-handle" aria-hidden="true"></div>
       <div class="modal-head">
         <div>
           <h2 id="tripModalTitle" class="card-title" style="margin:0;font-size:1.15rem">Tutte le fermate della corsa</h2>
@@ -1433,6 +1450,7 @@
         <button type="button" id="closeTripModalBtn" class="btn-ghost-clear" aria-label="Chiudi">✕</button>
       </div>
 
+      <div id="tripDepartSummary" class="trip-depart-heading"></div>
       <div id="tripLiveBanner" class="trip-live-banner hidden"></div>
       <ul id="tripTimelineList" class="trip-timeline"></ul>
 
@@ -2835,17 +2853,20 @@
 
       const firstTap = tappe[0];
       const lastTap = tappe[tappe.length - 1];
+      const departSummaryEl = document.getElementById("tripDepartSummary");
+      if (departSummaryEl) {
+        if (firstTap && firstTap.ora) {
+          const arrTxt = (lastTap && lastTap.ora && tappe.length > 1) ? ` · Arrivo alle ${lastTap.ora} a ${lastTap.fermata}` : "";
+          departSummaryEl.textContent = `Parte alle ${firstTap.ora} da ${firstTap.fermata}${arrTxt}`;
+        } else {
+          departSummaryEl.textContent = "";
+        }
+      }
       const liveBannerEl = document.getElementById("tripLiveBanner");
       if (liveBannerEl) {
-        const parts = [];
-        if (firstTap && firstTap.ora) parts.push(`Parte alle ${firstTap.ora} da ${firstTap.fermata}`);
-        if (lastTap && lastTap.ora && tappe.length > 1) parts.push(`Arrivo alle ${lastTap.ora} a ${lastTap.fermata}`);
         const nextStop = tappe[nextIdx];
         if (nextStop && nextStop.ora) {
-          parts.push((depItem.isTomorrow ? `${t("tomorrowLabel")} · ` : "") + t("nextStopLiveTpl").replace("{s}", nextStop.fermata).replace("{t}", nextStop.ora));
-        }
-        if (parts.length) {
-          liveBannerEl.innerHTML = parts.map(p => `<div>${escapeHtml(p)}</div>`).join("");
+          liveBannerEl.textContent = (depItem.isTomorrow ? `${t("tomorrowLabel")} · ` : "") + t("nextStopLiveTpl").replace("{s}", nextStop.fermata).replace("{t}", nextStop.ora);
           liveBannerEl.classList.remove("hidden");
         } else {
           liveBannerEl.classList.add("hidden");
@@ -3857,7 +3878,7 @@
 
     async function loadExternalDataJson() {
       try {
-        let res = await fetch("./dati-udr6.json?v=13", { cache: "no-store" });
+        let res = await fetch("./dati-udr6.json?v=14", { cache: "no-store" });
         if (!res.ok) res = await fetch("./dati-udr6.json", { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
