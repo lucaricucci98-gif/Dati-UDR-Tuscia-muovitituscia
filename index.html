@@ -3595,10 +3595,16 @@
       return { percorsi, fermate, colonneOrari, hasRealTimetable };
     }
 
+    let currentVariantsRendered = [];
     function renderLineVariantsHtml(percorsi) {
+      currentVariantsRendered = Array.isArray(percorsi) ? percorsi.slice() : [];
       const groups = [], byGroup = new Map();
-      percorsi.forEach(p => { const g = p.gruppo || "UDR 6"; if (!byGroup.has(g)) { byGroup.set(g, []); groups.push(g); } byGroup.get(g).push(p); });
-      return `<div class="variants-section">${groups.map(g => `<div class="variants-section-title">▶ ${escapeHtml(g)}</div>${byGroup.get(g).map(p => `<div class="variant-card ${p.principale ? "main-variant" : ""}"><span class="variant-badge">${escapeHtml(p.code)}</span><div style="min-width:0"><div class="linea-title" style="font-size:0.92rem">${escapeHtml(p.titolo)}</div><div class="linea-sub">${escapeHtml(p.note)}</div></div></div>`).join("")}`).join("")}</div>`;
+      currentVariantsRendered.forEach((p, idx) => {
+        const g = p.gruppo || "UDR 6";
+        if (!byGroup.has(g)) { byGroup.set(g, []); groups.push(g); }
+        byGroup.get(g).push({ p, idx });
+      });
+      return `<div class="variants-section">${groups.map(g => `<div class="variants-section-title">▶ ${escapeHtml(g)}</div>${byGroup.get(g).map(({ p, idx }) => `<button type="button" class="variant-card ${p.principale ? "main-variant" : ""}" data-open-variant-idx="${idx}" style="width:100%;text-align:left;cursor:pointer;font-family:inherit"><span class="variant-badge">${escapeHtml(p.code)}</span><div style="min-width:0;flex:1"><div class="linea-title" style="font-size:0.92rem">${escapeHtml(p.titolo)}</div><div class="linea-sub">${escapeHtml(p.note)}</div><div class="dep-days" style="margin-top:4px">${escapeHtml(t("tapForStops"))} ›</div></div></button>`).join("")}`).join("")}</div>`;
     }
 
     function renderStopsTimetableHtml(fermate, colonneOrari) {
@@ -3725,7 +3731,20 @@
         <span class="line-section-label">Varianti di percorso</span>
         ${renderLineVariantsHtml(percorsi)}
         ${hasRealTimetable
-          ? `<span class="line-section-label">Tabella fermate e corse</span>${dirChipsHtml}${renderStopsTimetableHtml(filteredFermate, filteredCols)}`
+          ? `<span class="line-section-label">Fermate della linea (partenza, intermedie e arrivo)</span>
+             <div class="departures-panel" style="border-radius:14px;border:1px solid var(--border);margin-bottom:12px">
+               <ul class="trip-timeline" style="margin:0">
+                 ${filteredFermate.map((fm, fIdx) => {
+                   const isFirstF = fIdx === 0, isLastF = fIdx === filteredFermate.length - 1;
+                   const clsF = ["trip-stop-item", isFirstF ? "current" : "", isLastF ? "terminal" : ""].filter(Boolean).join(" ");
+                   const timesStr = Array.isArray(fm.orari) ? fm.orari.filter(o => /^\d{1,2}:\d{2}$/.test(o)).slice(0, 6).join(" · ") : "";
+                   const roleLbl = isFirstF ? "Partenza" : (isLastF ? "Arrivo" : "Fermata intermedia");
+                   const fullFLabel = `${String(fm.comune || comuneObj?.comune || "").toUpperCase()} / ${fm.fermata}`;
+                   return `<li class="${clsF}"><span class="trip-dot" aria-hidden="true"></span><div><span class="trip-stop-name">${escapeHtml(fullFLabel)}</span><span class="trip-stop-sub">${escapeHtml(roleLbl)}</span></div><span class="trip-stop-time">${escapeHtml(timesStr || "—")}</span></li>`;
+                 }).join("")}
+               </ul>
+             </div>
+             <span class="line-section-label">Tabella fermate e corse</span>${dirChipsHtml}${renderStopsTimetableHtml(filteredFermate, filteredCols)}`
           : `<div class="notice-box" style="margin-top:10px">
                <strong>Comuni attraversati (${comuniObjs.length}):</strong> ${comuniObjs.map(c => escapeHtml(c.comune)).join(" · ")}
                <div class="linea-sub" style="margin-top:6px">Gli orari puntuali fermata per fermata di questa linea sono in fase di caricamento: consulta il quadro ufficiale su <a href="https://udr6.astralspa.it/#linea-${encodeURIComponent(lineaObj.id)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:inherit">udr6.astralspa.it ↗</a>.</div>
@@ -3741,6 +3760,29 @@
       const recenterBtn = document.getElementById("recenterMapBtn");
       if (recenterBtn) recenterBtn.addEventListener("click", () => { if (activeLineMap && activeMapBounds) activeLineMap.fitBounds(activeMapBounds); });
 
+      box.querySelectorAll("[data-open-variant-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const vObj = currentVariantsRendered[Number(btn.dataset.openVariantIdx)];
+          if (!vObj) return;
+          const taps = Array.isArray(vObj.fermateIntermedie) && vObj.fermateIntermedie.length
+            ? vObj.fermateIntermedie
+            : fermate.map((fm, i) => ({
+                fermata: `${String(fm.comune || comuneObj?.comune || "").toUpperCase()} / ${fm.fermata}`,
+                ora: (Array.isArray(fm.orari) && fm.orari[0]) ? fm.orari[0] : ""
+              }));
+          openTripModal({
+            lineId: lineaObj.id,
+            badgeNum: lineaObj.badge,
+            badgeColor: lineaObj.color,
+            techCode: lineaObj.id,
+            isTomorrow: false,
+            trip: {
+              direzione: `${vObj.code ? `Variante ${vObj.code} · ` : ""}${vObj.titolo}`,
+              tappe: taps
+            }
+          });
+        });
+      });
       box.querySelectorAll("[data-line-dir]").forEach(btn => {
         btn.addEventListener("click", () => openLineDetail(lineaObj.id, comuneObj ? comuneObj.comune : "", btn.dataset.lineDir));
       });
@@ -3878,7 +3920,7 @@
 
     async function loadExternalDataJson() {
       try {
-        let res = await fetch("./dati-udr6.json?v=14", { cache: "no-store" });
+        let res = await fetch("./dati-udr6.json?v=16", { cache: "no-store" });
         if (!res.ok) res = await fetch("./dati-udr6.json", { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
