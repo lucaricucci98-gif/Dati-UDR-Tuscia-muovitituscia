@@ -2828,7 +2828,7 @@
           ? builtInForModal.fermate
           : (COMUNI_SERVITI_BY_LINE.get(depItem.lineId) || []).map(c => ({ fermata: c.comune, comune: c.comune })));
 
-      if (tappe.length <= 2 && lineStopsPool.length > 2) {
+      if (!trip.isSegment && tappe.length <= 2 && lineStopsPool.length > 2) {
         const firstStop = tappe[0] || { fermata: lineStopsPool[0].fermata, ora: depItem.depTime || depItem.passTime || "06:00" };
         const lastStop = tappe[tappe.length - 1] || { fermata: lineStopsPool[lineStopsPool.length - 1].fermata, ora: depItem.arrTime || "" };
         const startM = parseTimeToMins(firstStop.ora) ?? 360;
@@ -2849,14 +2849,26 @@
       }
 
       const now = new Date(), nowMins = now.getHours() * 60 + now.getMinutes();
-      let nextIdx = depItem.isTomorrow ? 0 : tappe.findIndex(tp => { const m = parseTimeToMins(tp.ora); return m !== null && m >= nowMins; });
+      const refMins = depItem.depTime ? (parseTimeToMins(depItem.depTime) ?? nowMins) : nowMins;
+      let nextIdx = depItem.isTomorrow ? 0 : tappe.findIndex(tp => { const m = parseTimeToMins(tp.ora); return m !== null && m >= refMins; });
       if (nextIdx === -1 && tappe.length > 0) nextIdx = Math.max(0, tappe.length - 2);
 
       const firstTap = tappe[0];
       const lastTap = tappe[tappe.length - 1];
       const departSummaryEl = document.getElementById("tripDepartSummary");
       if (departSummaryEl) {
-        if (firstTap && firstTap.ora) {
+        const boardOra = depItem.depTime || (firstTap && firstTap.ora) || "";
+        const boardStop = depItem.boardStopName || (firstTap && firstTap.fermata) || "";
+        const alightOra = depItem.arrTime || (lastTap && lastTap.ora) || "";
+        const alightStop = depItem.alightStopName || (lastTap && lastTap.fermata) || "";
+        if (boardOra && boardStop) {
+          const isIntermediateBoarding = Boolean(depItem.isSegment || (firstTap && firstTap.fermata && boardStop !== firstTap.fermata));
+          const verbStart = isIntermediateBoarding ? `Salita alle ${boardOra} a ${boardStop}` : `Parte alle ${boardOra} da ${boardStop}`;
+          const arrTxt = (alightOra && alightStop && (tappe.length > 1 || alightStop !== boardStop))
+            ? ` · Arrivo alle ${alightOra} a ${alightStop}`
+            : "";
+          departSummaryEl.textContent = `${verbStart}${arrTxt}`;
+        } else if (firstTap && firstTap.ora) {
           const arrTxt = (lastTap && lastTap.ora && tappe.length > 1) ? ` · Arrivo alle ${lastTap.ora} a ${lastTap.fermata}` : "";
           departSummaryEl.textContent = `Parte alle ${firstTap.ora} da ${firstTap.fermata}${arrTxt}`;
         } else {
@@ -3425,9 +3437,10 @@
                   const segmentTrip = {
                     ...trip,
                     direzione: arrStop.fermata || trip.direzione,
-                    tappe: tappe.slice(idxFrom, idxTo + 1)
+                    tappe: tappe.slice(idxFrom, idxTo + 1),
+                    isSegment: true
                   };
-                  matchingTrips.push({ lineId: fullLine.id, badgeNum: fullLine.badge, badgeColor: fullLine.color || "#183A28", techCode: fullLine.id, trip: segmentTrip, depTime: depStop.ora, arrTime: arrStop.ora || "", durationMins, ...timing });
+                  matchingTrips.push({ lineId: fullLine.id, badgeNum: fullLine.badge, badgeColor: fullLine.color || "#183A28", techCode: fullLine.id, trip: segmentTrip, depTime: depStop.ora, arrTime: arrStop.ora || "", boardStopName: depStop.fermata, alightStopName: arrStop.fermata, durationMins, ...timing });
                 }
               }
             });
@@ -4068,7 +4081,7 @@
 
     async function loadExternalDataJson() {
       try {
-        let res = await fetch("./dati-udr6.json?v=21", { cache: "no-store" });
+        let res = await fetch("./dati-udr6.json?v=22", { cache: "no-store" });
         if (!res.ok) res = await fetch("./dati-udr6.json", { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
