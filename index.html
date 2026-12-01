@@ -3057,7 +3057,6 @@
         if (!hits.length) { box.classList.add("hidden"); return; }
         box.innerHTML = hits.map(item => `<button type="button" role="option" class="dropdown-item" data-val="${escapeHtml(item.value)}"><span><strong>${escapeHtml(item.title)}</strong> <span class="dropdown-sub">(${escapeHtml(item.badgeText)})</span></span><span class="dropdown-sub">${escapeHtml(item.sub)}</span></button>`).join("");
         box.classList.remove("hidden");
-      trackGcEvent("linea-" + String(lineaObj.id || "dettaglio"), "Linea " + String(lineaObj.badge || lineaObj.id));
       };
       box.addEventListener("pointerdown", e => { const btn = e.target.closest("[data-val]"); if (btn) e.preventDefault(); });
       box.addEventListener("click", e => { const btn = e.target.closest("[data-val]"); if (btn) { input.value = btn.dataset.val; box.classList.add("hidden"); input.dispatchEvent(new Event("change", { bubbles: true })); } });
@@ -3555,6 +3554,7 @@
       const box = document.getElementById("lineDetailBox");
       if (!lineaObj || !box) return;
 
+      trackGcEvent("linea-" + String(lineaObj.id || "dettaglio"), "Linea " + String(lineaObj.badge || lineaObj.id));
       const comuniObjs = getComuniServitiDaLinea(lineaObj.id);
       const { percorsi, fermate, colonneOrari, hasRealTimetable } = getLineStructuredData(lineaObj, comuniObjs);
       const mapPoints = fermate.some(f => typeof f.lat === "number" && typeof f.lng === "number")
@@ -3631,7 +3631,7 @@
             <span class="line-badge" style="background:${escapeHtml(lineaObj.color || "#183A28")}">${escapeHtml(lineaObj.badge)}</span>
             <div>
               <h3 class="card-title" style="margin:0;font-size:1.08rem">${escapeHtml(lineaObj.tratta)}</h3>
-              <div class="linea-sub">${comuniObjs.map(c => escapeHtml(c.comune)).join(" · ")} · ${escapeHtml(lineaObj.id)}</div>
+              <div class="linea-sub">${comuniObjs.map(c => escapeHtml(c.comune)).join(" · ")} · ${escapeHtml(lineaObj.id)}${fermate.length ? ` · ${fermate.length} ${escapeHtml(t("stopsHeader").toLowerCase())}` : ""}${tripsForLine.length ? ` · ${tripsForLine.length} ${escapeHtml(t("runsWord"))}` : ""}</div>
             </div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -3926,5 +3926,3 @@
   </script>
 </body>
 </html>
-
-Analisi in corso…
