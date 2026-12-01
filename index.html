@@ -2101,7 +2101,8 @@
           COMUNI_SERVITI_BY_LINE.get(l.id).push(c);
 
           const existing = LINES_BY_ID.get(l.id);
-          if (!existing || (Array.isArray(l.corseDettaglio) && !Array.isArray(existing.corseDettaglio)) || (Array.isArray(l.fermate) && !Array.isArray(existing.fermate))) {
+          const scoreLineRichness = obj => (Array.isArray(obj.corseDettaglio) && obj.corseDettaglio.length ? 4 : 0) + (Array.isArray(obj.fermate) && obj.fermate.length ? 2 : 0) + (Array.isArray(obj.percorsi) && obj.percorsi.length ? 1 : 0);
+          if (!existing || scoreLineRichness(l) > scoreLineRichness(existing)) {
             LINES_BY_ID.set(l.id, l);
           }
         });
@@ -2632,7 +2633,7 @@
       if (!placeObj || !container) return;
 
       state.selectedPlace = placeObj;
-      trackGcEvent("fermata-" + String(placeObj.id || placeObj.comune || "selezione"), "Fermata/Comune " + String(titleMain || ""));
+      trackGcEvent("fermata-" + String(placeObj.id || placeObj.comune || "selezione"), "Fermata/Comune " + String(placeObj.label || placeObj.comune || ""));
       if (clearBtn) clearBtn.classList.remove("hidden");
 
       const now = new Date();
@@ -3492,15 +3493,16 @@
               return [{ gruppo: String(s || "").toUpperCase(), code: "A", titolo: s === e ? `${s} – ${s}` : `${s} – ${e}`, note: `${corseDay} ${t("runsWord")}${kmInfo}`, principale: true }];
             })());
 
+      const hasRealTimetable = Boolean((Array.isArray(lineaObj.fermate) && lineaObj.fermate.length) || (Array.isArray(builtIn.fermate) && builtIn.fermate.length));
       const fermate = Array.isArray(lineaObj.fermate) && lineaObj.fermate.length ? lineaObj.fermate
         : (Array.isArray(builtIn.fermate) && builtIn.fermate.length ? builtIn.fermate
-          : comuniObjs.map(c => ({ fermata: c.comune, comune: c.comune, lat: c.lat, lng: c.lng, orari: Array.isArray(lineaObj.orari) && lineaObj.orari.length ? lineaObj.orari.slice(0, 3) : [`${corseDay} ${t("runsWord")}`] })));
+          : comuniObjs.map(c => ({ fermata: c.comune, comune: c.comune, lat: c.lat, lng: c.lng, orari: [] })));
 
       const colonneOrari = Array.isArray(lineaObj.colonneOrari) && lineaObj.colonneOrari.length ? lineaObj.colonneOrari
         : (Array.isArray(builtIn.colonneOrari) && builtIn.colonneOrari.length ? builtIn.colonneOrari
-          : (fermate[0] && Array.isArray(fermate[0].orari) && fermate[0].orari.length > 1 ? fermate[0].orari.map((_, i) => String(i + 1)) : [t("runsWord")]));
+          : (fermate[0] && Array.isArray(fermate[0].orari) && fermate[0].orari.length > 0 ? fermate[0].orari.map((_, i) => String(i + 1)) : []));
 
-      return { percorsi, fermate, colonneOrari };
+      return { percorsi, fermate, colonneOrari, hasRealTimetable };
     }
 
     function renderLineVariantsHtml(percorsi) {
@@ -3534,7 +3536,7 @@
       if (!lineaObj || !box) return;
 
       const comuniObjs = getComuniServitiDaLinea(lineaObj.id);
-      const { percorsi, fermate, colonneOrari } = getLineStructuredData(lineaObj, comuniObjs);
+      const { percorsi, fermate, colonneOrari, hasRealTimetable } = getLineStructuredData(lineaObj, comuniObjs);
       const mapPoints = fermate.some(f => typeof f.lat === "number" && typeof f.lng === "number")
         ? fermate.filter(f => typeof f.lat === "number" && typeof f.lng === "number").map(f => ({ name: `${f.fermata} (${f.comune})`, lat: f.lat, lng: f.lng }))
         : comuniObjs.map(c => ({ name: c.comune, lat: c.lat, lng: c.lng }));
@@ -3565,7 +3567,12 @@
           <div id="lineLeafletMap" class="leaflet-map-canvas" aria-label="${escapeHtml(lineaObj.badge)}"></div>
         </div>
         ${renderLineVariantsHtml(percorsi)}
-        ${renderStopsTimetableHtml(fermate, colonneOrari)}
+        ${hasRealTimetable
+          ? renderStopsTimetableHtml(fermate, colonneOrari)
+          : `<div class="notice-box" style="margin-top:10px">
+               <strong>Comuni attraversati (${comuniObjs.length}):</strong> ${comuniObjs.map(c => escapeHtml(c.comune)).join(" · ")}
+               <div class="linea-sub" style="margin-top:6px">Gli orari puntuali fermata per fermata di questa linea sono in fase di caricamento: consulta il quadro ufficiale su <a href="https://udr6.astralspa.it/#linea-${encodeURIComponent(lineaObj.id)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:inherit">udr6.astralspa.it ↗</a>.</div>
+             </div>`}
       `;
       box.classList.remove("hidden");
       box.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -3823,3 +3830,5 @@
   </script>
 </body>
 </html>
+
+Elaborazione e analisi nel codice
