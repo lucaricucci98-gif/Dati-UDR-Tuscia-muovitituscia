@@ -3807,7 +3807,8 @@
 
     async function loadExternalDataJson() {
       try {
-        const res = await fetch("./dati-udr6.json", { cache: "no-store" });
+        let res = await fetch("./dati-udr6.json?v=12", { cache: "no-store" });
+        if (!res.ok) res = await fetch("./dati-udr6.json", { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
         if (!data || typeof data !== "object") return;
@@ -3815,7 +3816,8 @@
         if (data.avviso) applyRemoteNotice(data.avviso);
         if (typeof data.orarioPeriodo === "string" && data.orarioPeriodo.trim()) {
           const periodEl = document.getElementById("schedulePeriodText");
-          if (periodEl) periodEl.textContent = `T Mobility srl · Astral S.p.A. · ${data.orarioPeriodo.trim()}`;
+          const suffixNote = typeof data.aggiornamentoTratte === "string" && data.aggiornamentoTratte.trim() ? ` · ${data.aggiornamentoTratte.trim()}` : "";
+          if (periodEl) periodEl.textContent = `T Mobility srl · Astral S.p.A. · ${data.orarioPeriodo.trim()}${suffixNote}`;
         }
 
         if (Array.isArray(data.fermateDettaglio) && data.fermateDettaglio.length > 0) {
