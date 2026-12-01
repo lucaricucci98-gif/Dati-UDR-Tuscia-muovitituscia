@@ -3173,9 +3173,27 @@
     const clearRouteBtn = document.getElementById("clearRouteBtn");
     if (clearRouteBtn) clearRouteBtn.addEventListener("click", () => { clearRouteSearch(); showToast(t("clearBtn")); });
 
+    const COMUNE_ALIASES = {
+      "castel s. elia": "Castel Sant'Elia",
+      "castel s elia": "Castel Sant'Elia",
+      "bassano in t.": "Bassano in Teverina",
+      "bassano in teverina": "Bassano in Teverina",
+      "villa s. giovanni": "Villa San Giovanni in Tuscia",
+      "villa san giovanni": "Villa San Giovanni in Tuscia",
+      "magliano s.": "Magliano Sabina",
+      "magliano sabina": "Magliano Sabina",
+      "fabrica": "Fabrica di Roma",
+      "fabrica di roma": "Fabrica di Roma"
+    };
+
     function resolveLocationLocal(rawQuery) {
       const fullClean = rawQuery.trim().toLowerCase(), noParen = rawQuery.replace(/\(.*?\)/g, "").trim().toLowerCase();
       if (!noParen) return null;
+      const aliasedComuneName = COMUNE_ALIASES[noParen];
+      if (aliasedComuneName && COMUNI_BY_NAME.has(aliasedComuneName.toLowerCase())) {
+        const ac = COMUNI_BY_NAME.get(aliasedComuneName.toLowerCase());
+        return { displayName: ac.comune, comuneObj: ac, isSpecificPlace: false, isFreeAddress: false, nearestStopLabel: null, nearestDistKm: null, preferredLineIds: null, railNote: null, lat: ac.lat, lng: ac.lng };
+      }
 
       const exactComune = activeComuni.find(c => c.comune.toLowerCase() === noParen || c.cap === noParen);
       if (exactComune) {
@@ -3308,14 +3326,23 @@
           const toClean = (toLoc.nearestStopLabel || toLoc.displayName).replace(/\(.*?\)/g, "").trim().toLowerCase();
           const matchingTrips = [];
 
+          const fromTokens = fromClean.split(/\s+/).filter(w => w.length >= 3);
+          const toTokens = toClean.split(/\s+/).filter(w => w.length >= 3);
+          const matchesStopFlexible = (fermataText, queryClean, tokensArr, comuneFallback) => {
+            if (stopMatchesQuery(fermataText, queryClean, comuneFallback)) return true;
+            const fLow = String(fermataText || "").toLowerCase();
+            if (comuneFallback && fLow.includes(comuneFallback.toLowerCase())) return true;
+            if (tokensArr.length && tokensArr.every(tk => fLow.includes(tk))) return true;
+            return false;
+          };
+
           directLines.forEach(ln => {
             const fullLine = LINES_BY_ID.get(ln.id) || ln;
             getTripsForLine(ln.id).forEach(trip => {
               const tappe = Array.isArray(trip.tappe) ? trip.tappe : [];
-              const hasToStop = tappe.some(tp => stopMatchesQuery(tp.fermata, toClean, toLoc.isSpecificPlace ? "" : toComune.comune));
-              const idxFrom = tappe.findIndex(tp => stopMatchesQuery(tp.fermata, fromClean, fromLoc.isSpecificPlace ? "" : fromComune.comune));
+              const idxFrom = tappe.findIndex(tp => matchesStopFlexible(tp.fermata, fromClean, fromTokens, fromLoc.isSpecificPlace ? "" : fromComune.comune));
               const idxTo = idxFrom !== -1
-                ? tappe.findIndex((tp, i) => i > idxFrom && (hasToStop ? stopMatchesQuery(tp.fermata, toClean, toLoc.isSpecificPlace ? "" : toComune.comune) : (!toLoc.isSpecificPlace && String(tp.fermata || "").toLowerCase().includes(toComune.comune.toLowerCase()))))
+                ? tappe.findIndex((tp, i) => i > idxFrom && matchesStopFlexible(tp.fermata, toClean, toTokens, toLoc.isSpecificPlace ? "" : toComune.comune))
                 : -1;
 
               if (idxFrom !== -1 && idxTo !== -1) {
@@ -3324,8 +3351,14 @@
                 const depMins = parseTimeToMins(depStop.ora), arrMins = parseTimeToMins(arrStop.ora);
                 if (depMins !== null) {
                   const timing = computeDepartureTiming(depMins, nowMins);
-                  const durationMins = arrMins !== null && arrMins >= depMins ? (arrMins - depMins) : estMins;
-                  matchingTrips.push({ lineId: fullLine.id, badgeNum: fullLine.badge, badgeColor: fullLine.color || "#183A28", techCode: fullLine.id, trip, depTime: depStop.ora, arrTime: arrStop.ora || "", durationMins, ...timing });
+                  const arrMinsAdj = (arrMins !== null && arrMins < depMins) ? arrMins + 1440 : arrMins;
+                  const durationMins = arrMinsAdj !== null ? Math.max(2, arrMinsAdj - depMins) : estMins;
+                  const segmentTrip = {
+                    ...trip,
+                    direzione: arrStop.fermata || trip.direzione,
+                    tappe: tappe.slice(idxFrom, idxTo + 1)
+                  };
+                  matchingTrips.push({ lineId: fullLine.id, badgeNum: fullLine.badge, badgeColor: fullLine.color || "#183A28", techCode: fullLine.id, trip: segmentTrip, depTime: depStop.ora, arrTime: arrStop.ora || "", durationMins, ...timing });
                 }
               }
             });
@@ -3345,7 +3378,14 @@
               const lineTrips = getTripsForLine(ln.id);
               if (lineTrips.length > 0) {
                 lineTrips.forEach(trip => {
-                  const firstStop = (Array.isArray(trip.tappe) && trip.tappe[0]) ? trip.tappe[0] : { fermata: fromLoc.nearestStopLabel || fromLoc.displayName, ora: "06:00" };
+                  const tList = Array.isArray(trip.tappe) ? trip.tappe : [];
+                  const cFromLow = fromComune.comune.toLowerCase().replace("sant'elia", "s. elia");
+                  const fromIdxFb = tList.findIndex(tp => {
+                    const fLow = String(tp.fermata || "").toLowerCase();
+                    return fLow.includes(fromComune.comune.toLowerCase()) || fLow.includes(cFromLow);
+                  });
+                  if (fromIdxFb === -1 && tList.length > 0) return;
+                  const firstStop = fromIdxFb !== -1 ? tList[fromIdxFb] : (tList[0] || { fermata: fromLoc.nearestStopLabel || fromLoc.displayName, ora: "06:00" });
                   const depMins = parseTimeToMins(firstStop.ora) ?? 360;
                   const timing = computeDepartureTiming(depMins, nowMins);
                   const arrTotal = (depMins + estMins) % 1440;
@@ -3397,11 +3437,21 @@
             return generated;
           })();
 
-          // Also ensure `matchingTrips` puts today's upcoming trips first in chronological order, followed by tomorrow's trips
-          fallbackRouteTrips.sort((a, b) => {
+          const seenTripKeys = new Set();
+          const uniqueRouteTrips = [];
+          fallbackRouteTrips.forEach(item => {
+            const k = `${item.lineId}|${item.depTime}|${item.arrTime}|${String(item.trip?.direzione || "").toLowerCase()}`;
+            if (!seenTripKeys.has(k)) {
+              seenTripKeys.add(k);
+              uniqueRouteTrips.push(item);
+            }
+          });
+          uniqueRouteTrips.sort((a, b) => {
             if (a.isTomorrow !== b.isTomorrow) return a.isTomorrow ? 1 : -1;
             return a.sortScore - b.sortScore;
           });
+          fallbackRouteTrips.length = 0;
+          fallbackRouteTrips.push(...uniqueRouteTrips);
 
           state.currentRouteTrips = fallbackRouteTrips;
 
@@ -3583,14 +3633,25 @@
               return [{ gruppo: String(s || "").toUpperCase(), code: "A", titolo: s === e ? `${s} – ${s}` : `${s} – ${e}`, note: `${corseDay} ${t("runsWord")}${kmInfo}`, principale: true }];
             })());
 
-      const hasRealTimetable = Boolean((Array.isArray(lineaObj.fermate) && lineaObj.fermate.length) || (Array.isArray(builtIn.fermate) && builtIn.fermate.length));
-      const fermate = Array.isArray(lineaObj.fermate) && lineaObj.fermate.length ? lineaObj.fermate
-        : (Array.isArray(builtIn.fermate) && builtIn.fermate.length ? builtIn.fermate
-          : comuniObjs.map(c => ({ fermata: c.comune, comune: c.comune, lat: c.lat, lng: c.lng, orari: [] })));
+      const modeFermate = lineaObj.fermatePerGiorno && Array.isArray(lineaObj.fermatePerGiorno[state.dayMode])
+        ? lineaObj.fermatePerGiorno[state.dayMode]
+        : null;
+      const modeCols = lineaObj.colonnePerGiorno && Array.isArray(lineaObj.colonnePerGiorno[state.dayMode])
+        ? lineaObj.colonnePerGiorno[state.dayMode]
+        : null;
 
-      const colonneOrari = Array.isArray(lineaObj.colonneOrari) && lineaObj.colonneOrari.length ? lineaObj.colonneOrari
-        : (Array.isArray(builtIn.colonneOrari) && builtIn.colonneOrari.length ? builtIn.colonneOrari
-          : (fermate[0] && Array.isArray(fermate[0].orari) && fermate[0].orari.length > 0 ? fermate[0].orari.map((_, i) => String(i + 1)) : []));
+      const hasRealTimetable = Boolean((modeFermate && modeFermate.length) || (Array.isArray(lineaObj.fermate) && lineaObj.fermate.length) || (Array.isArray(builtIn.fermate) && builtIn.fermate.length));
+      const fermate = (modeFermate && modeFermate.length)
+        ? modeFermate
+        : (Array.isArray(lineaObj.fermate) && lineaObj.fermate.length ? lineaObj.fermate
+          : (Array.isArray(builtIn.fermate) && builtIn.fermate.length ? builtIn.fermate
+            : comuniObjs.map(c => ({ fermata: c.comune, comune: c.comune, lat: c.lat, lng: c.lng, orari: [] }))));
+
+      const colonneOrari = (modeCols && modeCols.length)
+        ? modeCols
+        : (Array.isArray(lineaObj.colonneOrari) && lineaObj.colonneOrari.length ? lineaObj.colonneOrari
+          : (Array.isArray(builtIn.colonneOrari) && builtIn.colonneOrari.length ? builtIn.colonneOrari
+            : (fermate[0] && Array.isArray(fermate[0].orari) && fermate[0].orari.length > 0 ? fermate[0].orari.map((_, i) => String(i + 1)) : [])));
 
       return { percorsi, fermate, colonneOrari, hasRealTimetable };
     }
@@ -3830,11 +3891,18 @@
           <div class="comune-header"><span>${escapeHtml(c.comune)}</span><span style="font-size:0.74rem;opacity:0.85">CAP ${escapeHtml(c.cap)}</span></div>
           ${c.linee.map(l => {
             const fullLine = LINES_BY_ID.get(l.id) || l;
-            const corseGiorno = Math.max(1, Math.round((Number(fullLine.corse) || 1) * factor));
+            const exactDayRuns = fullLine.corsePerGiorno && typeof fullLine.corsePerGiorno[state.dayMode] === "number"
+              ? fullLine.corsePerGiorno[state.dayMode]
+              : null;
+            const corseGiorno = exactDayRuns !== null
+              ? exactDayRuns
+              : Math.max(1, Math.round((Number(fullLine.corse) || 1) * factor));
             const internal = LINE_INTERNAL_DATA[l.id];
             const variantiCount = Array.isArray(fullLine.percorsi) ? fullLine.percorsi.length : (Array.isArray(internal?.percorsi) ? internal.percorsi.length : 1);
             const kmTxt = fullLine.kmMax ? ` · ${fullLine.kmMax}` : "";
-            const subInfo = variantiCount > 1 ? `${corseGiorno} ${t("runsWord")} · ${variantiCount} ${t("variantsWord")}${kmTxt}` : `${corseGiorno} ${t("runsWord")}${kmTxt}`;
+            const dayLabelShort = state.dayMode === "festivo" ? t("dayFestivo") : (state.dayMode === "non-scolastico" ? t("dayNonScolastico") : t("dayScolastico"));
+            const baseRunsTxt = `${corseGiorno} ${t("runsWord")}`;
+            const subInfo = variantiCount > 1 ? `${baseRunsTxt} (${dayLabelShort}) · ${variantiCount} ${t("variantsWord")}${kmTxt}` : `${baseRunsTxt} (${dayLabelShort})${kmTxt}`;
             return `<button type="button" class="linea-row" data-line-id="${escapeHtml(l.id)}" data-comune-name="${escapeHtml(c.comune)}"><div class="linea-main"><span class="line-badge" style="background:${escapeHtml(fullLine.color || "#183A28")}">${escapeHtml(fullLine.badge)}</span><div><div class="linea-title">${escapeHtml(fullLine.tratta)}</div><div class="linea-sub">${escapeHtml(subInfo)}</div></div></div><span aria-hidden="true" style="font-weight:800;color:var(--muted)">›</span></button>`;
           }).join("")}
         </div>
@@ -3920,7 +3988,7 @@
 
     async function loadExternalDataJson() {
       try {
-        let res = await fetch("./dati-udr6.json?v=16", { cache: "no-store" });
+        let res = await fetch("./dati-udr6.json?v=20", { cache: "no-store" });
         if (!res.ok) res = await fetch("./dati-udr6.json", { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
