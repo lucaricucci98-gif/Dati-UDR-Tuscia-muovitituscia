@@ -149,6 +149,856 @@
   ],
   "comuni": [
     {
+      "comune": "Acquapendente",
+      "cap": "01021",
+      "lat": 42.7458,
+      "lng": 11.8644,
+      "linee": [
+        {
+          "id": "TU117",
+          "badge": "117",
+          "tratta": "Acquapendente – Valentano",
+          "corse": 22,
+          "kmMax": "47,8 km",
+          "color": "#671FAD"
+        }
+      ]
+    },
+    {
+      "comune": "Attigliano",
+      "cap": "05012",
+      "lat": 42.5153,
+      "lng": 12.2947,
+      "linee": [
+        {
+          "id": "TU109",
+          "badge": "109",
+          "tratta": "Vitorchiano – Soriano – Attigliano",
+          "corse": 14,
+          "kmMax": "28 km",
+          "color": "#1FAD8A"
+        }
+      ]
+    },
+    {
+      "comune": "Bagnoregio",
+      "cap": "01022",
+      "lat": 42.6289,
+      "lng": 12.0889,
+      "linee": [
+        {
+          "id": "TU280",
+          "badge": "80",
+          "tratta": "Bagnoregio",
+          "corse": 38,
+          "kmMax": "41,8 km",
+          "color": "#1FADA8"
+        },
+        {
+          "id": "TU282",
+          "badge": "82",
+          "tratta": "Bagnoregio – Lubriano – Bagnoregio",
+          "corse": 4,
+          "kmMax": "7,1 km",
+          "color": "#AD1F89"
+        },
+        {
+          "id": "TU107",
+          "badge": "107",
+          "tratta": "Bagnoregio – Bolsena",
+          "corse": 4,
+          "kmMax": "13,5 km",
+          "color": "#30AD1F"
+        },
+        {
+          "id": "TU108",
+          "badge": "108",
+          "tratta": "Bagnoregio – Montefiascone",
+          "corse": 18,
+          "kmMax": "27,2 km",
+          "color": "#371FAD"
+        }
+      ]
+    },
+    {
+      "comune": "Barbarano Romano",
+      "cap": "01010",
+      "lat": 42.3456,
+      "lng": 12.0678,
+      "linee": [
+        {
+          "id": "TU119",
+          "badge": "119",
+          "tratta": "Monte Romano – Blera – Barbarano – Vejano – Oriolo",
+          "corse": 14,
+          "kmMax": "53,6 km",
+          "color": "#AD901F"
+        }
+      ]
+    },
+    {
+      "comune": "Bassano in Teverina",
+      "cap": "01020",
+      "lat": 42.4714,
+      "lng": 12.3136,
+      "linee": [
+        {
+          "id": "TU110",
+          "badge": "110",
+          "tratta": "Orte – Bassano in T. – Vasanello",
+          "corse": 7,
+          "kmMax": "42 km",
+          "color": "#AD1FA7"
+        }
+      ]
+    },
+    {
+      "comune": "Bassano Romano",
+      "cap": "01030",
+      "lat": 42.2233,
+      "lng": 12.1872,
+      "linee": [
+        {
+          "id": "TU242",
+          "badge": "42",
+          "tratta": "Capranica",
+          "corse": 1,
+          "kmMax": "13,8 km",
+          "color": "#541FAD"
+        },
+        {
+          "id": "TU293",
+          "badge": "93",
+          "tratta": "Sutri",
+          "corse": 9,
+          "kmMax": "46,9 km",
+          "color": "#1FAD5B"
+        },
+        {
+          "id": "TU116",
+          "badge": "116",
+          "tratta": "Ronciglione – Capranica – Bassano",
+          "corse": 15,
+          "kmMax": "26,9 km",
+          "color": "#1FAD3D"
+        },
+        {
+          "id": "TU121",
+          "badge": "121",
+          "tratta": "Bassano – Sutri – Trevignano",
+          "corse": 16,
+          "kmMax": "34,3 km",
+          "color": "#AD1F77"
+        }
+      ]
+    },
+    {
+      "comune": "Blera",
+      "cap": "01010",
+      "lat": 42.2731,
+      "lng": 12.0256,
+      "linee": [
+        {
+          "id": "TU111",
+          "badge": "111",
+          "tratta": "Vetralla – Villa San Giovanni – Blera",
+          "corse": 8,
+          "kmMax": "39,9 km",
+          "color": "#7DAD1F"
+        },
+        {
+          "id": "TU119",
+          "badge": "119",
+          "tratta": "Monte Romano – Blera – Barbarano – Vejano – Oriolo",
+          "corse": 14,
+          "kmMax": "53,6 km",
+          "color": "#AD901F"
+        }
+      ]
+    },
+    {
+      "comune": "Bolsena",
+      "cap": "01023",
+      "lat": 42.6442,
+      "lng": 11.9869,
+      "linee": [
+        {
+          "id": "TU280",
+          "badge": "80",
+          "tratta": "Bagnoregio",
+          "corse": 38,
+          "kmMax": "41,8 km",
+          "color": "#1FADA8"
+        },
+        {
+          "id": "TU107",
+          "badge": "107",
+          "tratta": "Bagnoregio – Bolsena",
+          "corse": 4,
+          "kmMax": "13,5 km",
+          "color": "#30AD1F"
+        }
+      ]
+    },
+    {
+      "comune": "Bomarzo",
+      "cap": "01020",
+      "lat": 42.4878,
+      "lng": 12.2489,
+      "linee": [
+        {
+          "id": "TU109",
+          "badge": "109",
+          "tratta": "Vitorchiano – Soriano – Attigliano",
+          "corse": 14,
+          "kmMax": "28 km",
+          "color": "#1FAD8A"
+        }
+      ]
+    },
+    {
+      "comune": "Calcata",
+      "cap": "01030",
+      "lat": 42.2169,
+      "lng": 12.4239,
+      "linee": [
+        {
+          "id": "TU114",
+          "badge": "114",
+          "tratta": "Calcata – Faleria – Rignano – Civita",
+          "corse": 18,
+          "kmMax": "34 km",
+          "color": "#1F54AD"
+        }
+      ]
+    },
+    {
+      "comune": "Canepina",
+      "cap": "01030",
+      "lat": 42.3822,
+      "lng": 12.2314,
+      "linee": [
+        {
+          "id": "TU108",
+          "badge": "108",
+          "tratta": "Canepina – Vallerano – Vignanello",
+          "corse": 7,
+          "kmMax": "13,5 km",
+          "color": "#371FAD"
+        }
+      ]
+    },
+    {
+      "comune": "Capranica",
+      "cap": "01012",
+      "lat": 42.2564,
+      "lng": 12.1694,
+      "linee": [
+        {
+          "id": "TU240",
+          "badge": "40",
+          "tratta": "Capranica",
+          "corse": 14,
+          "kmMax": "10,2 km",
+          "color": "#AD1F3C"
+        },
+        {
+          "id": "TU241",
+          "badge": "41",
+          "tratta": "Capranica",
+          "corse": 2,
+          "kmMax": "17,4 km",
+          "color": "#1FAD2B"
+        },
+        {
+          "id": "TU242",
+          "badge": "42",
+          "tratta": "Capranica",
+          "corse": 1,
+          "kmMax": "13,8 km",
+          "color": "#541FAD"
+        },
+        {
+          "id": "TU293",
+          "badge": "93",
+          "tratta": "Sutri",
+          "corse": 9,
+          "kmMax": "46,9 km",
+          "color": "#1FAD5B"
+        },
+        {
+          "id": "TU104",
+          "badge": "104",
+          "tratta": "Sutri – Capranica",
+          "corse": 22,
+          "kmMax": "9 km",
+          "color": "#AD1F5A"
+        },
+        {
+          "id": "TU116",
+          "badge": "116",
+          "tratta": "Ronciglione – Capranica – Bassano",
+          "corse": 15,
+          "kmMax": "26,9 km",
+          "color": "#1FAD3D"
+        }
+      ]
+    },
+    {
+      "comune": "Caprarola",
+      "cap": "01032",
+      "lat": 42.3289,
+      "lng": 12.2367,
+      "linee": [
+        {
+          "id": "TU103",
+          "badge": "103",
+          "tratta": "Circolare Sutri – Ronciglione",
+          "corse": 12,
+          "kmMax": "20 km",
+          "color": "#1F83AD"
+        },
+        {
+          "id": "TU115",
+          "badge": "115",
+          "tratta": "Ronciglione – Caprarola – Fabrica – Corchiano – Civita Castellana – Borghetto",
+          "corse": 19,
+          "kmMax": "37,8 km",
+          "color": "#AD1F2A"
+        },
+        {
+          "id": "TU275",
+          "badge": "B",
+          "tratta": "Caprarola",
+          "corse": 8,
+          "kmMax": "11,8 km",
+          "color": "#1F71AD"
+        }
+      ]
+    },
+    {
+      "comune": "Carbognano",
+      "cap": "01030",
+      "lat": 42.3347,
+      "lng": 12.3036,
+      "linee": [
+        {
+          "id": "TU115",
+          "badge": "115",
+          "tratta": "Ronciglione – Caprarola – Fabrica – Corchiano – Civita Castellana – Borghetto",
+          "corse": 19,
+          "kmMax": "37,8 km",
+          "color": "#AD1F2A"
+        }
+      ]
+    },
+    {
+      "comune": "Castel Sant'Elia",
+      "cap": "01030",
+      "lat": 42.2539,
+      "lng": 12.3711,
+      "linee": [
+        {
+          "id": "TU230",
+          "badge": "30",
+          "color": "#1F66AD",
+          "tratta": "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano",
+          "corse": 25,
+          "kmMax": "58,7 km",
+          "cotralInterscambio": "Piazzale Varisco (Monterosi) e Stazione di Cesano FS"
+        }
+      ]
+    },
+    {
+      "comune": "Castiglione in Teverina",
+      "cap": "01024",
+      "lat": 42.6339,
+      "lng": 12.1642,
+      "linee": [
+        {
+          "id": "TU284",
+          "badge": "B",
+          "tratta": "Graffignano – Castiglione in Teverina",
+          "corse": 10,
+          "kmMax": "33,3 km",
+          "color": "#AD1F47"
+        }
+      ]
+    },
+    {
+      "comune": "Celleno",
+      "cap": "01020",
+      "lat": 42.5597,
+      "lng": 12.1422,
+      "linee": [
+        {
+          "id": "TU108",
+          "badge": "108",
+          "tratta": "Bagnoregio – Montefiascone",
+          "corse": 18,
+          "kmMax": "27,2 km",
+          "color": "#371FAD"
+        }
+      ]
+    },
+    {
+      "comune": "Civita Castellana",
+      "cap": "01033",
+      "lat": 42.2939,
+      "lng": 12.4097,
+      "linee": [
+        {
+          "id": "TU270",
+          "badge": "1",
+          "tratta": "Civita Castellana",
+          "corse": 29,
+          "kmMax": "19,5 km",
+          "color": "#1FAD48"
+        },
+        {
+          "id": "TU271",
+          "badge": "2",
+          "tratta": "Civita Castellana",
+          "corse": 5,
+          "kmMax": "20,2 km",
+          "color": "#AD9C1F"
+        },
+        {
+          "id": "TU272",
+          "badge": "2B",
+          "tratta": "Civita Castellana",
+          "corse": 18,
+          "kmMax": "23,5 km",
+          "color": "#1F96AD"
+        },
+        {
+          "id": "TU273",
+          "badge": "3",
+          "tratta": "Civita Castellana",
+          "corse": 12,
+          "kmMax": "33,1 km",
+          "color": "#42AD1F"
+        },
+        {
+          "id": "TU210",
+          "badge": "10",
+          "tratta": "Fabrica di Roma",
+          "corse": 5,
+          "kmMax": "36,8 km",
+          "color": "#1FAD78"
+        },
+        {
+          "id": "TU220",
+          "badge": "20",
+          "tratta": "Corchiano",
+          "corse": 14,
+          "kmMax": "27,3 km",
+          "color": "#8FAD1F"
+        },
+        {
+          "id": "TU250",
+          "badge": "50",
+          "tratta": "Gallese",
+          "corse": 9,
+          "kmMax": "13,4 km",
+          "color": "#AD7E1F"
+        },
+        {
+          "id": "TU114",
+          "badge": "114",
+          "tratta": "Calcata – Faleria – Rignano – Civita",
+          "corse": 18,
+          "kmMax": "34 km",
+          "color": "#1F54AD"
+        },
+        {
+          "id": "TU115",
+          "badge": "115",
+          "tratta": "Ronciglione – Caprarola – Fabrica – Corchiano – Civita Castellana – Borghetto",
+          "corse": 19,
+          "kmMax": "37,8 km",
+          "color": "#AD1F2A"
+        },
+        {
+          "id": "TU255",
+          "badge": "A",
+          "tratta": "Magliano Sabina",
+          "corse": 4,
+          "kmMax": "36,6 km",
+          "color": "#1F24AD"
+        },
+        {
+          "id": "TU256",
+          "badge": "B",
+          "tratta": "Magliano Sabina",
+          "corse": 4,
+          "kmMax": "32,8 km",
+          "color": "#961FAD"
+        },
+        {
+          "id": "TU257",
+          "badge": "F.S.",
+          "tratta": "Magliano Sabina",
+          "corse": 18,
+          "kmMax": "8,8 km",
+          "color": "#AD731F"
+        }
+      ]
+    },
+    {
+      "comune": "Civitella d'Agliano",
+      "cap": "01020",
+      "lat": 42.6033,
+      "lng": 12.1869,
+      "linee": [
+        {
+          "id": "TU284",
+          "badge": "B",
+          "tratta": "Graffignano – Castiglione in Teverina",
+          "corse": 10,
+          "kmMax": "33,3 km",
+          "color": "#AD1F47"
+        }
+      ]
+    },
+    {
+      "comune": "Corchiano",
+      "cap": "01030",
+      "lat": 42.3453,
+      "lng": 12.3575,
+      "linee": [
+        {
+          "id": "TU220",
+          "badge": "20",
+          "tratta": "Corchiano",
+          "corse": 14,
+          "kmMax": "27,3 km",
+          "color": "#8FAD1F"
+        },
+        {
+          "id": "TU101",
+          "badge": "101",
+          "tratta": "Corchiano – Vignanello",
+          "corse": 16,
+          "kmMax": "14,7 km",
+          "color": "#ADAD1F"
+        },
+        {
+          "id": "TU115",
+          "badge": "115",
+          "tratta": "Ronciglione – Caprarola – Fabrica – Corchiano – Civita Castellana – Borghetto",
+          "corse": 19,
+          "kmMax": "37,8 km",
+          "color": "#AD1F2A"
+        }
+      ]
+    },
+    {
+      "comune": "Fabrica di Roma",
+      "cap": "01034",
+      "lat": 42.3336,
+      "lng": 12.3014,
+      "linee": [
+        {
+          "id": "TU210",
+          "badge": "10",
+          "tratta": "Fabrica di Roma",
+          "corse": 5,
+          "kmMax": "36,8 km",
+          "color": "#1FAD78"
+        },
+        {
+          "id": "TU211",
+          "badge": "11",
+          "tratta": "Fabrica di Roma",
+          "corse": 11,
+          "kmMax": "26,1 km",
+          "color": "#A21FAD"
+        },
+        {
+          "id": "TU115",
+          "badge": "115",
+          "tratta": "Ronciglione – Caprarola – Fabrica – Corchiano – Civita Castellana – Borghetto",
+          "corse": 19,
+          "kmMax": "37,8 km",
+          "color": "#AD1F2A"
+        }
+      ]
+    },
+    {
+      "comune": "Faleria",
+      "cap": "01030",
+      "lat": 42.2267,
+      "lng": 12.4089,
+      "linee": [
+        {
+          "id": "TU114",
+          "badge": "114",
+          "tratta": "Calcata – Faleria – Rignano – Civita",
+          "corse": 18,
+          "kmMax": "34 km",
+          "color": "#1F54AD"
+        }
+      ]
+    },
+    {
+      "comune": "Gallese",
+      "cap": "01035",
+      "lat": 42.3622,
+      "lng": 12.3986,
+      "linee": [
+        {
+          "id": "TU273",
+          "badge": "3",
+          "tratta": "Civita Castellana",
+          "corse": 12,
+          "kmMax": "33,1 km",
+          "color": "#42AD1F"
+        },
+        {
+          "id": "TU250",
+          "badge": "50",
+          "tratta": "Gallese",
+          "corse": 9,
+          "kmMax": "13,4 km",
+          "color": "#AD7E1F"
+        }
+      ]
+    },
+    {
+      "comune": "Gradoli",
+      "cap": "01010",
+      "lat": 42.6514,
+      "lng": 11.8606,
+      "linee": [
+        {
+          "id": "TU117",
+          "badge": "117",
+          "tratta": "Acquapendente – Valentano",
+          "corse": 22,
+          "kmMax": "47,8 km",
+          "color": "#671FAD"
+        }
+      ]
+    },
+    {
+      "comune": "Graffignano",
+      "cap": "01020",
+      "lat": 42.5736,
+      "lng": 12.1981,
+      "linee": [
+        {
+          "id": "TU283",
+          "badge": "A",
+          "tratta": "Graffignano",
+          "corse": 6,
+          "kmMax": "15,7 km",
+          "color": "#1FAD6D"
+        },
+        {
+          "id": "TU284",
+          "badge": "B",
+          "tratta": "Graffignano – Castiglione in Teverina",
+          "corse": 10,
+          "kmMax": "33,3 km",
+          "color": "#AD1F47"
+        }
+      ]
+    },
+    {
+      "comune": "Grotte di Castro",
+      "cap": "01025",
+      "lat": 42.6758,
+      "lng": 11.8747,
+      "linee": [
+        {
+          "id": "TU117",
+          "badge": "117",
+          "tratta": "Acquapendente – Valentano",
+          "corse": 22,
+          "kmMax": "47,8 km",
+          "color": "#671FAD"
+        }
+      ]
+    },
+    {
+      "comune": "Latera",
+      "cap": "01010",
+      "lat": 42.6433,
+      "lng": 11.8253,
+      "linee": [
+        {
+          "id": "TU117",
+          "badge": "117",
+          "tratta": "Acquapendente – Valentano",
+          "corse": 22,
+          "kmMax": "47,8 km",
+          "color": "#671FAD"
+        }
+      ]
+    },
+    {
+      "comune": "Lubriano",
+      "cap": "01020",
+      "lat": 42.6331,
+      "lng": 12.1047,
+      "linee": [
+        {
+          "id": "TU280",
+          "badge": "80",
+          "tratta": "Bagnoregio",
+          "corse": 38,
+          "kmMax": "41,8 km",
+          "color": "#1FADA8"
+        },
+        {
+          "id": "TU282",
+          "badge": "82",
+          "tratta": "Bagnoregio – Lubriano – Bagnoregio",
+          "corse": 4,
+          "kmMax": "7,1 km",
+          "color": "#AD1F89"
+        }
+      ]
+    },
+    {
+      "comune": "Magliano Sabina",
+      "cap": "02046",
+      "lat": 42.3622,
+      "lng": 12.4828,
+      "linee": [
+        {
+          "id": "TU255",
+          "badge": "A",
+          "tratta": "Magliano Sabina",
+          "corse": 4,
+          "kmMax": "36,6 km",
+          "color": "#1F24AD"
+        },
+        {
+          "id": "TU256",
+          "badge": "B",
+          "tratta": "Magliano Sabina",
+          "corse": 4,
+          "kmMax": "32,8 km",
+          "color": "#961FAD"
+        },
+        {
+          "id": "TU257",
+          "badge": "F.S.",
+          "tratta": "Magliano Sabina",
+          "corse": 18,
+          "kmMax": "8,8 km",
+          "color": "#AD731F"
+        }
+      ]
+    },
+    {
+      "comune": "Mazzano Romano",
+      "cap": "00060",
+      "lat": 42.2056,
+      "lng": 12.3992,
+      "linee": [
+        {
+          "id": "TU114",
+          "badge": "114",
+          "tratta": "Calcata – Faleria – Rignano – Civita",
+          "corse": 18,
+          "kmMax": "34 km",
+          "color": "#1F54AD"
+        }
+      ]
+    },
+    {
+      "comune": "Monte Romano",
+      "cap": "01010",
+      "lat": 42.2647,
+      "lng": 11.8942,
+      "linee": [
+        {
+          "id": "TU119",
+          "badge": "119",
+          "tratta": "Monte Romano – Blera – Barbarano – Vejano – Oriolo",
+          "corse": 14,
+          "kmMax": "53,6 km",
+          "color": "#AD901F"
+        }
+      ]
+    },
+    {
+      "comune": "Montefiascone",
+      "cap": "01027",
+      "lat": 42.5364,
+      "lng": 12.0333,
+      "linee": [
+        {
+          "id": "TU201",
+          "badge": "1",
+          "tratta": "Montefiascone Grazie",
+          "corse": 13,
+          "kmMax": "7 km",
+          "color": "#AD1F1F"
+        },
+        {
+          "id": "TU202",
+          "badge": "2",
+          "tratta": "Montefiascone Zepponami",
+          "corse": 21,
+          "kmMax": "13,1 km",
+          "color": "#721FAD"
+        },
+        {
+          "id": "TU203",
+          "badge": "3",
+          "tratta": "Montefiascone Mosse",
+          "corse": 14,
+          "kmMax": "30,1 km",
+          "color": "#AD1F6C"
+        },
+        {
+          "id": "TU204",
+          "badge": "4",
+          "tratta": "Montefiascone Coste",
+          "corse": 9,
+          "kmMax": "14,8 km",
+          "color": "#251FAD"
+        },
+        {
+          "id": "TU205",
+          "badge": "5",
+          "tratta": "Montefiascone – Viterbo – Montefiascone",
+          "corse": 7,
+          "kmMax": "39,1 km",
+          "color": "#AD4E1F"
+        },
+        {
+          "id": "TU108",
+          "badge": "108",
+          "tratta": "Bagnoregio – Montefiascone",
+          "corse": 18,
+          "kmMax": "27,2 km",
+          "color": "#371FAD"
+        }
+      ]
+    },
+    {
+      "comune": "Monterosi",
+      "cap": "01030",
+      "lat": 42.1931,
+      "lng": 12.3097,
+      "linee": [
+        {
+          "id": "TU230",
+          "badge": "30",
+          "color": "#1F66AD",
+          "tratta": "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano",
+          "corse": 25,
+          "kmMax": "58,7 km",
+          "cotralInterscambio": "Piazzale Varisco (Via Cassia) · Coincidenze Cotral Roma / Viterbo"
+        }
+      ]
+    },
+    {
       "comune": "Nepi",
       "cap": "01036",
       "lat": 42.2439,
@@ -455,36 +1305,114 @@
       ]
     },
     {
-      "comune": "Castel Sant'Elia",
-      "cap": "01030",
-      "lat": 42.2539,
-      "lng": 12.3711,
+      "comune": "Onano",
+      "cap": "01010",
+      "lat": 42.6889,
+      "lng": 11.8153,
       "linee": [
         {
-          "id": "TU230",
-          "badge": "30",
-          "color": "#1F66AD",
-          "tratta": "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano",
-          "corse": 25,
-          "kmMax": "58,7 km",
-          "cotralInterscambio": "Piazzale Varisco (Monterosi) e Stazione di Cesano FS"
+          "id": "TU117",
+          "badge": "117",
+          "tratta": "Acquapendente – Valentano",
+          "corse": 22,
+          "kmMax": "47,8 km",
+          "color": "#671FAD"
         }
       ]
     },
     {
-      "comune": "Monterosi",
-      "cap": "01030",
-      "lat": 42.1931,
-      "lng": 12.3097,
+      "comune": "Oriolo Romano",
+      "cap": "01010",
+      "lat": 42.1603,
+      "lng": 12.1422,
       "linee": [
         {
-          "id": "TU230",
-          "badge": "30",
-          "color": "#1F66AD",
-          "tratta": "Nepi – Castel Sant'Elia – Monterosi – Roma Cesano",
-          "corse": 25,
-          "kmMax": "58,7 km",
-          "cotralInterscambio": "Piazzale Varisco (Via Cassia) · Coincidenze Cotral Roma / Viterbo"
+          "id": "TU119",
+          "badge": "119",
+          "tratta": "Monte Romano – Blera – Barbarano – Vejano – Oriolo",
+          "corse": 14,
+          "kmMax": "53,6 km",
+          "color": "#AD901F"
+        }
+      ]
+    },
+    {
+      "comune": "Orte",
+      "cap": "01028",
+      "lat": 42.4597,
+      "lng": 12.3856,
+      "linee": [
+        {
+          "id": "TU110",
+          "badge": "110",
+          "tratta": "Orte – Bassano in T. – Vasanello",
+          "corse": 7,
+          "kmMax": "42 km",
+          "color": "#AD1FA7"
+        },
+        {
+          "id": "TU260",
+          "badge": "A",
+          "tratta": "Orte",
+          "corse": 9,
+          "kmMax": "30,4 km",
+          "color": "#AD431F"
+        },
+        {
+          "id": "TU261",
+          "badge": "B",
+          "tratta": "Orte",
+          "corse": 9,
+          "kmMax": "24,2 km",
+          "color": "#9BAD1F"
+        },
+        {
+          "id": "TU262",
+          "badge": "C",
+          "tratta": "Orte",
+          "corse": 8,
+          "kmMax": "23,8 km",
+          "color": "#1FAD20"
+        },
+        {
+          "id": "TU263",
+          "badge": "D",
+          "tratta": "Orte",
+          "corse": 8,
+          "kmMax": "20,5 km",
+          "color": "#491FAD"
+        }
+      ]
+    },
+    {
+      "comune": "Proceno",
+      "cap": "01030",
+      "lat": 42.7586,
+      "lng": 11.8322,
+      "linee": [
+        {
+          "id": "TU117",
+          "badge": "117",
+          "tratta": "Acquapendente – Valentano",
+          "corse": 22,
+          "kmMax": "47,8 km",
+          "color": "#671FAD"
+        }
+      ]
+    },
+    {
+      "comune": "Rignano Flaminio",
+      "cap": "00068",
+      "lat": 42.2078,
+      "lng": 12.4858,
+      "linee": [
+        {
+          "id": "TU114",
+          "badge": "114",
+          "tratta": "Calcata – Faleria – Rignano – Civita",
+          "corse": 18,
+          "kmMax": "34 km",
+          "color": "#1F54AD"
         }
       ]
     },
@@ -504,6 +1432,376 @@
           "cotralInterscambio": "Stazione FS di Cesano (Treno FL3 + capolinea Cotral)"
         }
       ]
+    },
+    {
+      "comune": "Ronciglione",
+      "cap": "01037",
+      "lat": 42.2889,
+      "lng": 12.2169,
+      "linee": [
+        {
+          "id": "TU103",
+          "badge": "103",
+          "tratta": "Circolare Sutri – Ronciglione",
+          "corse": 12,
+          "kmMax": "20 km",
+          "color": "#1F83AD"
+        },
+        {
+          "id": "TU115",
+          "badge": "115",
+          "tratta": "Ronciglione – Caprarola – Fabrica – Corchiano – Civita Castellana – Borghetto",
+          "corse": 19,
+          "kmMax": "37,8 km",
+          "color": "#AD1F2A"
+        },
+        {
+          "id": "TU116",
+          "badge": "116",
+          "tratta": "Ronciglione – Capranica – Bassano",
+          "corse": 15,
+          "kmMax": "26,9 km",
+          "color": "#1FAD3D"
+        }
+      ]
+    },
+    {
+      "comune": "San Lorenzo Nuovo",
+      "cap": "01020",
+      "lat": 42.6872,
+      "lng": 11.905,
+      "linee": [
+        {
+          "id": "TU117",
+          "badge": "117",
+          "tratta": "Acquapendente – Valentano",
+          "corse": 22,
+          "kmMax": "47,8 km",
+          "color": "#671FAD"
+        }
+      ]
+    },
+    {
+      "comune": "Soriano nel Cimino",
+      "cap": "01038",
+      "lat": 42.4189,
+      "lng": 12.2344,
+      "linee": [
+        {
+          "id": "TU109",
+          "badge": "109",
+          "tratta": "Vitorchiano – Soriano – Attigliano",
+          "corse": 14,
+          "kmMax": "28 km",
+          "color": "#1FAD8A"
+        },
+        {
+          "id": "TU245",
+          "badge": "245",
+          "tratta": "Soriano",
+          "corse": 13,
+          "kmMax": "13,3 km",
+          "color": "#4DAD1F"
+        }
+      ]
+    },
+    {
+      "comune": "Sutri",
+      "cap": "01015",
+      "lat": 42.2439,
+      "lng": 12.2186,
+      "linee": [
+        {
+          "id": "TU290",
+          "badge": "90",
+          "tratta": "Sutri",
+          "corse": 8,
+          "kmMax": "6,5 km",
+          "color": "#60AD1F"
+        },
+        {
+          "id": "TU291",
+          "badge": "91",
+          "tratta": "Sutri",
+          "corse": 3,
+          "kmMax": "7,8 km",
+          "color": "#1F36AD"
+        },
+        {
+          "id": "TU292",
+          "badge": "92",
+          "tratta": "Sutri",
+          "corse": 3,
+          "kmMax": "10,4 km",
+          "color": "#AD311F"
+        },
+        {
+          "id": "TU293",
+          "badge": "93",
+          "tratta": "Sutri",
+          "corse": 9,
+          "kmMax": "46,9 km",
+          "color": "#1FAD5B"
+        },
+        {
+          "id": "TU103",
+          "badge": "103",
+          "tratta": "Circolare Sutri – Ronciglione",
+          "corse": 12,
+          "kmMax": "20 km",
+          "color": "#1F83AD"
+        },
+        {
+          "id": "TU104",
+          "badge": "104",
+          "tratta": "Sutri – Capranica",
+          "corse": 22,
+          "kmMax": "9 km",
+          "color": "#AD1F5A"
+        },
+        {
+          "id": "TU116",
+          "badge": "116",
+          "tratta": "Ronciglione – Capranica – Bassano",
+          "corse": 15,
+          "kmMax": "26,9 km",
+          "color": "#1FAD3D"
+        },
+        {
+          "id": "TU121",
+          "badge": "121",
+          "tratta": "Bassano – Sutri – Trevignano",
+          "corse": 16,
+          "kmMax": "34,3 km",
+          "color": "#AD1F77"
+        }
+      ]
+    },
+    {
+      "comune": "Trevignano Romano",
+      "cap": "00069",
+      "lat": 42.1558,
+      "lng": 12.245,
+      "linee": [
+        {
+          "id": "TU121",
+          "badge": "121",
+          "tratta": "Bassano – Sutri – Trevignano",
+          "corse": 16,
+          "kmMax": "34,3 km",
+          "color": "#AD1F77"
+        }
+      ]
+    },
+    {
+      "comune": "Valentano",
+      "cap": "01018",
+      "lat": 42.5675,
+      "lng": 11.825,
+      "linee": [
+        {
+          "id": "TU117",
+          "badge": "117",
+          "tratta": "Acquapendente – Valentano",
+          "corse": 22,
+          "kmMax": "47,8 km",
+          "color": "#671FAD"
+        }
+      ]
+    },
+    {
+      "comune": "Vallerano",
+      "cap": "01030",
+      "lat": 42.385,
+      "lng": 12.2636,
+      "linee": [
+        {
+          "id": "TU101",
+          "badge": "101",
+          "tratta": "Corchiano – Vignanello",
+          "corse": 16,
+          "kmMax": "14,7 km",
+          "color": "#ADAD1F"
+        },
+        {
+          "id": "TU108",
+          "badge": "108",
+          "tratta": "Canepina – Vallerano – Vignanello",
+          "corse": 7,
+          "kmMax": "13,5 km",
+          "color": "#371FAD"
+        }
+      ]
+    },
+    {
+      "comune": "Vasanello",
+      "cap": "01030",
+      "lat": 42.4119,
+      "lng": 12.345,
+      "linee": [
+        {
+          "id": "TU110",
+          "badge": "110",
+          "tratta": "Orte – Bassano in T. – Vasanello",
+          "corse": 7,
+          "kmMax": "42 km",
+          "color": "#AD1FA7"
+        }
+      ]
+    },
+    {
+      "comune": "Vejano",
+      "cap": "01010",
+      "lat": 42.2122,
+      "lng": 12.0942,
+      "linee": [
+        {
+          "id": "TU119",
+          "badge": "119",
+          "tratta": "Monte Romano – Blera – Barbarano – Vejano – Oriolo",
+          "corse": 14,
+          "kmMax": "53,6 km",
+          "color": "#AD901F"
+        }
+      ]
+    },
+    {
+      "comune": "Vetralla",
+      "cap": "01019",
+      "lat": 42.3133,
+      "lng": 12.0789,
+      "linee": [
+        {
+          "id": "TU111",
+          "badge": "111",
+          "tratta": "Vetralla – Villa San Giovanni – Blera",
+          "corse": 8,
+          "kmMax": "39,9 km",
+          "color": "#7DAD1F"
+        },
+        {
+          "id": "TU119",
+          "badge": "119",
+          "tratta": "Monte Romano – Blera – Barbarano – Vejano – Oriolo",
+          "corse": 14,
+          "kmMax": "53,6 km",
+          "color": "#AD901F"
+        },
+        {
+          "id": "TU120",
+          "badge": "120",
+          "tratta": "Circolare Vetralla",
+          "corse": 7,
+          "kmMax": "46,5 km",
+          "color": "#1FA1AD"
+        }
+      ]
+    },
+    {
+      "comune": "Vignanello",
+      "cap": "01039",
+      "lat": 42.3831,
+      "lng": 12.2781,
+      "linee": [
+        {
+          "id": "TU101",
+          "badge": "101",
+          "tratta": "Corchiano – Vignanello",
+          "corse": 16,
+          "kmMax": "14,7 km",
+          "color": "#ADAD1F"
+        },
+        {
+          "id": "TU108",
+          "badge": "108",
+          "tratta": "Canepina – Vallerano – Vignanello",
+          "corse": 7,
+          "kmMax": "13,5 km",
+          "color": "#371FAD"
+        }
+      ]
+    },
+    {
+      "comune": "Villa San Giovanni in Tuscia",
+      "cap": "01010",
+      "lat": 42.2994,
+      "lng": 12.0369,
+      "linee": [
+        {
+          "id": "TU111",
+          "badge": "111",
+          "tratta": "Vetralla – Villa San Giovanni – Blera",
+          "corse": 8,
+          "kmMax": "39,9 km",
+          "color": "#7DAD1F"
+        }
+      ]
+    },
+    {
+      "comune": "Viterbo",
+      "cap": "01100",
+      "lat": 42.4174,
+      "lng": 12.1047,
+      "linee": [
+        {
+          "id": "TU205",
+          "badge": "5",
+          "tratta": "Montefiascone – Viterbo – Montefiascone",
+          "corse": 7,
+          "kmMax": "39,1 km",
+          "color": "#AD4E1F"
+        },
+        {
+          "id": "TU100",
+          "badge": "100",
+          "tratta": "Vitorchiano – Viterbo",
+          "corse": 8,
+          "kmMax": "30,8 km",
+          "color": "#841FAD"
+        },
+        {
+          "id": "TU108",
+          "badge": "108",
+          "tratta": "Bagnoregio – Montefiascone",
+          "corse": 18,
+          "kmMax": "27,2 km",
+          "color": "#371FAD"
+        },
+        {
+          "id": "TU120",
+          "badge": "120",
+          "tratta": "Circolare Vetralla",
+          "corse": 7,
+          "kmMax": "46,5 km",
+          "color": "#1FA1AD"
+        }
+      ]
+    },
+    {
+      "comune": "Vitorchiano",
+      "cap": "01030",
+      "lat": 42.4644,
+      "lng": 12.1711,
+      "linee": [
+        {
+          "id": "TU100",
+          "badge": "100",
+          "tratta": "Vitorchiano – Viterbo",
+          "corse": 8,
+          "kmMax": "30,8 km",
+          "color": "#841FAD"
+        },
+        {
+          "id": "TU109",
+          "badge": "109",
+          "tratta": "Vitorchiano – Soriano – Attigliano",
+          "corse": 14,
+          "kmMax": "28 km",
+          "color": "#1FAD8A"
+        }
+      ]
     }
   ]
 }
+
+Analisi in corso…
