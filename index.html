@@ -2174,7 +2174,8 @@
       favStops: readJsonStorage(STORAGE_KEYS.favStops, []),
       favRoutes: readJsonStorage(STORAGE_KEYS.favRoutes, []),
       currentTripsRendered: [],
-      currentRouteTrips: []
+      currentRouteTrips: [],
+      currentTransferOptions: []
     };
 
     const t = key => (TRANSLATIONS[state.lang] || TRANSLATIONS.it)[key] ?? TRANSLATIONS.it[key] ?? "";
@@ -2889,6 +2890,69 @@
       if (closeTripModalBtn) closeTripModalBtn.focus();
     }
 
+    function openTransferDetailModal(opt) {
+      if (!tripModalBackdrop || !opt) return;
+      const l1Full = LINES_BY_ID.get(opt.l1.id) || opt.l1;
+      const l2Full = LINES_BY_ID.get(opt.l2.id) || opt.l2;
+      currentModalLineId = opt.l1.id;
+      currentModalComune = opt.fromComuneName || "";
+
+      const subtitleEl = document.getElementById("tripModalSubtitle");
+      if (subtitleEl) subtitleEl.textContent = `Cambio a ${opt.hub.comune} · Linea ${l1Full.badge} → Linea ${l2Full.badge}`;
+
+      const departSummaryEl = document.getElementById("tripDepartSummary");
+      if (departSummaryEl) {
+        departSummaryEl.textContent = `${opt.fromDisplay} → ${opt.toDisplay} · Cambio a ${opt.hub.comune} (${opt.hub.cap})`;
+      }
+
+      const liveBannerEl = document.getElementById("tripLiveBanner");
+      if (liveBannerEl) {
+        liveBannerEl.textContent = `1° tratto: Linea ${l1Full.badge} (${opt.fromStop} → ${opt.hub.comune}) · 2° tratto: Linea ${l2Full.badge} (${opt.hub.comune} → ${opt.toStop})`;
+        liveBannerEl.classList.remove("hidden");
+      }
+
+      const t1 = getTripsForLine(opt.l1.id);
+      const t2 = getTripsForLine(opt.l2.id);
+      const s1 = (t1[0] && Array.isArray(t1[0].tappe) && t1[0].tappe.length)
+        ? t1[0].tappe.slice(0, 6)
+        : [{ fermata: opt.fromStop, ora: "—" }, { fermata: opt.hub.comune, ora: "Cambio" }];
+      const s2 = (t2[0] && Array.isArray(t2[0].tappe) && t2[0].tappe.length)
+        ? t2[0].tappe.slice(0, 6)
+        : [{ fermata: opt.hub.comune, ora: "Cambio" }, { fermata: opt.toStop, ora: "—" }];
+
+      const combinedSteps = [
+        ...s1.map((tp, idx) => ({
+          label: `${tp.fermata} (Linea ${l1Full.badge})`,
+          sub: idx === 0 ? `Partenza 1° tratto · ${l1Full.tratta}` : (idx === s1.length - 1 ? `Nodo di cambio a ${opt.hub.comune}` : `Fermata 1° tratto`),
+          ora: tp.ora || "—",
+          cls: idx === 0 ? "current" : (idx === s1.length - 1 ? "terminal" : "")
+        })),
+        ...s2.map((tp, idx) => ({
+          label: `${tp.fermata} (Linea ${l2Full.badge})`,
+          sub: idx === 0 ? `Ripresa 2° tratto da ${opt.hub.comune} · ${l2Full.tratta}` : (idx === s2.length - 1 ? `Arrivo a ${opt.toDisplay}` : `Fermata 2° tratto`),
+          ora: tp.ora || "—",
+          cls: idx === s2.length - 1 ? "terminal" : ""
+        }))
+      ];
+
+      const timelineEl = document.getElementById("tripTimelineList");
+      if (timelineEl) {
+        timelineEl.innerHTML = combinedSteps.map(st => `
+          <li class="trip-stop-item ${st.cls}">
+            <span class="trip-dot" aria-hidden="true"></span>
+            <div>
+              <span class="trip-stop-name">${escapeHtml(st.label)}</span>
+              <span class="trip-stop-sub">${escapeHtml(st.sub)}</span>
+            </div>
+            <span class="trip-stop-time">${escapeHtml(st.ora)}</span>
+          </li>
+        `).join("");
+      }
+
+      tripModalBackdrop.classList.remove("hidden");
+      if (closeTripModalBtn) closeTripModalBtn.focus();
+    }
+
     const closeTripModal = () => { if (tripModalBackdrop) tripModalBackdrop.classList.add("hidden"); };
     if (closeTripModalBtn) closeTripModalBtn.addEventListener("click", closeTripModal);
     if (tripModalBackdrop) tripModalBackdrop.addEventListener("click", e => { if (e.target === tripModalBackdrop) closeTripModal(); });
@@ -3240,7 +3304,12 @@
         const tripBtn = e.target.closest("[data-open-route-trip]");
         if (tripBtn) { const depItem = state.currentRouteTrips[Number(tripBtn.dataset.openRouteTrip)]; if (depItem) openTripModal(depItem); return; }
         const btn = e.target.closest("[data-open-linea]");
-        if (btn) { setTab("linee"); openLineDetail(btn.dataset.openLinea, btn.dataset.openComune); }
+        if (btn) { e.stopPropagation(); setTab("linee"); openLineDetail(btn.dataset.openLinea, btn.dataset.openComune); return; }
+        const trCard = e.target.closest("[data-open-transfer-idx]");
+        if (trCard) {
+          const optItem = (state.currentTransferOptions || [])[Number(trCard.dataset.openTransferIdx)];
+          if (optItem) openTransferDetailModal(optItem);
+        }
       });
     }
 
@@ -3511,8 +3580,19 @@
           }
 
           if (transferOptions.length > 0) {
-            resBox.innerHTML = routeToolsBar + transferOptions.slice(0, 4).map(opt => `
-              <div class="route-card">
+            state.currentTransferOptions = transferOptions.slice(0, 4).map(opt => ({
+              ...opt,
+              fromDisplay: fromLoc.displayName,
+              fromStop: fromLoc.nearestStopLabel || fromComune.comune,
+              fromComuneName: fromComune.comune,
+              toDisplay: toLoc.displayName,
+              toStop: toLoc.nearestStopLabel || toComune.comune,
+              toComuneName: toComune.comune,
+              estTotalMins: Number.isFinite(estMins) ? (estMins + 12) : null
+            }));
+
+            resBox.innerHTML = routeToolsBar + state.currentTransferOptions.map((opt, tIdx) => `
+              <div class="route-card" data-open-transfer-idx="${tIdx}" style="cursor:pointer" role="button" tabindex="0" aria-label="${escapeHtml(fromLoc.displayName)} → ${escapeHtml(toLoc.displayName)}, ${escapeHtml(t("changeAt"))} ${escapeHtml(opt.hub.comune)}">
                 <div class="route-card-head">
                   <div class="linea-main">
                     <span class="line-badge" style="background:${escapeHtml(opt.l1.color || "#183A28")}">${escapeHtml(opt.l1.badge)}</span>
@@ -3520,10 +3600,10 @@
                     <span class="line-badge" style="background:${escapeHtml(opt.l2.color || "#183A28")}">${escapeHtml(opt.l2.badge)}</span>
                     <div>
                       <div class="linea-title">${escapeHtml(fromLoc.displayName)} → ${escapeHtml(toLoc.displayName)}</div>
-                      <div class="linea-sub">${escapeHtml(t("changeAt"))} <strong>${escapeHtml(opt.hub.comune)}</strong></div>
+                      <div class="linea-sub">${escapeHtml(t("changeAt"))} <strong>${escapeHtml(opt.hub.comune)}</strong> · <span style="color:var(--accent-dark);font-weight:700">Tocca per dettagli cambio ›</span></div>
                     </div>
                   </div>
-                  <span class="transfer-pill">⇄ ${escapeHtml(t("transferBadge"))} · ~${estMins + 12} min</span>
+                  <span class="transfer-pill">⇄ ${escapeHtml(t("transferBadge"))}${opt.estTotalMins ? ` · ~${opt.estTotalMins} min` : ""}</span>
                 </div>
                 <div class="route-steps">
                   <div class="route-step"><strong>${escapeHtml(fromLoc.displayName)}</strong> · <strong>Linea ${escapeHtml(opt.l1.badge)}</strong><div class="linea-sub">${escapeHtml(fromLoc.nearestStopLabel || fromComune.comune)} · ${escapeHtml(opt.l1.tratta)}</div></div>
@@ -3988,7 +4068,7 @@
 
     async function loadExternalDataJson() {
       try {
-        let res = await fetch("./dati-udr6.json?v=20", { cache: "no-store" });
+        let res = await fetch("./dati-udr6.json?v=21", { cache: "no-store" });
         if (!res.ok) res = await fetch("./dati-udr6.json", { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
