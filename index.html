@@ -929,7 +929,10 @@
     .variant-card { border: 1px solid var(--border); border-radius: 13px; padding: 11px 12px; background: var(--surface-soft); margin-bottom: 8px; display: flex; align-items: flex-start; gap: 11px; }
     .variant-card.main-variant { background: var(--ok-bg); border-color: rgba(20, 108, 62, 0.35); }
 
-    .timetable-wrap { margin: 10px 0 14px; border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; background: var(--surface); }
+    .line-quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 8px; }
+    .line-section-label { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--forest); margin: 12px 0 6px; display: block; }
+    body.dark-mode .line-section-label { color: #8FD1AE; }
+    .timetable-wrap { margin: 8px 0 14px; border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; background: var(--surface); }
     .timetable-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     .timetable-table th { background: var(--forest); color: #FFFFFF; text-align: left; padding: 9px 12px; font-weight: 700; font-size: 0.8rem; white-space: nowrap; }
     .timetable-table th.time-col, .timetable-table td.time-col { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
@@ -3529,7 +3532,7 @@
       `;
     }
 
-    function openLineDetail(lineId, comuneName) {
+    function openLineDetail(lineId, comuneName, dirChoice = "ALL") {
       const comuneObj = activeComuni.find(c => c.comune === comuneName) || activeComuni.find(c => (c.linee || []).some(l => l.id === lineId));
       const lineaObj = LINES_BY_ID.get(lineId) || (comuneObj ? (comuneObj.linee || []).find(l => l.id === lineId) || (comuneObj.linee || [])[0] : null);
       const box = document.getElementById("lineDetailBox");
@@ -3540,6 +3543,70 @@
       const mapPoints = fermate.some(f => typeof f.lat === "number" && typeof f.lng === "number")
         ? fermate.filter(f => typeof f.lat === "number" && typeof f.lng === "number").map(f => ({ name: `${f.fermata} (${f.comune})`, lat: f.lat, lng: f.lng }))
         : comuniObjs.map(c => ({ name: c.comune, lat: c.lat, lng: c.lng }));
+
+      const tripsForLine = getTripsForLine(lineaObj.id);
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const upcomingLineTrips = tripsForLine
+        .map(trip => {
+          const firstTap = (Array.isArray(trip.tappe) && trip.tappe[0]) ? trip.tappe[0] : null;
+          const m = firstTap ? parseTimeToMins(firstTap.ora) : null;
+          if (m === null) return null;
+          const timing = computeDepartureTiming(m, nowMins);
+          return { lineId: lineaObj.id, badgeNum: lineaObj.badge, badgeColor: lineaObj.color || "#183A28", techCode: lineaObj.id, trip, passTime: firstTap.ora, ...timing };
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.sortScore - b.sortScore)
+        .slice(0, 6);
+
+      state.currentTripsRendered = upcomingLineTrips;
+      const quickTripsHtml = upcomingLineTrips.length
+        ? `<span class="line-section-label">${escapeHtml(t("nextDeparturesKicker"))}</span>
+           <div class="dep-list" style="margin-bottom:12px">
+             ${upcomingLineTrips.map((dep, idx) => `
+               <button type="button" class="dep-row ${dep.isTomorrow ? "tomorrow-trip" : ""}" data-open-trip-idx="${idx}">
+                 <div class="dep-left">
+                   <div class="dep-badge-stack">
+                     <span class="line-badge" style="background:${escapeHtml(dep.badgeColor)}">${escapeHtml(dep.badgeNum)}</span>
+                   </div>
+                   <div style="min-width:0">
+                     <div class="dep-dest">${escapeHtml(dep.trip.direzione)}</div>
+                     <div class="dep-sub">${escapeHtml(dep.trip.tappe?.[0]?.fermata || "")} · ${escapeHtml(t("tapForStops"))} ›</div>
+                   </div>
+                 </div>
+                 <div class="dep-right">
+                   <span class="dep-time-box">${escapeHtml(dep.passTime)}</span>
+                   <span class="dep-eta ${dep.isTomorrow ? "tomorrow" : ""}">${escapeHtml(dep.etaText)}</span>
+                 </div>
+               </button>
+             `).join("")}
+           </div>`
+        : "";
+
+      // Filter timetable columns if direction chip is chosen
+      const dirsAvailable = ["ALL", ...Array.from(new Set(tripsForLine.map(tr => tr.direzione).filter(Boolean)))];
+      const activeDir = dirsAvailable.includes(dirChoice) ? dirChoice : "ALL";
+      let filteredCols = colonneOrari;
+      let filteredFermate = fermate;
+      if (activeDir !== "ALL" && Array.isArray(lineaObj.corseDettaglio) && lineaObj.corseDettaglio.length) {
+        const matchedColIndices = [];
+        lineaObj.corseDettaglio.forEach((cd, idx) => {
+          if (cd.direzione === activeDir && idx < colonneOrari.length) matchedColIndices.push(idx);
+        });
+        if (matchedColIndices.length) {
+          filteredCols = matchedColIndices.map(i => colonneOrari[i]);
+          filteredFermate = fermate
+            .map(f => ({
+              ...f,
+              orari: matchedColIndices.map(i => (Array.isArray(f.orari) && f.orari[i]) ? f.orari[i] : "—")
+            }))
+            .filter(f => f.orari.some(o => o && o !== "—"));
+        }
+      }
+
+      const dirChipsHtml = dirsAvailable.length > 2
+        ? `<div class="line-quick-chips">${dirsAvailable.map(d => `<button type="button" class="dir-chip" data-line-dir="${escapeHtml(d)}" aria-pressed="${activeDir === d}">${escapeHtml(d === "ALL" ? t("filterAll") : d)}</button>`).join("")}</div>`
+        : "";
 
       box.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
@@ -3556,6 +3623,7 @@
           </div>
         </div>
         ${lineaObj.accessibilita ? `<div class="notice-box" style="margin-top:8px">♿ ${escapeHtml(lineaObj.accessibilita)}</div>` : ""}
+        ${quickTripsHtml}
         <div class="map-box">
           <div class="map-box-header">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span>Linea ${escapeHtml(lineaObj.badge)}</span><span id="mapStatusTag" class="map-status-tag">…</span></div>
@@ -3566,9 +3634,10 @@
           </div>
           <div id="lineLeafletMap" class="leaflet-map-canvas" aria-label="${escapeHtml(lineaObj.badge)}"></div>
         </div>
+        <span class="line-section-label">Varianti di percorso</span>
         ${renderLineVariantsHtml(percorsi)}
         ${hasRealTimetable
-          ? renderStopsTimetableHtml(fermate, colonneOrari)
+          ? `<span class="line-section-label">Tabella fermate e corse</span>${dirChipsHtml}${renderStopsTimetableHtml(filteredFermate, filteredCols)}`
           : `<div class="notice-box" style="margin-top:10px">
                <strong>Comuni attraversati (${comuniObjs.length}):</strong> ${comuniObjs.map(c => escapeHtml(c.comune)).join(" · ")}
                <div class="linea-sub" style="margin-top:6px">Gli orari puntuali fermata per fermata di questa linea sono in fase di caricamento: consulta il quadro ufficiale su <a href="https://udr6.astralspa.it/#linea-${encodeURIComponent(lineaObj.id)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:inherit">udr6.astralspa.it ↗</a>.</div>
@@ -3583,6 +3652,16 @@
 
       const recenterBtn = document.getElementById("recenterMapBtn");
       if (recenterBtn) recenterBtn.addEventListener("click", () => { if (activeLineMap && activeMapBounds) activeLineMap.fitBounds(activeMapBounds); });
+
+      box.querySelectorAll("[data-line-dir]").forEach(btn => {
+        btn.addEventListener("click", () => openLineDetail(lineaObj.id, comuneObj ? comuneObj.comune : "", btn.dataset.lineDir));
+      });
+      box.querySelectorAll("[data-open-trip-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const depItem = state.currentTripsRendered[Number(btn.dataset.openTripIdx)];
+          if (depItem) openTripModal(depItem);
+        });
+      });
 
       const closeBtn = document.getElementById("closeDetailBtn");
       if (closeBtn) {
@@ -3831,4 +3910,4 @@
 </body>
 </html>
 
-Elaborazione e analisi nel codice
+Analisi in corso…
