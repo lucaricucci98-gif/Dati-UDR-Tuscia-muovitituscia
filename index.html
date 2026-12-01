@@ -2892,8 +2892,14 @@
           const isFirst = i === 0, isLast = i === tappe.length - 1, isCurrent = i === nextIdx, isPassed = !depItem.isTomorrow && i < nextIdx;
           const cls = ["trip-stop-item", isPassed ? "passed" : "", isCurrent ? "current" : "", isLast ? "terminal" : ""].filter(Boolean).join(" ");
           let subLine = "";
-          if (isFirst && tp.ora) subLine = `<span class="trip-stop-sub">Partenza alle ${escapeHtml(tp.ora)}</span>`;
-          else if (isLast && tp.ora) subLine = `<span class="trip-stop-sub">${escapeHtml(t("arrivalTerminalLabel"))} ${escapeHtml(tp.ora)}</span>`;
+          const isIntermediateStart = Boolean(isFirst && (trip.isSegment || depItem.isSegment));
+          const isIntermediateEnd = Boolean(isLast && (trip.isSegment || depItem.isSegment));
+          if (isFirst && tp.ora) {
+            subLine = `<span class="trip-stop-sub">${isIntermediateStart ? `Salita alle ${escapeHtml(tp.ora)}` : `Partenza alle ${escapeHtml(tp.ora)}`}</span>`;
+          } else if (isLast && tp.ora) {
+            const endTxt = isIntermediateEnd ? `arrivo alle ${escapeHtml(tp.ora)}` : `${escapeHtml(t("arrivalTerminalLabel"))} ${escapeHtml(tp.ora)}`;
+            subLine = `<span class="trip-stop-sub">${endTxt}</span>`;
+          }
           return `<li class="${cls}"><span class="trip-dot" aria-hidden="true"></span><div><span class="trip-stop-name">${escapeHtml(tp.fermata)}</span>${subLine}</div><span class="trip-stop-time">${escapeHtml(tp.ora || "—")}</span></li>`;
         }).join("");
       }
@@ -4081,7 +4087,7 @@
 
     async function loadExternalDataJson() {
       try {
-        let res = await fetch("./dati-udr6.json?v=22", { cache: "no-store" });
+        let res = await fetch("./dati-udr6.json?v=23", { cache: "no-store" });
         if (!res.ok) res = await fetch("./dati-udr6.json", { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
