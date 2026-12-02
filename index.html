@@ -3319,7 +3319,7 @@
       if (luogoHit) {
         const cObj = COMUNI_BY_NAME.get(luogoHit.comune.toLowerCase());
         if (cObj) {
-          return { displayName: `${luogoHit.fermata} (${luogoHit.comune})`, comuneObj: cObj, isSpecificPlace: true, isFreeAddress: false, nearestStopLabel: `${luogoHit.fermata} (${luogoHit.comune})`, nearestDistKm: 0, preferredLineIds: luogoHit.lineeIds || null, railNote: luogoHit.interscambioTreno || null, lat: luogoHit.lat, lng: luogoHit.lng };
+          return { displayName: `${luogoHit.fermata} (${luogoHit.comune})`, comuneObj: cObj, isSpecificPlace: true, isFreeAddress: false, nearestStopLabel: `${luogoHit.fermata} (${luogoHit.comune})`, nearestDistKm: 0, preferredLineIds: luogoHit.lineeIds || null, railNote: luogoHit.interscambioTreno || null, lat: typeof luogoHit.lat === "number" ? luogoHit.lat : cObj.lat, lng: typeof luogoHit.lng === "number" ? luogoHit.lng : cObj.lng };
         }
       }
 
@@ -3332,7 +3332,7 @@
           displayName: formattedStreet, comuneObj: embeddedComune, isSpecificPlace: Boolean(streetOnly), isFreeAddress: Boolean(streetOnly),
           nearestStopLabel: nearestStop ? `${nearestStop.fermata} (${nearestStop.comune})` : (streetOnly ? embeddedComune.comune : null),
           nearestDistKm: streetOnly ? 0.3 : null, preferredLineIds: nearestStop && nearestStop.lineeIds ? nearestStop.lineeIds : null, railNote: null,
-          lat: nearestStop ? nearestStop.lat : embeddedComune.lat, lng: nearestStop ? nearestStop.lng : embeddedComune.lng
+          lat: (nearestStop && typeof nearestStop.lat === "number") ? nearestStop.lat : embeddedComune.lat, lng: (nearestStop && typeof nearestStop.lng === "number") ? nearestStop.lng : embeddedComune.lng
         };
       }
 
@@ -4182,7 +4182,7 @@
 
     async function loadExternalDataJson() {
       try {
-        let res = await fetch("./dati-udr6.json?v=26", { cache: "no-store" });
+        let res = await fetch("./dati-udr6.json?v=27", { cache: "no-store" });
         if (!res.ok) res = await fetch("./dati-udr6.json", { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
@@ -4303,3 +4303,5 @@
   </script>
 </body>
 </html>
+
+Analisi in corso…
