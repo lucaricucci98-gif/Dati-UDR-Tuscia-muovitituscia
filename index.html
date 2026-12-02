@@ -1243,6 +1243,14 @@
 
             <button type="button" id="searchRouteBtn" class="btn-primary">Calcola percorso</button>
 
+            <div id="routeDayBar" style="margin-top:12px">
+              <div class="seg-group" role="group" aria-label="Tipo di giornata percorso" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr)">
+                <button type="button" class="seg-btn day-mode-btn" data-day="scolastico" data-i18n="dayScolastico" aria-pressed="true">Feriale Scolastico</button>
+                <button type="button" class="seg-btn day-mode-btn" data-day="non-scolastico" data-i18n="dayNonScolastico" aria-pressed="false">Non Scolastico</button>
+                <button type="button" class="seg-btn day-mode-btn" data-day="festivo" data-i18n="dayFestivo" aria-pressed="false">Festivo</button>
+              </div>
+            </div>
+
             <div id="favRoutesWrap" class="fav-strip hidden">
               <span id="favRoutesLabel" class="fav-strip-label">★ Tratte preferite</span>
               <div id="favRoutesList" class="fav-chips"></div>
@@ -2748,12 +2756,16 @@
 
       const chipsHtml = filterList.map(tag => `<button type="button" class="dir-chip" data-dir-filter="${escapeHtml(tag)}" aria-pressed="${state.activeDirFilter === tag}">${escapeHtml(tag === "ALL" ? t("filterAll") : tag)}</button>`).join("");
 
+      let insertedTomorrowDividerStop = false;
       const rowsHtml = filteredDeps.map((dep, idx) => {
+        const tomDiv = (!insertedTomorrowDividerStop && dep.isTomorrow)
+          ? (insertedTomorrowDividerStop = true, `<div class="line-section-label" style="margin:6px 0 2px">${escapeHtml(t("tomorrowLabel"))}</div>`)
+          : "";
         const nextSameDir = filteredDeps.slice(idx + 1).find(x => x.trip.direzione === dep.trip.direzione);
         const nextHtml = nextSameDir
           ? `<span class="dep-next">${escapeHtml(t("thenAt").replace("{t}", nextSameDir.passTime))}${nextSameDir.isTomorrow ? ` (${escapeHtml(t("tomorrowLabel").toLowerCase())})` : ""}</span>`
           : "";
-        return `
+        return `${tomDiv}
           <button type="button" class="dep-row ${dep.isTomorrow ? "tomorrow-trip" : ""}" data-open-trip-idx="${idx}">
             <div class="dep-left">
               <div class="dep-badge-stack">
@@ -2792,6 +2804,7 @@
               </div>
             </div>
             <div class="stop-quick-actions">
+              <button type="button" class="btn-secondary" style="padding:7px 11px;min-height:40px" data-board-from-here="${escapeHtml(titleMain)}"><span>↱ Parti da qui</span></button>
               <button type="button" class="btn-fav ${isSaved ? "saved" : ""}" data-board-save="1"><span>${isSaved ? "★" : "☆"} ${escapeHtml(isSaved ? t("savedShortBtn") : t("saveShortBtn"))}</span></button>
               <button type="button" class="btn-secondary" style="padding:7px 11px;min-height:40px" data-board-share="${escapeHtml(titleMain)}"><span>${escapeHtml(t("shareBtn"))} ↗</span></button>
               <button type="button" class="btn-ghost-clear" style="min-height:40px" data-board-report="${escapeHtml(titleMain)}"><span>⚠ ${escapeHtml(t("openReportLabel"))}</span></button>
@@ -2920,7 +2933,10 @@
 
       const departSummaryEl = document.getElementById("tripDepartSummary");
       if (departSummaryEl) {
-        departSummaryEl.textContent = `${opt.fromDisplay} → ${opt.toDisplay} · Cambio a ${opt.hub.comune} (${opt.hub.cap})`;
+        const connSummary = opt.conn
+          ? ` · Arrivo nodo ${opt.conn.hubArr} · Ripresa ${opt.conn.hubDep} (${opt.conn.waitMins} min)`
+          : "";
+        departSummaryEl.textContent = `${opt.fromDisplay} → ${opt.toDisplay} · Cambio a ${opt.hub.comune} (${opt.hub.cap})${connSummary}`;
       }
 
       const liveBannerEl = document.getElementById("tripLiveBanner");
@@ -2931,11 +2947,13 @@
 
       const t1 = getTripsForLine(opt.l1.id);
       const t2 = getTripsForLine(opt.l2.id);
-      const s1 = (t1[0] && Array.isArray(t1[0].tappe) && t1[0].tappe.length)
-        ? t1[0].tappe.slice(0, 6)
+      const chosenTappe1 = (opt.conn && Array.isArray(opt.conn.tappe1) && opt.conn.tappe1.length) ? opt.conn.tappe1 : (t1[0]?.tappe || []);
+      const chosenTappe2 = (opt.conn && Array.isArray(opt.conn.tappe2) && opt.conn.tappe2.length) ? opt.conn.tappe2 : (t2[0]?.tappe || []);
+      const s1 = chosenTappe1.length
+        ? chosenTappe1.slice(0, 6)
         : [{ fermata: opt.fromStop, ora: "—" }, { fermata: opt.hub.comune, ora: "Cambio" }];
-      const s2 = (t2[0] && Array.isArray(t2[0].tappe) && t2[0].tappe.length)
-        ? t2[0].tappe.slice(0, 6)
+      const s2 = chosenTappe2.length
+        ? chosenTappe2.slice(0, 6)
         : [{ fermata: opt.hub.comune, ora: "Cambio" }, { fermata: opt.toStop, ora: "—" }];
 
       const combinedSteps = [
@@ -2994,6 +3012,18 @@
         if (shareBtn && state.selectedPlace) {
           const params = state.selectedPlace.type === "stop" ? { fermata: state.selectedPlace.id } : { comune: state.selectedPlace.comune };
           shareOrCopy(`Muoviti Tuscia — ${shareBtn.dataset.boardShare}`, `Orari UDR 6 · ${shareBtn.dataset.boardShare}`, params);
+          return;
+        }
+        const fromHereBtn = e.target.closest("[data-board-from-here]");
+        if (fromHereBtn) {
+          const fromInp = document.getElementById("fromInput");
+          const toInp = document.getElementById("toInput");
+          if (fromInp) {
+            fromInp.value = fromHereBtn.dataset.boardFromHere;
+            fromInp.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (toInp) setTimeout(() => toInp.focus(), 220);
+          }
+          showToast(`Partenza impostata: ${fromHereBtn.dataset.boardFromHere}`);
           return;
         }
         const saveBtn = e.target.closest("[data-board-save]");
@@ -3547,13 +3577,20 @@
             <div class="departures-panel" style="border-radius:16px;border:1.5px solid var(--border)">
               <span class="departures-kicker">${escapeHtml(t("routeNextTripsTitle").replace("{from}", fromLoc.displayName).replace("{to}", toLoc.displayName))}</span>
               <div class="dep-list">
-                ${fallbackRouteTrips.map((item, idx) => {
-                  const isFirstAvailable = idx === 0 && !item.isTomorrow;
-                  const firstTag = isFirstAvailable
-                    ? `<span class="dep-eta" style="background:var(--forest);color:#FFFFFF;margin-right:4px">PRIMA CORSA</span>`
-                    : "";
-                  return `
-                  <button type="button" class="dep-row ${item.isTomorrow ? "tomorrow-trip" : ""}" style="${isFirstAvailable ? "border-color:var(--accent);background:var(--accent-soft)" : ""}" data-open-route-trip="${idx}">
+                ${(() => {
+                  let insertedTomRoute = false;
+                  return fallbackRouteTrips.map((item, idx) => {
+                    const isFirstAvailable = idx === 0 && !item.isTomorrow;
+                    const firstTag = isFirstAvailable
+                      ? `<span class="dep-eta" style="background:var(--forest);color:#FFFFFF;margin-right:4px">PRIMA CORSA</span>`
+                      : "";
+                    const tomRouteDiv = (!insertedTomRoute && item.isTomorrow)
+                      ? (insertedTomRoute = true, `<div class="line-section-label" style="margin:6px 0 2px">${escapeHtml(t("tomorrowLabel"))}</div>`)
+                      : "";
+                    return `${tomRouteDiv}
+                    <button type="button" class="dep-row ${item.isTomorrow ? "tomorrow-trip" : ""}" style="${isFirstAvailable ? "border-color:var(--accent);background:var(--accent-soft)" : ""}" data-open-route-trip="${idx}">`;
+                  }).join("");
+                })()}
                     <div class="dep-left">
                       <div class="dep-badge-stack">
                         <span class="line-badge" style="background:${escapeHtml(item.badgeColor)}">${escapeHtml(item.badgeNum)}</span>
@@ -3583,17 +3620,68 @@
           if (fromLoc.nearestStopLabel) registerStopInterchange(fromLoc.nearestStopLabel);
           if (toLoc.nearestStopLabel) registerStopInterchange(toLoc.nearestStopLabel);
 
+          const isLineActiveToday = lnObj => {
+            if (!lnObj || !lnObj.corsePerGiorno) return true;
+            const v = lnObj.corsePerGiorno[state.dayMode];
+            return typeof v === "number" ? v > 0 : true;
+          };
+
+          const findBestConnectionTimes = (l1Id, hubComuneName, l2Id) => {
+            const trips1 = getTripsForLine(l1Id);
+            const trips2 = getTripsForLine(l2Id);
+            const hLow = String(hubComuneName || "").toLowerCase();
+            let best = null;
+            for (const tr1 of trips1) {
+              const tList1 = Array.isArray(tr1.tappe) ? tr1.tappe : [];
+              const hubStop1 = tList1.find(tp => String(tp.fermata || "").toLowerCase().includes(hLow));
+              const arrM = hubStop1 ? parseTimeToMins(hubStop1.ora) : null;
+              if (arrM === null) continue;
+              for (const tr2 of trips2) {
+                const tList2 = Array.isArray(tr2.tappe) ? tr2.tappe : [];
+                const hubStop2 = tList2.find(tp => String(tp.fermata || "").toLowerCase().includes(hLow)) || tList2[0];
+                const depM = hubStop2 ? parseTimeToMins(hubStop2.ora) : null;
+                if (depM === null) continue;
+                const wait = depM >= arrM ? (depM - arrM) : (1440 - arrM + depM);
+                if (wait >= 3 && wait <= 180) {
+                  const firstT1 = tList1[0]?.ora || "";
+                  const lastT2 = tList2[tList2.length - 1]?.ora || "";
+                  if (!best || wait < best.waitMins) {
+                    best = {
+                      l1Dep: firstT1,
+                      hubArr: hubStop1.ora,
+                      hubDep: hubStop2.ora,
+                      l2Arr: lastT2,
+                      waitMins: wait,
+                      tappe1: tList1,
+                      tappe2: tList2
+                    };
+                  }
+                }
+              }
+            }
+            return best;
+          };
+
           const transferOptions = [];
-          const startLines = fromLoc.preferredLineIds ? (fromComune.linee || []).filter(l => fromLoc.preferredLineIds.includes(l.id)) : (fromComune.linee || []);
+          const startLines = (fromLoc.preferredLineIds
+            ? (fromComune.linee || []).filter(l => fromLoc.preferredLineIds.includes(l.id))
+            : (fromComune.linee || [])).filter(isLineActiveToday);
           for (const l1 of startLines) {
             for (const hubName of getComuniServitiDaLinea(l1.id).map(c => c.comune)) {
               if (hubName === fromComune.comune || hubName === toComune.comune) continue;
               const hubObj = COMUNI_BY_NAME.get(hubName.toLowerCase());
               if (!hubObj) continue;
-              const l2 = (hubObj.linee || []).find(lx => (toComune.linee || []).some(lt => lt.id === lx.id) && (!toLoc.preferredLineIds || toLoc.preferredLineIds.includes(lx.id)));
+              const l2 = (hubObj.linee || []).find(lx =>
+                isLineActiveToday(lx) &&
+                (toComune.linee || []).some(lt => lt.id === lx.id) &&
+                (!toLoc.preferredLineIds || toLoc.preferredLineIds.includes(lx.id))
+              );
               if (l2) {
                 const key = `${l1.id}-${hubName}-${l2.id}`;
-                if (!transferOptions.some(o => o.key === key)) transferOptions.push({ key, l1, hub: hubObj, l2 });
+                if (!transferOptions.some(o => o.key === key)) {
+                  const conn = findBestConnectionTimes(l1.id, hubName, l2.id);
+                  transferOptions.push({ key, l1, hub: hubObj, l2, conn });
+                }
               }
             }
           }
@@ -3622,12 +3710,12 @@
                       <div class="linea-sub">${escapeHtml(t("changeAt"))} <strong>${escapeHtml(opt.hub.comune)}</strong> · <span style="color:var(--accent-dark);font-weight:700">Tocca per dettagli cambio ›</span></div>
                     </div>
                   </div>
-                  <span class="transfer-pill">⇄ ${escapeHtml(t("transferBadge"))}${opt.estTotalMins ? ` · ~${opt.estTotalMins} min` : ""}</span>
+                  <span class="transfer-pill">⇄ ${escapeHtml(t("transferBadge"))}${opt.conn ? ` · attesa ${opt.conn.waitMins} min` : (opt.estTotalMins ? ` · ~${opt.estTotalMins} min` : "")}</span>
                 </div>
                 <div class="route-steps">
-                  <div class="route-step"><strong>${escapeHtml(fromLoc.displayName)}</strong> · <strong>Linea ${escapeHtml(opt.l1.badge)}</strong><div class="linea-sub">${escapeHtml(fromLoc.nearestStopLabel || fromComune.comune)} · ${escapeHtml(opt.l1.tratta)}</div></div>
-                  <div class="route-step transfer"><strong>${escapeHtml(t("changeAt"))} ${escapeHtml(opt.hub.comune)}</strong> (${escapeHtml(opt.hub.cap)})<div class="linea-sub">Linea ${escapeHtml(opt.l1.badge)} → Linea ${escapeHtml(opt.l2.badge)}</div></div>
-                  <div class="route-step"><strong>${escapeHtml(toLoc.displayName)}</strong> · <strong>Linea ${escapeHtml(opt.l2.badge)}</strong><div class="linea-sub">${escapeHtml(toLoc.nearestStopLabel || toComune.comune)} · ${escapeHtml(opt.l2.tratta)}</div></div>
+                  <div class="route-step"><strong>${escapeHtml(fromLoc.displayName)}</strong> · <strong>Linea ${escapeHtml(opt.l1.badge)}</strong>${opt.conn && opt.conn.l1Dep ? ` · <strong>${escapeHtml(opt.conn.l1Dep)}</strong>` : ""}<div class="linea-sub">${escapeHtml(fromLoc.nearestStopLabel || fromComune.comune)} · ${escapeHtml(opt.l1.tratta)}</div></div>
+                  <div class="route-step transfer"><strong>${escapeHtml(t("changeAt"))} ${escapeHtml(opt.hub.comune)}</strong> (${escapeHtml(opt.hub.cap)})${opt.conn ? ` · arr. ${escapeHtml(opt.conn.hubArr)} / riparte ${escapeHtml(opt.conn.hubDep)}` : ""}<div class="linea-sub">Linea ${escapeHtml(opt.l1.badge)} → Linea ${escapeHtml(opt.l2.badge)}${opt.conn ? ` · coincidenza ${opt.conn.waitMins} min` : ""}</div></div>
+                  <div class="route-step"><strong>${escapeHtml(toLoc.displayName)}</strong> · <strong>Linea ${escapeHtml(opt.l2.badge)}</strong>${opt.conn && opt.conn.l2Arr ? ` · arr. <strong>${escapeHtml(opt.conn.l2Arr)}</strong>` : ""}<div class="linea-sub">${escapeHtml(toLoc.nearestStopLabel || toComune.comune)} · ${escapeHtml(opt.l2.tratta)}</div></div>
                 </div>
                 ${addressNoteHtml}
                 <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
@@ -4012,7 +4100,15 @@
     if (comuniLinesContainer) comuniLinesContainer.addEventListener("click", e => { const btn = e.target.closest(".linea-row"); if (btn) openLineDetail(btn.dataset.lineId, btn.dataset.comuneName); });
 
     document.querySelectorAll(".day-mode-btn").forEach(btn => {
-      btn.addEventListener("click", () => { state.dayMode = btn.dataset.day; syncDayModeUI(); renderComuniLines(); if (state.selectedPlace) renderPlaceBoard(state.selectedPlace); });
+      btn.addEventListener("click", () => {
+        state.dayMode = btn.dataset.day;
+        syncDayModeUI();
+        renderComuniLines();
+        if (state.selectedPlace) renderPlaceBoard(state.selectedPlace);
+        const rr = document.getElementById("routeResults");
+        const srBtn = document.getElementById("searchRouteBtn");
+        if (rr && rr.innerHTML.trim() && srBtn) srBtn.click();
+      });
     });
 
     let lineFilterTimer = null;
@@ -4087,7 +4183,7 @@
 
     async function loadExternalDataJson() {
       try {
-        let res = await fetch("./dati-udr6.json?v=23", { cache: "no-store" });
+        let res = await fetch("./dati-udr6.json?v=24", { cache: "no-store" });
         if (!res.ok) res = await fetch("./dati-udr6.json", { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
