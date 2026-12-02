@@ -1,4 +1,7 @@
-const CACHE_NAME = "muoviti-tuscia-v20261202-1";
+const swUrl = new URL(self.location.href);
+const versionTag = swUrl.searchParams.get("v") || "default";
+const CACHE_NAME = `muoviti-tuscia-${versionTag}`;
+
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -62,15 +65,15 @@ self.addEventListener("fetch", event => {
   }
 
   event.respondWith(
-    caches.match(request).then(cached => {
-      if (cached) return cached;
-      return fetch(request).then(networkResponse => {
+    caches.match(request, { ignoreSearch: true }).then(cached => {
+      const networkFetch = fetch(request).then(networkResponse => {
         if (networkResponse && networkResponse.ok) {
           const copy = networkResponse.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(request, copy)).catch(() => {});
         }
         return networkResponse;
-      });
+      }).catch(() => cached);
+      return cached || networkFetch;
     })
   );
 });
