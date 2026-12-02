@@ -1,9 +1,9 @@
-const CACHE_NAME = "muoviti-tuscia-v20261130-3";
+const CACHE_NAME = "muoviti-tuscia-v20261202-1";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./dati-udr6.json",
+  "./dati.udr6.json",
   "./punti-vendita-vt.json"
 ];
 
