@@ -3588,27 +3588,26 @@
                       ? (insertedTomRoute = true, `<div class="line-section-label" style="margin:6px 0 2px">${escapeHtml(t("tomorrowLabel"))}</div>`)
                       : "";
                     return `${tomRouteDiv}
-                    <button type="button" class="dep-row ${item.isTomorrow ? "tomorrow-trip" : ""}" style="${isFirstAvailable ? "border-color:var(--accent);background:var(--accent-soft)" : ""}" data-open-route-trip="${idx}">`;
+                    <button type="button" class="dep-row ${item.isTomorrow ? "tomorrow-trip" : ""}" style="${isFirstAvailable ? "border-color:var(--accent);background:var(--accent-soft)" : ""}" data-open-route-trip="${idx}">
+                      <div class="dep-left">
+                        <div class="dep-badge-stack">
+                          <span class="line-badge" style="background:${escapeHtml(item.badgeColor)}">${escapeHtml(item.badgeNum)}</span>
+                          <span class="dep-tech-code">${escapeHtml(item.techCode)}</span>
+                        </div>
+                        <div style="min-width:0">
+                          <div class="dep-dest">${escapeHtml(String(item.trip.direzione || "").toLowerCase().startsWith("verso ") ? item.trip.direzione : `verso ${item.trip.direzione}`)}</div>
+                          <div class="dep-sub">${escapeHtml(fromLoc.nearestStopLabel || fromLoc.displayName)} → ${escapeHtml(toLoc.nearestStopLabel || toLoc.displayName)}</div>
+                          <div class="dep-days">${escapeHtml(item.trip.giorni || "Lun–Sab")} · ~${item.durationMins} min · ${escapeHtml(t("tapForStops"))} ›</div>
+                        </div>
+                      </div>
+                      <div class="dep-right">
+                        <span class="dep-time-box">${escapeHtml(item.depTime)}</span>
+                        <div>${firstTag}<span class="dep-eta ${item.isTomorrow ? "tomorrow" : ""}">${escapeHtml(item.etaText)}</span></div>
+                        ${item.arrTime ? `<span class="dep-next">${escapeHtml(t("arrivalAtLabel").replace("{t}", item.arrTime))}</span>` : ""}
+                      </div>
+                    </button>`;
                   }).join("");
                 })()}
-                    <div class="dep-left">
-                      <div class="dep-badge-stack">
-                        <span class="line-badge" style="background:${escapeHtml(item.badgeColor)}">${escapeHtml(item.badgeNum)}</span>
-                        <span class="dep-tech-code">${escapeHtml(item.techCode)}</span>
-                      </div>
-                      <div style="min-width:0">
-                        <div class="dep-dest">${escapeHtml(String(item.trip.direzione || "").toLowerCase().startsWith("verso ") ? item.trip.direzione : `verso ${item.trip.direzione}`)}</div>
-                        <div class="dep-sub">${escapeHtml(fromLoc.nearestStopLabel || fromLoc.displayName)} → ${escapeHtml(toLoc.nearestStopLabel || toLoc.displayName)}</div>
-                        <div class="dep-days">${escapeHtml(item.trip.giorni || "Lun–Sab")} · ~${item.durationMins} min · ${escapeHtml(t("tapForStops"))} ›</div>
-                      </div>
-                    </div>
-                    <div class="dep-right">
-                      <span class="dep-time-box">${escapeHtml(item.depTime)}</span>
-                      <div>${firstTag}<span class="dep-eta ${item.isTomorrow ? "tomorrow" : ""}">${escapeHtml(item.etaText)}</span></div>
-                      ${item.arrTime ? `<span class="dep-next">${escapeHtml(t("arrivalAtLabel").replace("{t}", item.arrTime))}</span>` : ""}
-                    </div>
-                  </button>
-                `}).join("")}
               </div>
               <p class="departures-footnote">${escapeHtml(t("scheduledDisclaimer"))}</p>
             </div>
@@ -4183,7 +4182,7 @@
 
     async function loadExternalDataJson() {
       try {
-        let res = await fetch("./dati-udr6.json?v=25", { cache: "no-store" });
+        let res = await fetch("./dati-udr6.json?v=26", { cache: "no-store" });
         if (!res.ok) res = await fetch("./dati-udr6.json", { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
