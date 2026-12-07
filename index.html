@@ -1511,15 +1511,18 @@
       </div>
 
       <div class="modal-actions">
-        <button type="button" id="sendReportEmailBtn" class="btn-primary">
-          <span id="sendReportEmailText">Invia via Email (muovitituscia@gmail.com)</span>
-        </button>
-        <button type="button" id="copyReportBtn" class="btn-secondary">
-          <span id="copyReportText">Copia testo ed email per Gmail web</span>
-        </button>
-        <a id="openFeedbackFormBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSd0PyB2-Xx-T_5UfgxFLexCDYKodVa9y-2ZOXZsR1rwgq0n0w/viewform" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="border-color:var(--forest);font-weight:800" onclick="if(typeof trackGcEvent==='function')trackGcEvent('feedback-form-open','Apri Modulo Feedback Google');">
+        <a id="openFeedbackFormBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSd0PyB2-Xx-T_5UfgxFLexCDYKodVa9y-2ZOXZsR1rwgq0n0w/viewform" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration:none" onclick="if(typeof trackGcEvent==='function')trackGcEvent('feedback-form-open','Apri Modulo Feedback Google');">
           <span id="openFeedbackFormText">Compila il modulo di feedback (Google Moduli) ↗</span>
         </a>
+        <div style="margin-top:6px;padding-top:10px;border-top:1px dashed var(--border);display:flex;flex-direction:column;gap:8px">
+          <span id="reportAltEmailLabel" style="font-size:0.8rem;font-weight:700;color:var(--muted)">Oppure per info o altre segnalazioni via email:</span>
+          <button type="button" id="sendReportEmailBtn" class="btn-secondary">
+            <span id="sendReportEmailText">Invia via Email (muovitituscia@gmail.com)</span>
+          </button>
+          <button type="button" id="copyReportBtn" class="btn-secondary">
+            <span id="copyReportText">Copia testo ed email per Gmail web</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1592,7 +1595,7 @@
         stopKicker: "FERMATA", townHubKicker: "COMUNE / POLO", saveShortBtn: "Salva", savedShortBtn: "Salvata",
         shareBtn: "Condividi", nextDeparturesKicker: "PROSSIME CORSE IN PARTENZA",
         routeNextTripsTitle: "CORSE DISPONIBILI ({from} → {to})", interchangesTitle: "Interscambi lungo la tratta",
-        arrivalAtLabel: "arrivo {t}", tomorrowLabel: "Domani", filterAll: "Tutte le direzioni",
+        arrivalAtLabel: "arrivo {t}", todayLabel: "Oggi", tomorrowLabel: "Domani", filterAll: "Tutte le direzioni", filterToday: "Oggi", filterTomorrow: "Domani", noTodayTrips: "Nessuna corsa restante oggi per questo filtro. Prova su «Domani» o «Tutte».", noTomorrowTrips: "Nessuna corsa programmata per domani con questo filtro. Prova su «Oggi» o «Tutte».",
         scheduledDisclaimer: "Orari programmati UDR 6: possono subire variazioni per traffico.",
         tripModalTitle: "Tutte le fermate della corsa", arrivalTerminalLabel: "arrivo al capolinea",
         nextStopLiveTpl: "Prossima fermata {s} alle {t}", openLineFromTripText: "Apri mappa e varianti linea ›",
@@ -1642,7 +1645,7 @@
         reportModalTitle: "Segnala un aggiornamento", reportModalSub: "Aiutaci a mantenere orari e fermate UDR 6 sempre aggiornati.",
         reportTypeLabel: "Tipo di segnalazione", repOpt1: "Orario errato o mancante", repOpt2: "Fermata o percorso da aggiornare",
         repOpt3: "Nuova linea o variazione", repOpt4: "Altro", reportContextLabel: "Comune e/o Linea", reportNoteLabel: "Dettagli da correggere",
-        sendReportEmailText: "Invia via Email (muovitituscia@gmail.com)", copyReportText: "Copia testo ed email per Gmail web", openFeedbackFormText: "Compila il modulo di feedback (Google Moduli) ↗",
+        reportAltEmailLabel: "Oppure per info o altre segnalazioni via email:", sendReportEmailText: "Invia via Email (muovitituscia@gmail.com)", copyReportText: "Copia testo ed email per Gmail web", openFeedbackFormText: "Compila il modulo di feedback (Google Moduli) ↗",
         reportCopiedMsg: "Testo e indirizzo muovitituscia@gmail.com copiati!", reportEmptyMsg: "Inserisci almeno una breve descrizione prima di inviare."
       },
       en: {
@@ -1666,7 +1669,7 @@
         stopKicker: "STOP", townHubKicker: "TOWN / HUB", saveShortBtn: "Save", savedShortBtn: "Saved",
         shareBtn: "Share", nextDeparturesKicker: "NEXT DEPARTURES",
         routeNextTripsTitle: "AVAILABLE TRIPS ({from} → {to})", interchangesTitle: "Interchanges along the route",
-        arrivalAtLabel: "arrives {t}", tomorrowLabel: "Tomorrow", filterAll: "All directions",
+        arrivalAtLabel: "arrives {t}", todayLabel: "Today", tomorrowLabel: "Tomorrow", filterAll: "All directions", filterToday: "Today", filterTomorrow: "Tomorrow", noTodayTrips: "No remaining trips today for this filter. Try «Tomorrow» or «All».", noTomorrowTrips: "No trips scheduled tomorrow for this filter. Try «Today» or «All».",
         scheduledDisclaimer: "Scheduled UDR 6 times: subject to traffic conditions.",
         tripModalTitle: "All stops on this trip", arrivalTerminalLabel: "arrives at terminal",
         nextStopLiveTpl: "Next stop {s} at {t}", openLineFromTripText: "Open line map & variants ›",
@@ -1716,7 +1719,7 @@
         reportModalTitle: "Report an update", reportModalSub: "Help keep UDR 6 timetables and stops accurate.",
         reportTypeLabel: "Issue type", repOpt1: "Wrong or missing timetable", repOpt2: "Stop or route update",
         repOpt3: "New line or service change", repOpt4: "Other", reportContextLabel: "Town and/or Line", reportNoteLabel: "Details to update",
-        sendReportEmailText: "Send via Email (muovitituscia@gmail.com)", copyReportText: "Copy text & email for Gmail web", openFeedbackFormText: "Fill out the feedback form (Google Forms) ↗",
+        reportAltEmailLabel: "Or for info and other reports via email:", sendReportEmailText: "Send via Email (muovitituscia@gmail.com)", copyReportText: "Copy text & email for Gmail web", openFeedbackFormText: "Fill out the feedback form (Google Forms) ↗",
         reportCopiedMsg: "Text and muovitituscia@gmail.com copied!", reportEmptyMsg: "Please enter a brief description before sending."
       },
       fr: {
@@ -1740,7 +1743,7 @@
         stopKicker: "ARRÊT", townHubKicker: "COMMUNE / PÔLE", saveShortBtn: "Sauvegarder", savedShortBtn: "Enregistré",
         shareBtn: "Partager", nextDeparturesKicker: "PROCHAINS DÉPARTS",
         routeNextTripsTitle: "TRAJETS DISPONIBLES ({from} → {to})", interchangesTitle: "Correspondances sur le trajet",
-        arrivalAtLabel: "arrivée {t}", tomorrowLabel: "Demain", filterAll: "Toutes directions",
+        arrivalAtLabel: "arrivée {t}", todayLabel: "Aujourd'hui", tomorrowLabel: "Demain", filterAll: "Toutes directions", filterToday: "Aujourd'hui", filterTomorrow: "Demain", noTodayTrips: "Plus de départs aujourd'hui pour ce filtre. Essayez « Demain » ou « Tout ».", noTomorrowTrips: "Aucun départ prévu demain pour ce filtre. Essayez « Aujourd'hui » ou « Tout ».",
         scheduledDisclaimer: "Horaires théoriques UDR 6 : soumis aux conditions de circulation.",
         tripModalTitle: "Tous les arrêts de la course", arrivalTerminalLabel: "arrivée au terminus",
         nextStopLiveTpl: "Prochain arrêt {s} à {t}", openLineFromTripText: "Ouvrir carte et variantes ligne ›",
@@ -1790,7 +1793,7 @@
         reportModalTitle: "Signaler une mise à jour", reportModalSub: "Aidez-nous à garder les horaires et arrêts UDR 6 à jour.",
         reportTypeLabel: "Type de signalement", repOpt1: "Horaire erroné ou manquant", repOpt2: "Arrêt ou itinéraire à mettre à jour",
         repOpt3: "Nouvelle ligne ou modification", repOpt4: "Autre", reportContextLabel: "Commune et/ou Ligne", reportNoteLabel: "Détails à corriger",
-        sendReportEmailText: "Envoyer par Email (muovitituscia@gmail.com)", copyReportText: "Copier le texte et l'adresse Gmail", openFeedbackFormText: "Remplir le formulaire de retour (Google Forms) ↗",
+        reportAltEmailLabel: "Ou pour infos et autres signalements par email :", sendReportEmailText: "Envoyer par Email (muovitituscia@gmail.com)", copyReportText: "Copier le texte et l'adresse Gmail", openFeedbackFormText: "Remplir le formulaire de retour (Google Forms) ↗",
         reportCopiedMsg: "Texte et adresse muovitituscia@gmail.com copiés !", reportEmptyMsg: "Veuillez saisir une brève description avant d'envoyer."
       },
       es: {
@@ -1814,7 +1817,7 @@
         stopKicker: "PARADA", townHubKicker: "MUNICIPIO / NODO", saveShortBtn: "Guardar", savedShortBtn: "Guardada",
         shareBtn: "Compartir", nextDeparturesKicker: "PRÓXIMAS SALIDAS",
         routeNextTripsTitle: "VIAJES DISPONIBLES ({from} → {to})", interchangesTitle: "Enlaces en el trayecto",
-        arrivalAtLabel: "llegada {t}", tomorrowLabel: "Mañana", filterAll: "Todas direcciones",
+        arrivalAtLabel: "llegada {t}", todayLabel: "Hoy", tomorrowLabel: "Mañana", filterAll: "Todas direcciones", filterToday: "Hoy", filterTomorrow: "Mañana", noTodayTrips: "No quedan salidas hoy con este filtro. Prueba «Mañana» o «Todas».", noTomorrowTrips: "No hay salidas programadas mañana con este filtro. Prueba «Hoy» o «Todas».",
         scheduledDisclaimer: "Horarios programados UDR 6: sujetos al tráfico.",
         tripModalTitle: "Todas las paradas del trayecto", arrivalTerminalLabel: "llegada a cabecera",
         nextStopLiveTpl: "Próxima parada {s} a las {t}", openLineFromTripText: "Abrir mapa y variantes de línea ›",
@@ -1864,7 +1867,7 @@
         reportModalTitle: "Reportar una actualización", reportModalSub: "Ayúdanos a mantener los horarios y paradas UDR 6 al día.",
         reportTypeLabel: "Tipo de aviso", repOpt1: "Horario erróneo o faltante", repOpt2: "Parada o recorrido a actualizar",
         repOpt3: "Nueva línea o variación", repOpt4: "Otro", reportContextLabel: "Municipio y/o Línea", reportNoteLabel: "Detalles a corregir",
-        sendReportEmailText: "Enviar por Email (muovitituscia@gmail.com)", copyReportText: "Copiar texto y correo para Gmail web", openFeedbackFormText: "Rellenar el formulario de opinión (Google Forms) ↗",
+        reportAltEmailLabel: "O para info y otros avisos por correo:", sendReportEmailText: "Enviar por Email (muovitituscia@gmail.com)", copyReportText: "Copiar texto y correo para Gmail web", openFeedbackFormText: "Rellenar el formulario de opinión (Google Forms) ↗",
         reportCopiedMsg: "¡Texto y correo muovitituscia@gmail.com copiados!", reportEmptyMsg: "Escribe una breve descripción antes de enviar."
       }
     };
@@ -1907,6 +1910,47 @@
       const firstNext = nextStops[0];
       const lastNext = nextStops[nextStops.length - 1];
       return passIdx > 0 ? `Rientro verso ${firstNext}` : `Verso ${lastNext}`;
+    }
+
+
+    function applyTimeWindowFilter(list) {
+      const arr = Array.isArray(list) ? list : [];
+      if (state.timeWindowFilter === "TODAY") return arr.filter(x => !x.isTomorrow);
+      if (state.timeWindowFilter === "TOMORROW") return arr.filter(x => Boolean(x.isTomorrow));
+      return arr;
+    }
+
+    function renderTimeWindowBarHtml() {
+      const modes = [
+        ["ALL", t("filterAll").includes("direzioni") ? "Tutte" : t("filterAll")],
+        ["TODAY", t("filterToday")],
+        ["TOMORROW", t("filterTomorrow")]
+      ];
+      return `<div class="dir-chips-row" role="group" aria-label="Filtro Oggi e Domani" style="margin-bottom:10px">` +
+        modes.map(([mVal, mLbl]) => `<button type="button" class="dir-chip" data-time-window="${escapeHtml(mVal)}" aria-pressed="${state.timeWindowFilter === mVal}">${escapeHtml(mLbl)}</button>`).join("") +
+        `</div>`;
+    }
+
+    function renderSeparatedTripRows(items, renderRowFn, emptyMsgHtml) {
+      if (!Array.isArray(items) || !items.length) return emptyMsgHtml || "";
+      if (state.timeWindowFilter === "TODAY") {
+        return items.map((item, idx) => renderRowFn(item, idx, false)).join("");
+      }
+      if (state.timeWindowFilter === "TOMORROW") {
+        return items.map((item, idx) => renderRowFn(item, idx, true)).join("");
+      }
+      const todayItems = items.map((item, idx) => ({ item, idx })).filter(x => !x.item.isTomorrow);
+      const tomorrowItems = items.map((item, idx) => ({ item, idx })).filter(x => Boolean(x.item.isTomorrow));
+      let out = "";
+      if (todayItems.length) {
+        out += `<div class="line-section-label" style="margin:4px 0 4px">${escapeHtml(t("todayLabel"))}</div>`;
+        out += todayItems.map(x => renderRowFn(x.item, x.idx, false)).join("");
+      }
+      if (tomorrowItems.length) {
+        out += `<div class="line-section-label" style="margin:10px 0 4px">${escapeHtml(t("tomorrowLabel"))}</div>`;
+        out += tomorrowItems.map(x => renderRowFn(x.item, x.idx, true)).join("");
+      }
+      return out;
     }
 
     function switchDayModeQuick(nextDay) {
@@ -2090,6 +2134,7 @@
       lang: "it",
       selectedPlace: null,
       activeDirFilter: "ALL",
+      timeWindowFilter: "ALL",
       dayMode: todayHolidayLabel ? "festivo" : "scolastico",
       lineQuery: "",
       resellerQuery: "",
@@ -2495,6 +2540,7 @@
       ["repOpt4", "repOpt4", "text"],
       ["reportContextLabel", "reportContextLabel", "text"],
       ["reportNoteLabel", "reportNoteLabel", "text"],
+      ["reportAltEmailLabel", "reportAltEmailLabel", "text"],
       ["sendReportEmailText", "sendReportEmailText", "text"],
       ["openFeedbackFormText", "openFeedbackFormText", "text"],
       ["copyReportText", "copyReportText", "text"]
@@ -2891,34 +2937,33 @@
       const filterList = ["ALL", ...Array.from(new Set(departures.map(d => d.trip.direzione).filter(Boolean)))];
       if (!filterList.includes(state.activeDirFilter)) state.activeDirFilter = "ALL";
 
-      const filteredDeps = state.activeDirFilter === "ALL" ? departures : departures.filter(d => d.trip.direzione === state.activeDirFilter);
+      const dirFilteredDeps = state.activeDirFilter === "ALL" ? departures : departures.filter(d => d.trip.direzione === state.activeDirFilter);
+      const filteredDeps = applyTimeWindowFilter(dirFilteredDeps);
       state.currentTripsRendered = filteredDeps;
       const isSaved = state.favStops.some(p => getFavPlaceKey(p) === getFavPlaceKey(placeObj));
 
       const chipsHtml = filterList.map(tag => `<button type="button" class="dir-chip" data-dir-filter="${escapeHtml(tag)}" aria-pressed="${state.activeDirFilter === tag}">${escapeHtml(tag === "ALL" ? t("filterAll") : tag)}</button>`).join("");
+      const timeWindowBarStop = renderTimeWindowBarHtml();
       const dayModeLabel = state.dayMode === "festivo" ? t("dayFestivo") : (state.dayMode === "non-scolastico" ? t("dayNonScolastico") : t("dayScolastico"));
       const otherDays = ["scolastico", "non-scolastico", "festivo"].filter(d => d !== state.dayMode);
       const daySwitchBtns = otherDays.map(d => {
         const lbl = d === "festivo" ? t("dayFestivo") : (d === "non-scolastico" ? t("dayNonScolastico") : t("dayScolastico"));
         return `<button type="button" class="btn-secondary" style="padding:6px 10px;min-height:36px;font-size:0.8rem" data-quick-day="${escapeHtml(d)}">${escapeHtml(lbl)}</button>`;
       }).join("");
-      const emptyDepsHtml = `<div class="notice-box" style="margin-top:0">Nessuna corsa programmata per la giornata <strong>${escapeHtml(dayModeLabel)}</strong> su questa fermata/linea.<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="linea-sub">Prova altro giorno:</span>${daySwitchBtns}</div></div>`;
+      const emptyDepsHtml = dirFilteredDeps.length > 0
+        ? `<div class="notice-box" style="margin-top:0">${escapeHtml(state.timeWindowFilter === "TODAY" ? t("noTodayTrips") : t("noTomorrowTrips"))}</div>`
+        : `<div class="notice-box" style="margin-top:0">Nessuna corsa programmata per la giornata <strong>${escapeHtml(dayModeLabel)}</strong> su questa fermata/linea.<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="linea-sub">Prova altro giorno:</span>${daySwitchBtns}</div></div>`;
 
-      let insertedTomorrowDividerStop = false;
-      const rowsHtml = filteredDeps.map((dep, idx) => {
-        const tomDiv = (!insertedTomorrowDividerStop && dep.isTomorrow)
-          ? (insertedTomorrowDividerStop = true, `<div class="line-section-label" style="margin:6px 0 2px">${escapeHtml(t("tomorrowLabel"))}</div>`)
-          : "";
+      const rowsHtml = renderSeparatedTripRows(filteredDeps, (dep, idx) => {
         const nextSameDir = filteredDeps.slice(idx + 1).find(x => x.trip.direzione === dep.trip.direzione);
         const nextHtml = nextSameDir
           ? `<span class="dep-next">${escapeHtml(t("thenAt").replace("{t}", nextSameDir.passTime))}${nextSameDir.isTomorrow ? ` (${escapeHtml(t("tomorrowLabel").toLowerCase())})` : ""}</span>`
           : "";
-        return `${tomDiv}
+        return `
           <button type="button" class="dep-row ${dep.isTomorrow ? "tomorrow-trip" : ""}" data-open-trip-idx="${idx}">
             <div class="dep-left">
               <div class="dep-badge-stack">
                 <span class="line-badge" style="background:${escapeHtml(dep.badgeColor)}">${escapeHtml(dep.badgeNum)}</span>
-                
               </div>
               <div style="min-width:0">
                 <div class="dep-dest">${getTripKindBadgeHtml(dep)}${escapeHtml(formatDestinazioneLabel(getDestinazioneRealeTratto(dep)))}</div>
@@ -2929,12 +2974,11 @@
             </div>
             <div class="dep-right">
               <span class="dep-time-box">${escapeHtml(dep.passTime)}</span>
-              
               ${nextHtml}
             </div>
           </button>
         `;
-      }).join("");
+      }, "");
 
       container.innerHTML = `
         <div class="stop-board-wrap">
@@ -2962,6 +3006,7 @@
           <div class="departures-panel">
             <span class="departures-kicker">${escapeHtml(t("nextDeparturesKicker"))}</span>
             ${filterList.length > 2 ? `<div class="dir-chips-row">${chipsHtml}</div>` : ""}
+            ${timeWindowBarStop}
             <div class="dep-list">${rowsHtml || emptyDepsHtml}</div>
             <p class="departures-footnote">${escapeHtml(t("scheduledDisclaimer"))} · ${escapeHtml(ORARIO_PERIODO)}</p>
           </div>
@@ -3079,19 +3124,42 @@
         const passCountByStop = new Map();
         const boardStopLow = String(depItem.boardStopName || "").toLowerCase();
         const boardTimeVal = String(depItem.passTime || depItem.depTime || "");
+        const alightStopLow = String(depItem.alightStopName || "").toLowerCase();
+        const alightTimeVal = String(depItem.arrTime || "");
+
+        // Individua l'indice di svolta di una circolare (quando la prima fermata o una fermata di giro torna indietro)
+        const firstKey = tappe.length > 0 ? String(tappe[0].fermata || "").toLowerCase().trim() : "";
+        const lastKey = tappe.length > 0 ? String(tappe[tappe.length - 1].fermata || "").toLowerCase().trim() : "";
+        const isCircularLoop = Boolean(tappe.length > 3 && firstKey && firstKey === lastKey && !trip.isSegment);
+        let alightIdx = -1;
+        if (alightStopLow) {
+          alightIdx = tappe.findIndex((tp, idx) => idx > 0 && String(tp.fermata || "").toLowerCase().trim() === alightStopLow && (!alightTimeVal || tp.ora === alightTimeVal));
+        }
+        // Punto di inversione circolare: se l'utente ha cercato una tratta (es. Nepi -> Stazione di Cesano) si usa la sua fermata di arrivo, altrimenti il giro di boa della circolare
+        let turnaroundIdx = -1;
+        if (alightIdx > 0 && alightIdx < tappe.length - 1) {
+          turnaroundIdx = alightIdx;
+        } else if (isCircularLoop) {
+          // Cerca il punto più lontano nel giro (es. Stazione di Cesano o il capolinea intermedio prima del rientro)
+          const midCandidate = tappe.findIndex((tp, idx) => idx > 0 && idx < tappe.length - 1 && /stazione|fs|cesano|borghetto|orte/i.test(String(tp.fermata || "")));
+          turnaroundIdx = midCandidate > 0 ? midCandidate : Math.floor((tappe.length - 1) / 2);
+        }
+        const originReturnLabel = firstKey ? String(tappe[0].fermata || "").replace(/^[^/]+\/\s*/, "").trim() : "";
+
         timelineEl.innerHTML = tappe.map((tp, i) => {
           const isFirst = i === 0, isLast = i === tappe.length - 1, isCurrent = i === nextIdx, isPassed = !depItem.isTomorrow && i < nextIdx;
           const stopKey = String(tp.fermata || "").toLowerCase().trim();
           const prevIdx = lastSeenIdxByStop.get(stopKey);
           let passNum = passCountByStop.get(stopKey) || 1;
-          // Only increment pass count if there is a real loop (>= 3 intermediate stops) since the previous visit to this stop
           if (typeof prevIdx === "number" && (i - prevIdx) >= 3) {
             passNum += 1;
           }
           lastSeenIdxByStop.set(stopKey, i);
           passCountByStop.set(stopKey, passNum);
           const isBoardStop = Boolean(boardStopLow && stopKey === boardStopLow && (!boardTimeVal || tp.ora === boardTimeVal));
-          const cls = ["trip-stop-item", isPassed && !isBoardStop ? "passed" : "", (isCurrent || isBoardStop) ? "current" : "", isLast ? "terminal" : ""].filter(Boolean).join(" ");
+          const isAlightStop = Boolean(alightIdx === i);
+          const isReturnPhase = Boolean(turnaroundIdx > 0 && i > turnaroundIdx);
+          const cls = ["trip-stop-item", isPassed && !isBoardStop ? "passed" : "", (isCurrent || isBoardStop || isAlightStop) ? "current" : "", isLast ? "terminal" : ""].filter(Boolean).join(" ");
           let subLine = "";
           const isIntermediateStart = Boolean(isFirst && (trip.isSegment || depItem.isSegment));
           const isIntermediateEnd = Boolean(isLast && (trip.isSegment || depItem.isSegment));
@@ -3100,11 +3168,16 @@
               ? `Passaggio utile di salita · ${escapeHtml(tp.ora)}`
               : `La tua fermata di salita · ${escapeHtml(tp.ora)}`;
             subLine = `<span class="trip-stop-sub" style="color:var(--accent-dark);font-weight:700">${boardTagText}${passNum > 1 ? ` (${passNum}° passaggio)` : ""}</span>`;
+          } else if (isAlightStop && tp.ora) {
+            subLine = `<span class="trip-stop-sub" style="color:var(--ok);font-weight:800">La tua fermata di arrivo · ${escapeHtml(tp.ora)}</span>`;
           } else if (isFirst && tp.ora) {
             subLine = `<span class="trip-stop-sub">${isIntermediateStart ? `Salita alle ${escapeHtml(tp.ora)}` : `Partenza alle ${escapeHtml(tp.ora)}`}</span>`;
           } else if (isLast && tp.ora) {
             const endTxt = isIntermediateEnd ? `arrivo alle ${escapeHtml(tp.ora)}` : `${escapeHtml(t("arrivalTerminalLabel"))} ${escapeHtml(tp.ora)}`;
-            subLine = `<span class="trip-stop-sub">${endTxt}${passNum > 1 ? " · chiusura giro" : ""}</span>`;
+            const retTag = isReturnPhase ? `Ritorno${originReturnLabel ? ` verso ${escapeHtml(originReturnLabel)}` : ""} · ` : "";
+            subLine = `<span class="trip-stop-sub">${retTag}${endTxt}${passNum > 1 ? " · chiusura giro" : ""}</span>`;
+          } else if (isReturnPhase && tp.ora) {
+            subLine = `<span class="trip-stop-sub">Ritorno${originReturnLabel ? ` verso ${escapeHtml(originReturnLabel)}` : ""} · ${escapeHtml(tp.ora)}</span>`;
           } else if (passNum > 1 && tp.ora) {
             subLine = `<span class="trip-stop-sub">${passNum}° passaggio circolare · ${escapeHtml(tp.ora)}</span>`;
           }
@@ -3220,6 +3293,12 @@
     const arrivalsContainer = document.getElementById("arrivalsContainer");
     if (arrivalsContainer) {
       arrivalsContainer.addEventListener("click", e => {
+        const twBtn = e.target.closest("[data-time-window]");
+        if (twBtn) {
+          state.timeWindowFilter = twBtn.dataset.timeWindow || "ALL";
+          if (state.selectedPlace) renderPlaceBoard(state.selectedPlace);
+          return;
+        }
         const dirBtn = e.target.closest("[data-dir-filter]");
         if (dirBtn && state.selectedPlace) { state.activeDirFilter = dirBtn.dataset.dirFilter; renderPlaceBoard(state.selectedPlace); return; }
         const repBtn = e.target.closest("[data-board-report]");
@@ -3664,6 +3743,13 @@
     const routeResultsEl = document.getElementById("routeResults");
     if (routeResultsEl) {
       routeResultsEl.addEventListener("click", e => {
+        const twBtn = e.target.closest("[data-time-window]");
+        if (twBtn) {
+          state.timeWindowFilter = twBtn.dataset.timeWindow || "ALL";
+          const srBtn = document.getElementById("searchRouteBtn");
+          if (srBtn) srBtn.click();
+          return;
+        }
         const qDayBtn = e.target.closest("[data-quick-day]");
         if (qDayBtn) { switchDayModeQuick(qDayBtn.dataset.quickDay); return; }
         const favBtn = e.target.closest("[data-save-route-from]");
@@ -3945,28 +4031,24 @@ directLines.forEach(ln => {
           fallbackRouteTrips.push(...uniqueRouteTrips);
 
           state.currentRouteTrips = fallbackRouteTrips;
+          const visibleRouteTrips = applyTimeWindowFilter(fallbackRouteTrips);
+          const routeEmptyWindowMsg = `<div class="notice-box" style="margin-top:0">${escapeHtml(state.timeWindowFilter === "TODAY" ? t("noTodayTrips") : t("noTomorrowTrips"))}</div>`;
 
-          
           let tripsBoardHtml = "";
           if (fallbackRouteTrips.length > 0) {
             tripsBoardHtml = `
               <div class="departures-panel" style="border-radius:16px;border:1.5px solid var(--border)">
                 <span class="departures-kicker">${escapeHtml(t("routeNextTripsTitle").replace("{from}", fromLoc.displayName).replace("{to}", toLoc.displayName))}</span>
+                ${renderTimeWindowBarHtml()}
                 <div class="dep-list">
-                  ${(() => {
-                    let insertedTomRoute = false;
-                    return fallbackRouteTrips.map((item, idx) => {
-                      const isFirstAvailable = idx === 0 && !item.isTomorrow;
-                      const firstTag = "";
-                      const tomRouteDiv = (!insertedTomRoute && item.isTomorrow)
-                        ? (insertedTomRoute = true, `<div class="line-section-label" style="margin:6px 0 2px">${escapeHtml(t("tomorrowLabel"))}</div>`)
-                        : "";
-                      return `${tomRouteDiv}
+                  ${renderSeparatedTripRows(visibleRouteTrips, (item, idx) => {
+                    const isFirstAvailable = idx === 0 && !item.isTomorrow;
+                    const firstTag = "";
+                    return `
                       <button type="button" class="dep-row ${item.isTomorrow ? "tomorrow-trip" : ""}" style="${isFirstAvailable ? "border-color:var(--accent);background:var(--accent-soft)" : ""}" data-open-route-trip="${idx}">
                         <div class="dep-left">
                           <div class="dep-badge-stack">
                             <span class="line-badge" style="background:${escapeHtml(item.badgeColor)}">${escapeHtml(item.badgeNum)}</span>
-                            
                           </div>
                           <div style="min-width:0">
                             <div class="dep-dest">${getTripKindBadgeHtml(item)}${escapeHtml(formatDestinazioneLabel(getDestinazioneRealeTratto(item)))}</div>
@@ -3980,8 +4062,7 @@ directLines.forEach(ln => {
                           ${item.arrTime ? `<span class="dep-next">${escapeHtml(t("arrivalAtLabel").replace("{t}", item.arrTime))}</span>` : ""}
                         </div>
                       </button>`;
-                    }).join("");
-                  })()}
+                  }, routeEmptyWindowMsg)}
                 </div>
                 <p class="departures-footnote">${escapeHtml(t("scheduledDisclaimer"))}</p>
               </div>
@@ -4032,19 +4113,20 @@ directLines.forEach(ln => {
               });
             });
             sameTownAlts.sort((a, b) => (a.isTomorrow !== b.isTomorrow ? (a.isTomorrow ? 1 : -1) : a.sortScore - b.sortScore));
-            const topAlts = sameTownAlts.slice(0, 3);
+            const filteredSameTownAlts = applyTimeWindowFilter(sameTownAlts);
+            const topAlts = filteredSameTownAlts.slice(0, 5);
             state.currentRouteTrips = topAlts;
 
-            const altsHtml = topAlts.length
+            const altsHtml = sameTownAlts.length
               ? `<div style="margin-top:12px">
                   <div class="linea-sub" style="font-weight:800;color:var(--text);margin-bottom:6px">Corse reali da altre fermate di ${escapeHtml(fromComune.comune)} verso ${escapeHtml(toLoc.displayName)}:</div>
+                  ${renderTimeWindowBarHtml()}
                   <div class="dep-list">
-                    ${topAlts.map((alt, aIdx) => `
+                    ${renderSeparatedTripRows(topAlts, (alt, aIdx) => `
                       <button type="button" class="dep-row ${alt.isTomorrow ? "tomorrow-trip" : ""}" data-open-route-trip="${aIdx}">
                         <div class="dep-left">
                           <div class="dep-badge-stack">
                             <span class="line-badge" style="background:${escapeHtml(alt.badgeColor)}">${escapeHtml(alt.badgeNum)}</span>
-                            
                           </div>
                           <div style="min-width:0">
                             <div class="dep-dest">→ ${escapeHtml(alt.alightStopName || toLoc.displayName)}</div>
@@ -4053,11 +4135,10 @@ directLines.forEach(ln => {
                         </div>
                         <div class="dep-right">
                           <span class="dep-time-box">${escapeHtml(alt.depTime)}</span>
-                          
                           ${alt.arrTime ? `<span class="dep-next">${escapeHtml(t("arrivalAtLabel").replace("{t}", alt.arrTime))}</span>` : ""}
                         </div>
                       </button>
-                    `).join("")}
+                    `, `<div class="notice-box" style="margin-top:0">${escapeHtml(state.timeWindowFilter === "TODAY" ? t("noTodayTrips") : t("noTomorrowTrips"))}</div>`)}
                   </div>
                 </div>`
               : "";
